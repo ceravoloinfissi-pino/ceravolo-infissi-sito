@@ -103,7 +103,7 @@ def localbusiness():
                   BASE_URL + "/assets/img/finestra-ad-arco-alluminio-torino-1200.webp"],
         "hasMap": SITE["gbp_cid"],
         "knowsAbout": ["infissi in alluminio", "infissi in legno-alluminio", "infissi in PVC", "serramenti su misura",
-                       "porte blindate", "porte interne", "pergole bioclimatiche", "tende da sole", "zanzariere", "persiane e scuri", "sostituzione finestre"],
+                       "porte blindate", "porte interne", "produzione diretta di infissi", "serramenti su misura dal produttore", "pergole bioclimatiche", "tende da sole", "zanzariere", "persiane e scuri", "sostituzione finestre"],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["short"] + " a Torino e provincia",
                         "url": BASE_URL + "/" + p["slug"]}} for p in PRODUCTS],
     }
@@ -194,7 +194,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>{orari}</ul></div>
 <div><h3>Prodotti</h3><ul>{prod_links}</ul></div>
 <div><h3>Zone servite</h3><ul>{zone_links}<li><a href="zone-servite.html">Tutte le zone</a></li></ul></div>
-<div><h3>Azienda</h3><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="lavori-realizzati.html">Lavori realizzati</a></li><li><a href="blog.html">Blog</a></li><li><a href="contatti.html">Contatti</a></li>
+<div><h3>Azienda</h3><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="produzione-infissi-torino.html">Produzione diretta</a></li><li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="lavori-realizzati.html">Lavori realizzati</a></li><li><a href="blog.html">Blog</a></li><li><a href="contatti.html">Contatti</a></li>
 <li><a href="{SITE['gbp']}" target="_blank" rel="noopener">★ Le nostre recensioni su Google</a></li>
 <li><a href="{SITE['fb']}" target="_blank" rel="noopener">Facebook</a> · <a href="{SITE['ig']}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div>
@@ -440,7 +440,7 @@ ZONES.extend([
   desc="Infissi e serramenti su misura a Torino: dalle case d'epoca del centro ai condomini di periferia, alla collina. Produttore diretto ad Alpignano, sopralluogo gratuito in tutti i quartieri.",
   h1="Infissi a Torino: serramenti su misura per ogni quartiere",
   lead="Dal centro storico alla collina, dai condomini di Pozzo Strada e Parella alle case di Borgo Po: produciamo ad Alpignano e installiamo in tutta Torino, senza intermediari.",
-  text="<p>Torino ha un patrimonio edilizio molto vario, e ogni zona chiede un serramento diverso. Nei <strong>palazzi d'epoca</strong> di Centro, Crocetta e San Salvario contano estetica e rispetto delle facciate: spesso servono finestre ad arco, profili sottili o finiture effetto legno, e verifichiamo con te eventuali regole del regolamento edilizio o del condominio. Nei <strong>condomini costruiti tra gli anni '60 e '80</strong>, da Pozzo Strada a Parella, da Lucento alle Vallette, da Santa Rita a Mirafiori, il problema più comune sono spifferi, condensa e rumore del traffico. In <strong>collina</strong>, tra ville e case indipendenti, contano grandi aperture e durata nel tempo.</p><p>La nostra officina di Alpignano è a pochi minuti dalla zona ovest della città: per questo raggiungiamo Torino rapidamente sia per il sopralluogo sia per l'<a href=\"assistenza.html\">assistenza tecnica</a>. Scopri le soluzioni in <a href=\"infissi-alluminio-torino.html\">alluminio</a>, <a href=\"infissi-legno-alluminio-torino.html\">legno-alluminio</a> e <a href=\"infissi-pvc-torino.html\">PVC</a>, e le <a href=\"porte-blindate-torino.html\">porte blindate</a>.</p>",
+  text="<p>Torino ha un patrimonio edilizio molto vario, e ogni zona chiede un serramento diverso. Nei <strong>palazzi d'epoca</strong> di Centro, Crocetta e San Salvario contano estetica e rispetto delle facciate: spesso servono finestre ad arco, profili sottili o finiture effetto legno, e verifichiamo con te eventuali regole del regolamento edilizio o del condominio. Nei <strong>condomini costruiti tra gli anni '60 e '80</strong>, da Pozzo Strada a Parella, da Lucento alle Vallette, da Santa Rita a Mirafiori, il problema più comune sono spifferi, condensa e rumore del traffico. In <strong>collina</strong>, tra ville e case indipendenti, contano grandi aperture e durata nel tempo.</p><p>La nostra officina di Alpignano è a pochi minuti dalla zona ovest della città: per questo raggiungiamo Torino rapidamente sia per il sopralluogo sia per l'<a href=\"assistenza.html\">assistenza tecnica</a>. Scopri le soluzioni in <a href=\"infissi-alluminio-torino.html\">alluminio</a>, <a href=\"infissi-legno-alluminio-torino.html\">legno-alluminio</a> e <a href=\"infissi-pvc-torino.html\">PVC</a>, e le <a href=\"porte-blindate-torino.html\">porte blindate</a>.</p><p>Non siamo rivenditori: per Torino i serramenti li costruiamo noi, nella nostra officina di Alpignano. Ecco come funziona la nostra <a href=\"produzione-infissi-torino.html\">produzione diretta di infissi</a>.</p>",
   focus=["Finestre su misura per palazzi d'epoca, anche ad arco","Sostituzione serramenti in condominio","Isolamento acustico per vie trafficate","Sopralluogo gratuito in tutti i quartieri di Torino"]),
  dict(slug="infissi-moncalieri.html", name="Moncalieri", img=("portafinestra-legno-alluminio-moncalieri-dopo","Portafinestra in legno-alluminio installata a Moncalieri, dopo i lavori"),
   title="Infissi Moncalieri | Serramenti in legno-alluminio e alluminio",
@@ -594,6 +594,7 @@ POSTS.extend([
   photo="x", img=PINO_LAB,
   body="""<p class="lead">Nel settore dei serramenti la parola “produttore” è usata da molti, anche da chi in realtà acquista infissi da terzi e li rivende. Capire la differenza ti aiuta a scegliere meglio e a evitare problemi dopo l'installazione.</p>
 <div class="toc"><strong>In questo articolo</strong><ol><li><a href="#perche">Perché tutti si dicono produttori</a></li><li><a href="#rivenditore">Cosa succede quando compri da un rivenditore</a></li><li><a href="#vantaggi">I vantaggi del produttore diretto</a></li><li><a href="#preventivo">Come leggere un preventivo</a></li><li><a href="#energia">Infissi e risparmio energetico: i numeri</a></li></ol></div>
+<p>Vuoi vedere come lavora un produttore vero? Leggi come funziona la nostra <a href="produzione-infissi-torino.html">produzione diretta di infissi per Torino</a>.</p>
 <h2 id="perche">Perché tutti si definiscono “produttori”</h2>
 <p>Il termine non è regolamentato. Così capita che aziende senza un reparto produttivo, che magari affidano anche la posa a squadre esterne, si presentino come produttori diretti. Per il cliente, da fuori, è difficile accorgersene.</p>
 <h3>Tre domande da fare prima di firmare</h3>
@@ -696,7 +697,7 @@ def home():
     faqs = [("Posso usare il bonus infissi?","Sì. Nel 2026 la sostituzione delle finestre si detrae al 50% sulla casa dove abiti e al 36% sulle altre, in 10 anni. Il disegno di Legge di Bilancio 2027 prevede le stesse aliquote anche per il 2027. Leggi la <a href=\"bonus-infissi-2027-torino.html\">guida al bonus infissi</a>."),
             ("Il sopralluogo è davvero gratuito?","Sì. Veniamo a casa tua, prendiamo le misure, valutiamo i problemi da risolvere e ti lasciamo un preventivo dettagliato. Non hai alcun obbligo."),
             ("In quali zone lavorate?","A Torino e in tutta la provincia, in particolare ad Alpignano, Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Borgaro, Caselle e Ciriè. Lavoriamo anche nelle <a href=\"infissi-langhe.html\">Langhe</a> e nel <a href=\"infissi-monferrato.html\">Monferrato</a>; per altre zone del Piemonte contattaci."),
-            ("Siete davvero produttori?","Sì: dal 1994 realizziamo i serramenti nella nostra officina di Alpignano e li installiamo con il nostro personale, senza intermediari."),
+            ("Siete davvero produttori?","Sì: dal 1994 realizziamo i serramenti nella nostra officina di Alpignano e li installiamo con il nostro personale, senza intermediari. Scopri come funziona la nostra <a href=\"produzione-infissi-torino.html\">produzione diretta</a>."),
             ("Cosa succede se dopo l'installazione c'è un problema?","Ci chiami e interveniamo noi, direttamente. L'assistenza tecnica continua è uno dei motivi per cui i nostri clienti ci scelgono: non spariamo dopo la posa.")]
     vals = [("Qualità garantita","Ogni serramento nasce nella nostra officina di Alpignano: materiali selezionati e controllo diretto su ogni lavorazione, senza intermediari."),
             ("Consulenza personalizzata","Ti aiutiamo a scegliere materiale, vetro e apertura in base alla tua casa, all'esposizione e al budget, con un sopralluogo gratuito."),
@@ -730,7 +731,7 @@ def home():
 </div></section>
 
 <section class="s"><div class="wrap">
-<div class="center intro"><h2>Scopri la nostra storia e passione per gli infissi</h2><p>In oltre 30 anni abbiamo portato i nostri serramenti nelle case di centinaia di famiglie a Torino e in Piemonte, con soluzioni personalizzate e durature, la qualità del produttore e il prezzo di fabbrica, senza intermediari.</p></div>
+<div class="center intro"><h2>Scopri la nostra storia e passione per gli infissi</h2><p>In oltre 30 anni abbiamo portato i nostri serramenti nelle case di centinaia di famiglie a Torino e in Piemonte, con soluzioni personalizzate e durature, la qualità della <a href="produzione-infissi-torino.html">produzione diretta</a> e il prezzo di fabbrica, senza intermediari.</p></div>
 <div class="split story">
 <div>{pic(PINO,'r34 portrait',sizes="(max-width:760px) 60vw, 300px")}</div>
 <div class="card"><h3>Un'azienda con tradizione artigianale</h3>
@@ -753,7 +754,7 @@ def home():
 <div class="card" id="sopralluogo">{lead_form()}</div>
 </div></section>
 {cta_band()}"""
-    return layout("index.html", "Infissi Torino e provincia | Produttore dal 1994 – Ceravolo Infissi",
+    return layout("index.html", "Infissi Torino | Produzione diretta dal 1994 – Ceravolo Infissi",
                   "Infissi e serramenti su misura a Torino e provincia: produzione propria ad Alpignano dal 1994, posa del nostro personale e assistenza tecnica continua. Sopralluogo gratuito.",
                   body, schema=faq_schema(faqs))
 
@@ -1051,6 +1052,44 @@ def note_legali():
 </div></section>"""
     return layout("note-legali.html", "Note legali | Ceravolo Infissi", "Note legali e dati aziendali di Ceravolo Infissi di Ceravolo Giuseppe Agostino, Alpignano (TO). P.IVA 00953850799.", body, noindex=True)
 
+def produzione():
+    slug = "produzione-infissi-torino.html"
+    crumbs = [(slug, "Produzione diretta")]
+    faqs = [("Cosa vuol dire comprare infissi dal produttore?","Che il serramento viene progettato, costruito e installato dalla stessa azienda. Non ci sono rivenditori o agenti in mezzo: parli con chi lo fa, e chi lo fa è anche chi lo installa e lo assiste negli anni."),
+            ("Comprare dal produttore costa meno?","Senza passaggi intermedi il prezzo non deve coprire i margini di un rivenditore. Ma il vantaggio più grande è un altro: misure, materiali e posa sono sotto il controllo di un solo responsabile."),
+            ("Dove producete i vostri infissi?","Nella nostra officina in Via dei Ronchi 51/B ad Alpignano, alle porte di Torino. Da qui partono i serramenti che installiamo a Torino e in provincia."),
+            ("Posso vedere dove vengono fatti i miei serramenti?","Sì. Su appuntamento puoi venire in officina, vedere profili e campioni e parlare direttamente con chi realizzerà le tue finestre.")]
+    fasi = [(LAB_MAG, "Scegliamo e stocchiamo i profili"), (TRONC, "Tagliamo i profili su misura"), (TELAI_BLU, "Assembliamo telai e ante"), (PINO_POSA, "Installiamo con il nostro personale")]
+    gal = "".join(f'<figure>{pic(x,"r34",sizes="(max-width:640px) 100vw, 25vw")}<figcaption><strong>{i}.</strong> {t}</figcaption></figure>' for i,(x,t) in enumerate(fasi,1))
+    body = page_hero("Produzione diretta di infissi a Torino: dalla nostra officina a casa tua",
+                     "Non rivendiamo serramenti fatti da altri: li produciamo noi, su misura, nella nostra officina di Alpignano dal 1994, e li installiamo con il nostro personale.", crumbs) + f"""
+<section class="s"><div class="wrap split" style="align-items:start">
+<div><h2>Produttori, non rivenditori</h2>
+<p>Molte aziende che vendono infissi a Torino sono <strong>rivenditori</strong>: prendono le misure, ordinano i serramenti a una fabbrica e affidano la posa a squadre esterne. Ogni passaggio aggiunge un intermediario, un margine e un rischio di errore.</p>
+<p>Ceravolo Infissi è un <strong>produttore diretto</strong>. Tagliamo, assembliamo e rifiniamo i serramenti nella nostra officina di <a href="infissi-alpignano.html">Alpignano</a>, a pochi chilometri da Torino, e li installiamo noi. Chi ti fa il preventivo, chi costruisce la finestra e chi la monta lavorano nella stessa azienda.</p>
+<h2 style="font-size:1.35rem;margin-top:1.2em">Cosa cambia per te</h2>
+<ul class="check"><li><strong>Prezzo di fabbrica</strong>, senza i margini di rivenditori e agenti.</li>
+<li><strong>Misure esatte</strong>: le prendiamo noi e le usiamo noi in produzione.</li>
+<li><strong>Un solo responsabile</strong>, dal sopralluogo alla posa.</li>
+<li><strong>Assistenza tecnica continua</strong>: chi ha costruito il serramento sa come regolarlo e ripararlo, anche dopo anni.</li>
+<li><strong>Soluzioni su misura</strong> anche per aperture fuori standard, archi e grandi vetrate.</li></ul>
+<p><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo</a></p></div>
+<div>{pic(PINO_LAB,'r43')}<div style="height:16px"></div>{pic(LAB1,'r43')}</div>
+</div></section>
+<section class="s alt"><div class="wrap">
+<div class="center intro"><span class="kicker">Come nasce un serramento</span><h2>Dalla barra di alluminio alla finestra installata</h2></div>
+<div class="grid g4 gallery steps-gal">{gal}</div>
+<p class="center" style="margin-top:28px">Scopri i nostri serramenti in <a href="infissi-alluminio-torino.html">alluminio</a>, <a href="infissi-legno-alluminio-torino.html">legno-alluminio</a> e <a href="infissi-pvc-torino.html">PVC</a>, e le nostre <a href="persiane-scuri-oscuranti-torino.html">persiane e scuri</a>. Scopri i <a href="lavori-realizzati.html">lavori realizzati</a> a Torino e in provincia.</p>
+</div></section>
+<section class="s"><div class="wrap split" style="align-items:start">
+<div><h2>Domande frequenti sulla produzione diretta</h2>{faq_html(faqs)}
+<p style="margin-top:20px">Approfondisci: <a href="produttore-infissi-o-rivenditore.html">produttore di infissi o rivenditore, che differenza c'è?</a></p></div>
+<div class="card" id="sopralluogo">{lead_form()}</div>
+</div></section>{cta_band()}"""
+    return layout(slug, "Produzione infissi Torino | Produttore diretto dal 1994 – Ceravolo",
+                  "Produzione diretta di infissi su misura per Torino e provincia: officina propria ad Alpignano dal 1994, prezzo di fabbrica, posa e assistenza senza intermediari.",
+                  body, crumbs=crumbs, schema=faq_schema(faqs))
+
 def notfound():
     body = page_hero("Pagina non trovata", "La pagina che cerchi non esiste o è stata spostata.", [("404.html", "404")]) + f"""
 <section class="s"><div class="wrap center"><p><a class="btn btn-primary" href="index.html">Torna alla home</a> &nbsp; <a class="btn btn-outline" href="contatti.html">Contattaci</a></p></div></section>"""
@@ -1072,7 +1111,7 @@ def main():
         shutil.copytree(os.path.join(here, "img"), os.path.join(OUT, "img"))
     pages = {"index.html": home(), "prodotti.html": prodotti(), "zone-servite.html": zone_hub(),
              "lavori-realizzati.html": lavori(), "assistenza.html": assistenza(), "chi-siamo.html": chi_siamo(),
-             "contatti.html": contatti(), "blog.html": blog(), "privacy.html": privacy(), "cookie-policy.html": cookie_policy(), "note-legali.html": note_legali(), "404.html": notfound()}
+             "contatti.html": contatti(), "produzione-infissi-torino.html": produzione(), "blog.html": blog(), "privacy.html": privacy(), "cookie-policy.html": cookie_policy(), "note-legali.html": note_legali(), "404.html": notfound()}
     for p in PRODUCTS: pages[p["slug"]] = product_page(p)
     for z in ZONES: pages[z["slug"]] = zone_page(z)
     for p in POSTS: pages[p["slug"]] = post_page(p)
