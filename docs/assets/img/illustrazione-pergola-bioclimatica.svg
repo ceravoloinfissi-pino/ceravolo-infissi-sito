@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Illustrazione di una pergola bioclimatica con lamelle orientabili">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb2d9"/><stop offset="1" stop-color="#e8f1f6"/></linearGradient>
+    <linearGradient id="alu" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a3d40"/><stop offset=".5" stop-color="#55595d"/><stop offset="1" stop-color="#34373a"/></linearGradient>
+    <linearGradient id="slat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7075"/><stop offset="1" stop-color="#3b3f43"/></linearGradient>
+    <linearGradient id="deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cbbfa8"/><stop offset="1" stop-color="#a99b82"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4cc" stop-opacity=".55"/><stop offset="1" stop-color="#fff4cc" stop-opacity="0"/></linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa77a"/><stop offset="1" stop-color="#6d8a5c"/></linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#sky)"/>
+  <circle cx="640" cy="90" r="38" fill="#fff6d5"/>
+  <path d="M0 330C120 290 220 300 330 320S560 290 800 315V420H0z" fill="url(#hill)" opacity=".8"/>
+  <g fill="#5f7e4f"><ellipse cx="70" cy="330" rx="40" ry="60"/><ellipse cx="740" cy="320" rx="46" ry="70"/></g>
+  <!-- casa sullo sfondo -->
+  <rect x="0" y="170" width="190" height="270" fill="#ece6da"/><rect x="40" y="230" width="90" height="140" fill="#3a3d40"/><rect x="46" y="236" width="78" height="128" fill="#9fc3dc" opacity=".7"/>
+  <!-- pavimento terrazzo -->
+  <polygon points="0,440 800,440 800,600 0,600" fill="url(#deck)"/>
+  <g stroke="#9a8c73" stroke-width="2" opacity=".7"><path d="M0 480H800M0 530H800M0 585H800"/><path d="M100 440 60 600M260 440 240 600M420 440 420 600M580 440 600 600M740 440 780 600"/></g>
+  <!-- luce che filtra -->
+  <g opacity=".9">
+    <polygon points="250,190 282,190 300,470 262,470" fill="url(#beam)"/>
+    <polygon points="330,190 362,190 380,470 342,470" fill="url(#beam)"/>
+    <polygon points="410,190 442,190 460,470 422,470" fill="url(#beam)"/>
+    <polygon points="490,190 522,190 540,470 502,470" fill="url(#beam)"/>
+    <polygon points="570,190 602,190 620,470 582,470" fill="url(#beam)"/>
+  </g>
+  <!-- ombre sul pavimento -->
+  <g fill="#000" opacity=".1"><polygon points="215,470 700,470 740,520 180,520"/></g>
+  <!-- montanti -->
+  <rect x="200" y="160" width="26" height="310" fill="url(#alu)"/>
+  <rect x="660" y="160" width="26" height="310" fill="url(#alu)"/>
+  <rect x="240" y="175" width="18" height="275" fill="url(#alu)" opacity=".85"/>
+  <rect x="628" y="175" width="18" height="275" fill="url(#alu)" opacity=".85"/>
+  <!-- trave perimetrale -->
+  <rect x="190" y="140" width="506" height="34" fill="url(#alu)"/>
+  <rect x="190" y="140" width="506" height="6" fill="#6e7378"/>
+  <!-- lamelle orientabili -->
+  <g fill="url(#slat)" stroke="#2c2f32" stroke-width="1">
+    <polygon points="232,118 262,112 268,140 238,146"/><polygon points="272,118 302,112 308,140 278,146"/>
+    <polygon points="312,118 342,112 348,140 318,146"/><polygon points="352,118 382,112 388,140 358,146"/>
+    <polygon points="392,118 422,112 428,140 398,146"/><polygon points="432,118 462,112 468,140 438,146"/>
+    <polygon points="472,118 502,112 508,140 478,146"/><polygon points="512,118 542,112 548,140 518,146"/>
+    <polygon points="552,118 582,112 588,140 558,146"/><polygon points="592,118 622,112 628,140 598,146"/>
+    <polygon points="632,118 662,112 668,140 638,146"/>
+  </g>
+  <rect x="190" y="112" width="506" height="8" fill="#4a4e52"/>
+  <!-- arredo -->
+  <rect x="330" y="400" width="230" height="16" rx="4" fill="#e8e1d2"/>
+  <rect x="340" y="416" width="10" height="44" fill="#3a3d40"/><rect x="540" y="416" width="10" height="44" fill="#3a3d40"/>
+  <g fill="#c38e2e"><rect x="290" y="380" width="44" height="80" rx="6"/><rect x="556" y="380" width="44" height="80" rx="6"/></g>
+  <g fill="#8f6420"><rect x="290" y="420" width="44" height="12" rx="4"/><rect x="556" y="420" width="44" height="12" rx="4"/></g>
+  <ellipse cx="445" cy="392" rx="16" ry="9" fill="#5f7e4f"/><rect x="438" y="390" width="14" height="12" rx="3" fill="#2f2f2f"/>
+</svg>
