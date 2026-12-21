@@ -313,3 +313,6 @@ form.lead .or:before,form.lead .or:after{content:"";flex:1;height:1px;background
 
 .split.story{grid-template-columns:300px 1fr;align-items:center;max-width:1000px;margin-left:auto;margin-right:auto}
 @media(max-width:760px){.split.story{grid-template-columns:1fr}.split.story>div:first-child{max-width:260px;margin:0 auto}}
+/* "Chiama ora" uguale a "Richiedi sopralluogo" */
+.btn-outline[href^="tel:"]{background:#DCA54A;color:#000;border-color:#DCA54A;box-shadow:0 6px 22px rgba(220,165,74,.28)}
+.btn-outline[href^="tel:"]:hover,.btn-outline[href^="tel:"]:focus-visible,.btn-outline[href^="tel:"]:active{background:#000;color:#DCA54A;border-color:#DCA54A;box-shadow:0 6px 22px rgba(220,165,74,.25)}
