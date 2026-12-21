@@ -155,8 +155,8 @@ details[open] summary::after{content:"–"}
 details > div{padding:0 0 16px;color:var(--muted)}
 
 /* banda CTA con immagine di sfondo e riquadro scuro centrale (come l'originale) */
-.cta-sec{position:relative;padding:110px 0;background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),repeating-linear-gradient(45deg,#4a3f2c,#4a3f2c 14px,#433a28 14px,#433a28 28px);background-size:cover;background-position:center}
-.cta-box{max-width:620px;margin:0 auto;text-align:center;background:var(--bg-hero);border-radius:var(--radius);padding:44px 40px}
+.cta-sec{position:relative;padding:90px 0;background:radial-gradient(ellipse 60% 90% at 50% 50%,rgba(220,165,74,.14),rgba(220,165,74,0) 70%),#0E0D06;border-top:1px solid rgba(220,165,74,.25);border-bottom:1px solid rgba(220,165,74,.25)}
+.cta-box{max-width:620px;margin:0 auto;text-align:center;background:var(--bg-hero);border:1px solid rgba(220,165,74,.35);box-shadow:0 20px 60px rgba(0,0,0,.45);border-radius:var(--radius);padding:44px 40px}
 .cta-box p{color:var(--white)}
 .cta-box .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
 .cta-final{position:relative;padding:90px 0;text-align:center;background:radial-gradient(ellipse 70% 120% at 50% 0%,rgba(220,165,74,.16),rgba(220,165,74,0) 70%),#0E0D06;border-top:1px solid rgba(220,165,74,.35)}
