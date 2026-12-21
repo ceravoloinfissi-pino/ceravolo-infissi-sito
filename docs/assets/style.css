@@ -62,7 +62,7 @@ nav.main a:hover,nav.main a[aria-current=page]{color:var(--gold)}
 .btn-ghost{border-color:#fff;color:#fff;background:transparent}
 .btn-outline{border-color:var(--btn);color:var(--btn);background:transparent}
 .btn-wa{background:var(--wa);color:#062e17}
-.btn-primary:hover,.btn-primary:focus-visible,.btn-primary:active,.btn-outline:hover,.btn-outline:focus-visible,.btn-outline:active{background:var(--btn);color:#000;border-color:var(--btn);box-shadow:0 6px 22px rgba(195,142,46,.35)}
+.btn-primary:hover,.btn-primary:focus-visible,.btn-primary:active,.btn-outline:hover,.btn-outline:focus-visible,.btn-outline:active{background:#C9A86C;color:#000;border-color:#C9A86C;box-shadow:0 6px 22px rgba(195,142,46,.35)}
 .btn-wa:hover{background:#1fbd5a;color:#062e17}
 .btn-sm{padding:12px 20px;font-size:13px;white-space:nowrap}
 .more{color:var(--white);font-weight:500;font-size:14px}

@@ -29,6 +29,7 @@ SITE = {
 COMUNI = ["Torino", "Alpignano", "Rivoli", "Collegno", "Grugliasco", "Pianezza",
           "Venaria Reale", "Borgaro Torinese", "Caselle Torinese", "Ciriè",
           "Moncalieri", "Orbassano", "Druento", "San Gillio", "Avigliana"]
+AREE_PIEMONTE = ["Langhe", "Monferrato"]   # zone fuori provincia
 TODAY = datetime.date.today().isoformat()
 OUT = os.environ.get("CV_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 LIVE = bool(os.environ.get("CV_LIVE"))   # True = versione online: niente meta per l'anteprima
@@ -94,7 +95,7 @@ def localbusiness():
         "description": "Produttore di infissi e serramenti su misura con officina ad Alpignano (TO). Produzione propria, posa e assistenza tecnica diretta a Torino e provincia.",
         "address": {"@type": "PostalAddress", "streetAddress": SITE["street"], "postalCode": SITE["cap"],
                     "addressLocality": SITE["city"], "addressRegion": "TO", "addressCountry": "IT"},
-        "areaServed": [{"@type": "City", "name": c} for c in COMUNI] + [{"@type": "AdministrativeArea", "name": "Città metropolitana di Torino"}],
+        "areaServed": [{"@type": "City", "name": c} for c in COMUNI] + [{"@type": "AdministrativeArea", "name": a} for a in ["Città metropolitana di Torino"] + AREE_PIEMONTE],
         "sameAs": [SITE["gbp_cid"], SITE["fb"], SITE["ig"]],
         "geo": {"@type": "GeoCoordinates", "latitude": SITE["lat"], "longitude": SITE["lng"]},
         "logo": BASE_URL + "/assets/logo.png",
@@ -212,7 +213,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 WA_FOTO = "https://wa.me/39" + SITE["wa"].replace(" ", "") + "?text=" + __import__("urllib.parse").parse.quote("Ciao, vi mando alcune foto delle finestre per una prima stima. Comune: ")
 
 def lead_form(title="Richiedi il sopralluogo gratuito", comune=None):
-    opts = "".join(f'<option{" selected" if c == comune else ""}>{c}</option>' for c in COMUNI) + "<option>Altro comune della provincia</option>"
+    opts = "".join(f'<option{" selected" if c == comune else ""}>{c}</option>' for c in COMUNI + AREE_PIEMONTE) + "<option>Altro comune della provincia</option><option>Altra zona del Piemonte</option>"
     interventi = ["Sostituzione finestre", "Porta blindata", "Porte interne", "Pergola bioclimatica", "Tende da sole / zanzariere", "Persiane / scuri / avvolgibili", "Assistenza su infissi esistenti", "Altro"]
     io = "".join(f"<option>{i}</option>" for i in interventi)
     return f"""<form class="lead" novalidate>
@@ -387,7 +388,7 @@ def product_page(p):
 {cta_band()}"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": p["h1"], "serviceType": p["short"],
            "provider": {"@id": BASE_URL + "/#azienda"}, "url": BASE_URL + "/" + p["slug"],
-           "areaServed": [{"@type": "City", "name": c} for c in COMUNI] + [{"@type": "AdministrativeArea", "name": "Città metropolitana di Torino"}]}
+           "areaServed": [{"@type": "City", "name": c} for c in COMUNI] + [{"@type": "AdministrativeArea", "name": a} for a in ["Città metropolitana di Torino"] + AREE_PIEMONTE]}
     return layout(p["slug"], p["title"], p["desc"], body, crumbs=crumbs, schema=[faq_schema(p["faqs"]), svc], active="prodotti.html")
 
 # ------------------------------------------------------------------ ZONE
@@ -492,29 +493,49 @@ ZONES.insert(0, _new[0]); ZONES.extend(_new[1:])
 OGIMG = {z["slug"]: z["img"][0] for z in ZONES if z.get("img")}
 OGIMG.update({p["slug"]: p["img"][0] for p in PRODUCTS if p.get("img") and not p["img"][0].endswith(".svg")})
 
+ZONES.extend([
+ dict(slug="infissi-langhe.html", name="Langhe", img=("scuri-alluminio-effetto-legno-langhe","Scuri in alluminio effetto legno su una casa in pietra nelle Langhe"), cities=["Langhe"], prep="nelle Langhe",
+  title="Infissi nelle Langhe | Serramenti e scuri su misura – Ceravolo",
+  desc="Infissi e scuri su misura nelle Langhe: alluminio effetto legno e legno-alluminio per case in pietra, cascine e ville. Produzione propria ad Alpignano dal 1994.",
+  h1="Infissi nelle Langhe: serramenti su misura per case in pietra e cascine",
+  lead="Portiamo i serramenti della nostra officina di Alpignano anche nelle Langhe, dove contano l'aspetto tradizionale della casa e la resistenza al tempo.",
+  text="<p>Nelle <strong>Langhe</strong> si lavora spesso su case in pietra, cascine ristrutturate e ville tra le colline: edifici in cui il serramento deve rispettare l'architettura e allo stesso tempo isolare bene. In foto, ad esempio, gli <strong>scuri in alluminio effetto legno</strong> che abbiamo installato su una casa in pietra: l'aspetto è quello del legno tradizionale, ma senza verniciature periodiche.</p><p>Per queste case proponiamo soprattutto il <a href=\"infissi-legno-alluminio-torino.html\">legno-alluminio</a>, caldo all'interno e protetto all'esterno, e l'<a href=\"infissi-alluminio-torino.html\">alluminio effetto legno</a> per finestre e oscuranti. Produciamo tutto su misura nella nostra officina e installiamo con il nostro personale.</p>",
+  focus=["Scuri e persiane in alluminio effetto legno","Serramenti in legno-alluminio per case in pietra","Soluzioni per cascine e ville ristrutturate","Produzione su misura e posa con il nostro personale"],
+  faq1=("Lavorate anche nelle Langhe?","Sì. Contattaci con qualche foto e le misure indicative: valutiamo insieme il lavoro e organizziamo il sopralluogo su appuntamento.")),
+ dict(slug="infissi-monferrato.html", name="Monferrato", img=("scorrevole-alzante-legno-alluminio-piscina-monferrato","Vetrata scorrevole in legno-alluminio su una casa con piscina nel Monferrato"), cities=["Monferrato"], prep="nel Monferrato",
+  title="Infissi nel Monferrato | Vetrate e serramenti su misura – Ceravolo",
+  desc="Infissi su misura nel Monferrato: grandi vetrate scorrevoli, legno-alluminio e alluminio per ville e case indipendenti. Produzione propria ad Alpignano dal 1994.",
+  h1="Infissi nel Monferrato: grandi vetrate e serramenti per case indipendenti",
+  lead="Nel Monferrato realizziamo serramenti per ville e case indipendenti, dove le grandi aperture sul paesaggio fanno la differenza.",
+  text="<p>Nel <strong>Monferrato</strong> molte case si aprono sulle colline e sul giardino: qui le <strong>grandi vetrate scorrevoli</strong> portano luce e vista, ma devono isolare bene d'inverno e proteggere dal caldo d'estate. In foto una vetrata scorrevole in legno-alluminio che abbiamo installato su una casa con piscina.</p><p>Per ville e case indipendenti consigliamo il <a href=\"infissi-legno-alluminio-torino.html\">legno-alluminio</a> o l'<a href=\"infissi-alluminio-torino.html\">alluminio a taglio termico</a>, con vetri adatti all'esposizione. Leggi anche la nostra guida ai <a href=\"serramenti-casa-indipendente-piemonte.html\">serramenti per la casa indipendente</a>.</p>",
+  focus=["Vetrate scorrevoli e alzanti di grandi dimensioni","Serramenti in legno-alluminio per ville","Alluminio a taglio termico per case moderne","Produzione su misura e posa con il nostro personale"],
+  faq1=("Lavorate anche nel Monferrato?","Sì. Contattaci con qualche foto e le misure indicative: valutiamo insieme il lavoro e organizziamo il sopralluogo su appuntamento.")),
+])
+
 def zone_page(z):
     crumbs = [("zone-servite.html", "Zone servite"), (z["slug"], z["name"])]
     comune = z.get("cities", [z["name"]])[0]
-    comune = comune if comune in COMUNI else None
+    comune = comune if comune in COMUNI + AREE_PIEMONTE else None
     nome = z["name"]
-    zfaq = [(f"Il sopralluogo a {nome} è gratuito?", f"Sì. Veniamo a {nome} dalla nostra officina di Alpignano, prendiamo le misure, valutiamo il problema da risolvere e ti lasciamo un preventivo scritto, voce per voce. Non hai alcun obbligo."),
-            (f"Cosa offrite a {nome}?", "In breve: " + "; ".join(x[0].lower() + x[1:] for x in z["focus"]) + "."),
-            (f"Se dopo la posa c'è un problema, chi viene a {nome}?", "Veniamo noi, gli stessi che hanno prodotto e installato i serramenti. Offriamo assistenza tecnica continua per qualsiasi problematica: regolazioni, guarnizioni, ferramenta, chiusure.")]
+    a_nome = z.get("prep", "a " + nome)   # "a Rivoli", "nelle Langhe", "nel Monferrato"
+    zfaq = [z["faq1"] if z.get("faq1") else (f"Il sopralluogo a {nome} è gratuito?", f"Sì. Veniamo a {nome} dalla nostra officina di Alpignano, prendiamo le misure, valutiamo il problema da risolvere e ti lasciamo un preventivo scritto, voce per voce. Non hai alcun obbligo."),
+            (f"Cosa offrite {a_nome}?", "In breve: " + "; ".join(x[0].lower() + x[1:] for x in z["focus"]) + "."),
+            (f"Se dopo la posa c'è un problema, chi viene {a_nome}?", "Veniamo noi, gli stessi che hanno prodotto e installato i serramenti. Offriamo assistenza tecnica continua per qualsiasi problematica: regolazioni, guarnizioni, ferramenta, chiusure.")]
     body = page_hero(z["h1"], z["lead"], crumbs) + f"""
 <section class="s"><div class="wrap split" style="align-items:start">
 <div>{z['text']}
-<h2 style="font-size:1.35rem;margin-top:1.2em">Cosa facciamo a {esc(z['name'])}</h2>
+<h2 style="font-size:1.35rem;margin-top:1.2em">Cosa facciamo {esc(a_nome)}</h2>
 <ul class="check">{''.join(f'<li>{x}</li>' for x in z['focus'])}</ul>
 {pic(z['img'],'r43') if z.get('img') else ''}{('<div class="grid g3 gallery" style="margin-top:16px">' + ''.join(pic(m,'r34',sizes='(max-width:640px) 100vw, 17vw') for m in z['more']) + '</div>') if z.get('more') else ''}
 </div>
-<div class="card" id="sopralluogo">{lead_form('Sopralluogo gratuito a ' + z['name'], comune)}</div>
+<div class="card" id="sopralluogo">{lead_form(('Sopralluogo ' if z.get('prep') else 'Sopralluogo gratuito ') + a_nome, comune)}</div>
 </div></section>
 <section class="s alt"><div class="wrap">
 <div class="center intro"><span class="kicker">Come lavoriamo</span><h2>Produttore diretto: un solo interlocutore dall'inizio alla fine</h2></div>
 {STEPS}
 <div style="margin-top:34px" class="center"><h3>Lavoriamo anche a</h3>{zones_list()}</div>
 </div></section>
-<section class="s"><div class="wrap narrow"><h2>Domande frequenti a {esc(z['name'])}</h2>{faq_html(zfaq)}</div></section>
+<section class="s"><div class="wrap narrow"><h2>Domande frequenti {esc(a_nome)}</h2>{faq_html(zfaq)}</div></section>
 {cta_band()}"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": z["h1"],
            "serviceType": "Produzione, installazione e assistenza di infissi e serramenti",
@@ -632,7 +653,7 @@ def home():
     prods = "".join(f'<a class="card" href="{p["slug"]}">{card_pic(p)}<h3>{esc(p["short"])}</h3><p>{esc(p["lead"][:150].rsplit(" ",1)[0])}…</p><span class="more">Scopri di più</span></a>' for p in PRODUCTS[:6])
     faqs = [("Posso usare il bonus infissi?","Sì. Nel 2026 la sostituzione delle finestre si detrae al 50% sulla casa dove abiti e al 36% sulle altre, in 10 anni. Il disegno di Legge di Bilancio 2027 prevede le stesse aliquote anche per il 2027. Leggi la <a href=\"bonus-infissi-2027-torino.html\">guida al bonus infissi</a>."),
             ("Il sopralluogo è davvero gratuito?","Sì. Veniamo a casa tua, prendiamo le misure, valutiamo i problemi da risolvere e ti lasciamo un preventivo dettagliato. Non hai alcun obbligo."),
-            ("In quali zone lavorate?","A Torino e in tutta la provincia, in particolare ad Alpignano, Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Borgaro, Caselle e Ciriè. Per altre zone del Piemonte contattaci."),
+            ("In quali zone lavorate?","A Torino e in tutta la provincia, in particolare ad Alpignano, Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Borgaro, Caselle e Ciriè. Lavoriamo anche nelle <a href=\"infissi-langhe.html\">Langhe</a> e nel <a href=\"infissi-monferrato.html\">Monferrato</a>; per altre zone del Piemonte contattaci."),
             ("Siete davvero produttori?","Sì: dal 1994 realizziamo i serramenti nella nostra officina di Alpignano e li installiamo con il nostro personale, senza intermediari."),
             ("Cosa succede se dopo l'installazione c'è un problema?","Ci chiami e interveniamo noi, direttamente. L'assistenza tecnica continua è uno dei motivi per cui i nostri clienti ci scelgono: non spariamo dopo la posa.")]
     vals = [("Qualità garantita","Ogni serramento nasce nella nostra officina di Alpignano: materiali selezionati e controllo diretto su ogni lavorazione, senza intermediari."),
