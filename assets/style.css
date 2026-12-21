@@ -159,7 +159,9 @@ details > div{padding:0 0 16px;color:var(--muted)}
 .cta-box{max-width:620px;margin:0 auto;text-align:center;background:var(--bg-hero);border-radius:var(--radius);padding:44px 40px}
 .cta-box p{color:var(--white)}
 .cta-box .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.cta-final{position:relative;padding:90px 0;text-align:center;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),repeating-linear-gradient(45deg,#3d3527,#3d3527 14px,#373024 14px,#373024 28px)}
+.cta-final{position:relative;padding:90px 0;text-align:center;background:radial-gradient(ellipse 70% 120% at 50% 0%,rgba(220,165,74,.16),rgba(220,165,74,0) 70%),#0E0D06;border-top:1px solid rgba(220,165,74,.35)}
+.cta-final h2{max-width:960px;margin-left:auto;margin-right:auto}
+.cta-final p{color:#cfc8b8}
 .cta-final p{max-width:620px;margin:0 auto 24px}
 
 /* modulo */
