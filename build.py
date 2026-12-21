@@ -11,7 +11,7 @@ SITE = {
     "name": "Ceravolo Infissi",
     "tel": "335 823 6273", "tel_href": "+393358236273",
     "wa": "327 880 4426", "wa_href": "393278804426",
-    "email": "ceravoloinfissi@gmail.com", "piva": "00953850799", "legal": "Ceravolo Infissi di Ceravolo Giuseppe Agostino", "titolare": "Ceravolo Giuseppe Agostino",
+    "email": "ceravoloinfissi@gmail.com", "piva": "00953850799", "rea": "TO-149396", "legal": "Ceravolo Infissi di Ceravolo Giuseppe Agostino", "titolare": "Ceravolo Giuseppe Agostino",
     "street": "Via dei Ronchi 51/B", "cap": "10091", "city": "Alpignano", "prov": "TO",
     "fb": "https://www.facebook.com/ceravoloinfissi",
     "gbp": "https://maps.app.goo.gl/naNBkkmWqEahBwmT9",          # scheda Google Business Profile
@@ -198,7 +198,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <li><a href="{SITE['gbp']}" target="_blank" rel="noopener">★ Le nostre recensioni su Google</a></li>
 <li><a href="{SITE['fb']}" target="_blank" rel="noopener">Facebook</a> · <a href="{SITE['ig']}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div>
-<div class="legal"><span>© {datetime.date.today().year} {SITE['legal']} · {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']}) · P.IVA {SITE['piva']} · Tutti i diritti riservati</span>
+<div class="legal"><span>© {datetime.date.today().year} {SITE['legal']} · {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']}) · P.IVA {SITE['piva']} · REA {SITE['rea']} · Tutti i diritti riservati</span>
 <nav class="legal-links" aria-label="Informazioni legali"><a href="privacy.html">Privacy policy</a><a href="cookie-policy.html">Cookie policy</a><a href="note-legali.html">Note legali</a><a href="privacy.html#diritti">I tuoi diritti (GDPR)</a>{'<button type="button" class="link-btn" data-cookie-prefs>Preferenze cookie</button>' if (SITE['stat'] or SITE['mkt']) else ''}</nav></div>
 </div></footer>
 <div class="mbar"><a class="btn btn-outline" href="{TEL_LINK}">{TELI} Chiama ora</a><a class="btn btn-wa" href="{WA_LINK}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">{WAI('wa-ico lg')}</a></div>
@@ -227,7 +227,7 @@ def lead_form(title="Richiedi il sopralluogo gratuito", comune=None):
 <div class="two"><div class="row"><label for="f-com">Comune</label><select id="f-com" name="comune" required>{opts}</select></div>
 <div class="row"><label for="f-int">Intervento</label><select id="f-int" name="intervento">{io}</select></div></div>
 <div class="row"><label for="f-msg">Note (facoltativo)</label><textarea id="f-msg" name="messaggio" rows="3" placeholder="Es. 6 finestre in un appartamento anni '70, piano terzo"></textarea></div>
-<div class="row privacy"><input type="checkbox" id="f-pr" required><label for="f-pr" style="font-weight:400">Ho letto l'<a href="privacy.html">informativa privacy</a> e acconsento a essere ricontattato.</label></div>
+<div class="row privacy"><input type="checkbox" id="f-pr" required><label for="f-pr" style="font-weight:400">Ho letto l'<a href="privacy.html">informativa privacy</a>.</label></div>
 <button class="btn btn-wa" type="submit">{WAI()} Invia la richiesta</button>
 <p class="alt">Preferisci l'email? <a href="#" data-mail>Invia via email</a> · oppure chiama il <a href="{TEL_LINK}">{SITE['tel']}</a></p>
 </form>"""
@@ -931,8 +931,8 @@ def blog():
     return layout("blog.html", "Blog infissi e serramenti: guide e consigli | Ceravolo Infissi",
                   "Guide pratiche su infissi e serramenti: materiali, prezzi, isolamento termico e acustico, ristrutturazione. Dal produttore Ceravolo Infissi di Alpignano.", body, crumbs=crumbs)
 
-AGG = "20 dicembre 2026"   # data ultimo aggiornamento documenti legali
-TIT = lambda: f"<strong>{SITE['legal']}</strong> (ditta individuale), {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']}) – P.IVA {SITE['piva']} – email <a href=\"mailto:{SITE['email']}\">{SITE['email']}</a> – tel. <a href=\"{TEL_LINK}\">{SITE['tel']}</a>"
+AGG = "21 dicembre 2026"   # data ultimo aggiornamento documenti legali
+TIT = lambda: f"<strong>{SITE['legal']}</strong> (ditta individuale), {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']}) – P.IVA {SITE['piva']} – REA {SITE['rea']} – email <a href=\"mailto:{SITE['email']}\">{SITE['email']}</a> – tel. <a href=\"{TEL_LINK}\">{SITE['tel']}</a>"
 
 def PRIV_TRACK():
     if not (SITE["stat"] or SITE["mkt"]):
@@ -959,7 +959,7 @@ def privacy():
 <h2>1. Titolare del trattamento</h2><p>{TIT()}.</p><p>Non è stato nominato un Responsabile della protezione dei dati (DPO), non essendo obbligatorio per la nostra attività. Per qualsiasi richiesta sulla privacy puoi scrivere all'indirizzo email indicato sopra.</p>
 <h2>2. Quali dati trattiamo</h2>
 <p><strong>Dati che ci fornisci tu.</strong> Quando compili il modulo di richiesta sopralluogo, ci scrivi su WhatsApp, ci mandi un'email o ci telefoni, trattiamo i dati che decidi di comunicarci: nome e cognome, numero di telefono, email, comune e indirizzo dell'immobile, descrizione dell'intervento ed eventuali foto.</p>
-<p><strong>Dati di navigazione.</strong> I sistemi che fanno funzionare il sito (server del servizio di hosting) registrano automaticamente alcuni dati tecnici, come indirizzo IP, data e ora della visita, pagina richiesta e tipo di browser. Servono solo a far funzionare il sito e a garantirne la sicurezza.</p>
+<p><strong>Dati di navigazione.</strong> Il sito è ospitato su <strong>GitHub Pages</strong>, servizio di GitHub, Inc. (Stati Uniti). Quando visiti una pagina, i server di GitHub registrano automaticamente alcuni dati tecnici, come indirizzo IP, data e ora della richiesta e tipo di browser, per garantire la sicurezza e il funzionamento del servizio. Noi non abbiamo accesso a questi registri e non li usiamo per identificarti.</p>
 {PRIV_TRACK()}
 <h2>3. Come funziona il modulo di contatto</h2><p>Il modulo non salva nulla sul sito: quando premi “invia”, prepara un messaggio con i dati inseriti e apre WhatsApp (oppure il tuo programma di posta) sul tuo dispositivo. Il messaggio ci arriva solo se decidi tu di inviarlo.</p>
 <h2>4. Finalità e basi giuridiche</h2>
@@ -974,18 +974,18 @@ def privacy():
 <h2>6. Modalità del trattamento</h2><p>I dati sono trattati con strumenti elettronici e cartacei, solo dai titolari e dai collaboratori dell'azienda che ne hanno bisogno per il loro lavoro, con misure adeguate a proteggerli da accessi non autorizzati, perdita o uso improprio. Non effettuiamo decisioni basate unicamente su trattamenti automatizzati né profilazione.</p>
 <h2>7. A chi possono essere comunicati</h2>
 <ul>
-<li>Fornitore del servizio di hosting del sito, che agisce come responsabile del trattamento.</li>
+<li><strong>GitHub, Inc.</strong>, che ospita il sito (GitHub Pages) e tratta i dati di navigazione come titolare autonomo, secondo la propria <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa privacy</a>.</li>
 <li>Commercialista e consulenti, per gli adempimenti fiscali e contabili.</li>
 <li>Fornitori e partner coinvolti nella fornitura e posa (per esempio un trasportatore), solo per i dati strettamente necessari.</li>
 <li>Autorità pubbliche, quando la legge lo richiede.</li>
 </ul>
 {PRIV_DEST()}<p>Se ci contatti tramite <strong>WhatsApp</strong>, il messaggio passa attraverso il servizio di WhatsApp Ireland Ltd (gruppo Meta), che tratta i dati come titolare autonomo secondo la propria informativa privacy.</p>
-<h2>8. Trasferimento fuori dall'Unione europea</h2><p>Alcuni fornitori (per esempio il servizio di hosting, WhatsApp{", Google" if SITE["stat"] else ""}{" e Meta" if SITE["mkt"] else ""}) possono trattare dati anche fuori dall'UE, in particolare negli Stati Uniti. In questi casi il trasferimento avviene solo con le garanzie previste dagli artt. 44–49 del GDPR, come la decisione di adeguatezza “EU-US Data Privacy Framework” o le clausole contrattuali standard approvate dalla Commissione europea.</p>
+<h2>8. Trasferimento fuori dall'Unione europea</h2><p>Alcuni fornitori (GitHub per l'hosting, WhatsApp{", Google" if SITE["stat"] else ""}{" e Meta" if SITE["mkt"] else ""}) possono trattare dati anche fuori dall'UE, in particolare negli Stati Uniti. In questi casi il trasferimento avviene solo con le garanzie previste dagli artt. 44–49 del GDPR, come la decisione di adeguatezza “EU-US Data Privacy Framework” o le clausole contrattuali standard approvate dalla Commissione europea.</p>
 <h2>9. Per quanto tempo conserviamo i dati</h2>
 <ul>
 <li>Richieste di informazioni o preventivo non seguite da un ordine: fino a 24 mesi, per poter riprendere la pratica se ci ricontatti.</li>
 <li>Dati di clienti, contratti e fatture: 10 anni, come previsto dalla legge (art. 2220 del Codice civile).</li>
-<li>Dati di navigazione: per il tempo stabilito dal servizio di hosting, in genere pochi giorni o settimane, salvo necessità di accertare reati informatici.</li>
+<li>Dati di navigazione: sono conservati da GitHub per il tempo indicato nella sua informativa privacy; noi non li conserviamo.</li>
 </ul>
 <h2 id="diritti">10. I tuoi diritti</h2><p>In base agli artt. 15–22 del GDPR puoi chiederci in qualsiasi momento:</p>
 <ul>
@@ -1042,7 +1042,7 @@ def note_legali():
 <section class="s"><div class="wrap article">
 <p class="meta">Ultimo aggiornamento: {AGG}</p>
 <h2>1. Dati aziendali</h2>
-<p><strong>{SITE['legal']}</strong><br>Ditta individuale – titolare: {SITE['titolare']}<br>Sede e officina: {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']})<br>Partita IVA: {SITE['piva']}<br>Email: <a href="mailto:{SITE['email']}">{SITE['email']}</a><br>Telefono: <a href="{TEL_LINK}">{SITE['tel']}</a> · WhatsApp: <a href="{WA_LINK}" target="_blank" rel="noopener">{SITE['wa']}</a></p>
+<p><strong>{SITE['legal']}</strong><br>Ditta individuale – titolare: {SITE['titolare']}<br>Sede e officina: {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']})<br>Partita IVA: {SITE['piva']}<br>Iscrizione REA: {SITE['rea']} (Camera di commercio di Torino)<br>Email: <a href="mailto:{SITE['email']}">{SITE['email']}</a><br>Telefono: <a href="{TEL_LINK}">{SITE['tel']}</a> · WhatsApp: <a href="{WA_LINK}" target="_blank" rel="noopener">{SITE['wa']}</a></p>
 <h2>2. Contenuti del sito</h2><p>Le informazioni pubblicate su prodotti, materiali e lavorazioni hanno scopo informativo. Non costituiscono un'offerta al pubblico ai sensi dell'art. 1336 del Codice civile: caratteristiche, prestazioni e prezzi di ogni serramento sono definiti nel preventivo scritto, dopo il sopralluogo.</p>
 <p>Le foto della sezione Lavori realizzati e delle pagine dedicate ai comuni mostrano lavori eseguiti da noi. Alcune immagini nelle pagine dei prodotti sono illustrative e servono a mostrare la tipologia di prodotto.</p>
 <h2>3. Proprietà intellettuale</h2><p>Testi, foto, logo e grafica di questo sito appartengono a Ceravolo Infissi o sono usati con autorizzazione. Non è consentito copiarli, riprodurli o usarli a fini commerciali senza il nostro consenso scritto. Puoi condividere i link alle pagine liberamente.</p>
