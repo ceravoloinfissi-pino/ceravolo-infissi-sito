@@ -145,7 +145,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
     nav = "".join(f'<li><a href="{p}"{" aria-current=page" if (active or path)==p else ""}>{n}</a></li>' for p, n in NAV)
     orari = f'<li>{esc(SITE["orari"])}</li>' if SITE["orari"] else '<li>Sopralluoghi su appuntamento</li>'
     prod_links = "".join(f'<li><a href="{p["slug"]}">{esc(p["short"])}</a></li>' for p in PRODUCTS)
-    zone_links = "".join(f'<li><a href="{z["slug"]}">Infissi {esc(z["name"])}</a></li>' for z in ZONES)
+    zone_links = "".join(f'<li><a href="{z["slug"]}">{esc(z["name"])}</a></li>' for z in ZONES)
     robots = "noindex, follow" if noindex else "index, follow, max-image-preview:large"
     gsc_meta = f'<meta name="google-site-verification" content="{esc(SITE["gsc"])}">' if SITE.get("gsc") else ""
     consent = consent_html()
@@ -739,7 +739,7 @@ def prodotti():
 
 def zone_hub():
     crumbs = [("zone-servite.html", "Zone servite")]
-    cards = "".join(f'<a class="card" href="{z["slug"]}"><h3>Infissi {esc(z["name"])}</h3><p>{esc(z["lead"])}</p><span class="more">Vai alla pagina</span></a>' for z in ZONES)
+    cards = "".join(f'<a class="card" href="{z["slug"]}"><h3>{esc(z["name"])}</h3><p>{esc(z["lead"])}</p><span class="more">Vai alla pagina</span></a>' for z in ZONES)
     body = page_hero("Zone servite: infissi a Torino, provincia e Piemonte", "Dalla nostra officina di Alpignano raggiungiamo Torino e i comuni della cintura in tempi brevi, per sopralluoghi, posa e assistenza.", crumbs) + f"""
 <section class="s"><div class="wrap">
 <div class="intro"><p>Essere vicini al cliente è parte del nostro modo di lavorare: significa sopralluoghi rapidi, posa senza ritardi e, soprattutto, <strong>assistenza tecnica quando serve</strong>. Lavoriamo a <strong>Torino</strong> e in tutta la <strong>provincia</strong>; per progetti in altre zone del <strong>Piemonte</strong> contattaci e valutiamo insieme.</p></div>
