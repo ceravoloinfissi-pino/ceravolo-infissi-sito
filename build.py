@@ -875,7 +875,7 @@ def contatti():
 <li><strong>Officina:</strong> {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']})</li>
 <li><strong>Orari:</strong> {orari}</li></ul>
 <p>Il sopralluogo lo facciamo direttamente a casa tua, a Torino e in provincia.</p>
-{pic(LAB_EST,'wide')}<div style="height:18px"></div>
+
 <p class="btn-row"><a class="btn btn-outline" href="{SITE['gbp']}" target="_blank" rel="noopener">★ Recensioni su Google</a> <a class="btn btn-ghost" href="{SITE['gbp']}" target="_blank" rel="noopener">Apri su Google Maps</a></p>
 <h3 style="margin-top:26px">Domande frequenti</h3>
 {faq_html([("Il sopralluogo ha un costo?","No, è gratuito e senza impegno."),("Cosa comprende il preventivo?","Materiali, vetri, accessori, posa e smaltimento dei vecchi infissi, voce per voce."),("Posso mandarvi delle foto prima del sopralluogo?","Certo: su WhatsApp ci aiutano a capire già in anticipo cosa serve.")])}
