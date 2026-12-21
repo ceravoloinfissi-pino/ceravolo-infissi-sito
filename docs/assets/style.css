@@ -7,7 +7,7 @@
 :root{
   --gold:#A48459;--gold-2:#9A7B52;--btn:#92734A;--btn-h:#A48459;
   --white:#FFFFFF;--cream:#FAF5E5;
-  --bg:#343434;--bg-sec:#242424;--bg-dark:#0E0D06;--bg-hero:#141006;--bg-card:#0E0D06;--bg-subtle:#2E2D2A;
+  --bg:#2B2B2B;--bg-sec:#1B1B1B;--bg-dark:#0E0D06;--bg-hero:#141006;--bg-card:#0E0D06;--bg-subtle:#2E2D2A;
   --text:#FFFFFF;--muted:#cfcac0;--line:rgba(255,255,255,.10);
   --wa:#25d366;--max:1200px;--radius:8px;
 }
