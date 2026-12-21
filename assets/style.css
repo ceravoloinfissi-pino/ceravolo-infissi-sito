@@ -5,7 +5,7 @@
 @font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/inter-bold.woff") format("woff")}
 @font-face{font-family:"Montserrat";font-style:normal;font-weight:400 700;font-display:swap;src:url("fonts/montserrat-var.woff") format("woff")}
 :root{
-  --gold:#D9C3A0;--gold-2:#CDB590;--btn:#C9B08A;--btn-h:#D3BC97;
+  --gold:#C6AA7E;--gold-2:#BB9F73;--btn:#B99C70;--btn-h:#CBB088;
   --white:#FFFFFF;--cream:#FAF5E5;
   --bg:#343434;--bg-sec:#242424;--bg-dark:#0E0D06;--bg-hero:#141006;--bg-card:#0E0D06;--bg-subtle:#2E2D2A;
   --text:#FFFFFF;--muted:#cfcac0;--line:rgba(255,255,255,.10);
@@ -56,14 +56,14 @@ nav.main a:hover,nav.main a[aria-current=page]{color:var(--gold)}
 
 /* pulsanti a pillola */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;border-radius:25px;font-family:Inter,sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:.2s;line-height:1.2;text-align:center}
-.btn-primary{background:#D9C3A0;color:#000;border-color:#D9C3A0;box-shadow:0 6px 22px rgba(217,195,160,.28)}
+.btn-primary{background:#C6AA7E;color:#000;border-color:#C6AA7E;box-shadow:0 6px 22px rgba(198,170,126,.28)}
 /* passaggio del mouse uguale per tutti i pulsanti (tranne WhatsApp): nero con scritta e bordo oro */
-.btn-ghost:hover,.btn-ghost:focus-visible,.zones a:hover,.zones a:focus-visible{background:#000;color:var(--btn);border-color:var(--btn);box-shadow:0 6px 22px rgba(201,176,138,.25)}
+.btn-ghost:hover,.btn-ghost:focus-visible,.zones a:hover,.zones a:focus-visible{background:#000;color:var(--btn);border-color:var(--btn);box-shadow:0 6px 22px rgba(185,156,112,.25)}
 .btn-ghost{border-color:#fff;color:#fff;background:transparent}
 .btn-outline{border-color:var(--btn);color:var(--btn);background:transparent}
 .btn-wa{background:var(--wa);color:#062e17}
-.btn-primary:hover,.btn-primary:focus-visible,.btn-primary:active{background:#000;color:#D9C3A0;border-color:#D9C3A0;box-shadow:0 6px 22px rgba(217,195,160,.25)}
-.btn-outline:hover,.btn-outline:focus-visible,.btn-outline:active{background:#D9C3A0;color:#000;border-color:#D9C3A0;box-shadow:0 6px 22px rgba(217,195,160,.28)}
+.btn-primary:hover,.btn-primary:focus-visible,.btn-primary:active{background:#000;color:#C6AA7E;border-color:#C6AA7E;box-shadow:0 6px 22px rgba(198,170,126,.25)}
+.btn-outline:hover,.btn-outline:focus-visible,.btn-outline:active{background:#C6AA7E;color:#000;border-color:#C6AA7E;box-shadow:0 6px 22px rgba(198,170,126,.28)}
 .btn-wa{border:2px solid var(--wa)}
 .btn-wa:hover,.btn-wa:focus-visible,.btn-wa:active{background:#000;color:var(--wa);border-color:var(--wa);box-shadow:0 6px 22px rgba(37,211,102,.28)}
 .btn-sm{padding:12px 20px;font-size:13px;white-space:nowrap}
@@ -156,11 +156,11 @@ details[open] summary::after{content:"–"}
 details > div{padding:0 0 16px;color:var(--muted)}
 
 /* banda CTA con immagine di sfondo e riquadro scuro centrale (come l'originale) */
-.cta-sec{position:relative;padding:90px 0;background:radial-gradient(ellipse 60% 90% at 50% 50%,rgba(217,195,160,.14),rgba(217,195,160,0) 70%),#0E0D06;border-top:1px solid rgba(217,195,160,.25);border-bottom:1px solid rgba(217,195,160,.25)}
-.cta-box{max-width:620px;margin:0 auto;text-align:center;background:var(--bg-hero);border:1px solid rgba(217,195,160,.35);box-shadow:0 20px 60px rgba(0,0,0,.45);border-radius:var(--radius);padding:44px 40px}
+.cta-sec{position:relative;padding:90px 0;background:radial-gradient(ellipse 60% 90% at 50% 50%,rgba(198,170,126,.14),rgba(198,170,126,0) 70%),#0E0D06;border-top:1px solid rgba(198,170,126,.25);border-bottom:1px solid rgba(198,170,126,.25)}
+.cta-box{max-width:620px;margin:0 auto;text-align:center;background:var(--bg-hero);border:1px solid rgba(198,170,126,.35);box-shadow:0 20px 60px rgba(0,0,0,.45);border-radius:var(--radius);padding:44px 40px}
 .cta-box p{color:var(--white)}
 .cta-box .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px}
-.cta-final{position:relative;padding:90px 0;text-align:center;background:radial-gradient(ellipse 70% 120% at 50% 0%,rgba(217,195,160,.16),rgba(217,195,160,0) 70%),#0E0D06;border-top:1px solid rgba(217,195,160,.35)}
+.cta-final{position:relative;padding:90px 0;text-align:center;background:radial-gradient(ellipse 70% 120% at 50% 0%,rgba(198,170,126,.16),rgba(198,170,126,0) 70%),#0E0D06;border-top:1px solid rgba(198,170,126,.35)}
 .cta-final h2{max-width:960px;margin-left:auto;margin-right:auto}
 .cta-final p{color:#cfc8b8}
 .cta-final p{max-width:620px;margin:0 auto 24px}
@@ -317,14 +317,14 @@ form.lead .or:before,form.lead .or:after{content:"";flex:1;height:1px;background
 .split.story{grid-template-columns:300px 1fr;align-items:center;max-width:1000px;margin-left:auto;margin-right:auto}
 @media(max-width:760px){.split.story{grid-template-columns:1fr}.split.story>div:first-child{max-width:260px;margin:0 auto}}
 /* "Chiama ora" uguale a "Richiedi sopralluogo" */
-.btn-outline[href^="tel:"]{background:#D9C3A0;color:#000;border-color:#D9C3A0;box-shadow:0 6px 22px rgba(217,195,160,.28)}
-.btn-outline[href^="tel:"]:hover,.btn-outline[href^="tel:"]:focus-visible,.btn-outline[href^="tel:"]:active{background:#000;color:#D9C3A0;border-color:#D9C3A0;box-shadow:0 6px 22px rgba(217,195,160,.25)}
+.btn-outline[href^="tel:"]{background:#C6AA7E;color:#000;border-color:#C6AA7E;box-shadow:0 6px 22px rgba(198,170,126,.28)}
+.btn-outline[href^="tel:"]:hover,.btn-outline[href^="tel:"]:focus-visible,.btn-outline[href^="tel:"]:active{background:#000;color:#C6AA7E;border-color:#C6AA7E;box-shadow:0 6px 22px rgba(198,170,126,.25)}
 
 /* Badge recensioni Google */
-.gbadge{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid rgba(217,195,160,.45);border-radius:30px;background:rgba(255,255,255,.04);color:#e8e3d8;text-decoration:none;font-size:14px;transition:background .2s,border-color .2s}
+.gbadge{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid rgba(198,170,126,.45);border-radius:30px;background:rgba(255,255,255,.04);color:#e8e3d8;text-decoration:none;font-size:14px;transition:background .2s,border-color .2s}
 .gbadge strong{font-family:Inter,sans-serif;font-size:1.15rem;color:#fff}
 .gbadge .stars{font-size:.95rem}
 .gbadge b{color:#fff}
-.gbadge:hover,.gbadge:focus-visible{background:rgba(217,195,160,.14);border-color:#D9C3A0}
+.gbadge:hover,.gbadge:focus-visible{background:rgba(198,170,126,.14);border-color:#C6AA7E}
 .hero-g{margin-top:18px}
 .wa-float:hover::before,.wa-float:focus-visible::before{opacity:0;animation:none}
