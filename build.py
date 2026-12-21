@@ -20,7 +20,7 @@ SITE = {
     "ig": "https://www.instagram.com/ceravoloinfissi",
     "orari": None,
     # --- Tracciamento (si attiva solo col consenso del visitatore) ---
-    "ga4": "",            # ID Google Analytics 4, es. "G-ABC123XYZ"  (DA INSERIRE)
+    "ga4": "G-6M2MHKP6ZX",          # ID Google Analytics 4 (attivo solo nella versione online, non nell'anteprima)
     "stat": True,         # True = banner + policy prevedono le statistiche GA4
     "meta_pixel": "",     # ID Pixel di Meta (Facebook/Instagram), es. "123456789012345"
     "mkt": False,         # True quando si attiva il Pixel: aggiunge la categoria Marketing al banner
@@ -114,7 +114,7 @@ def localbusiness():
 def consent_html():
     if not (SITE["stat"] or SITE["mkt"]): return ""
     cats = ("s" if SITE["stat"] else "") + ("m" if SITE["mkt"] else "")
-    cfg = json.dumps({"ga4": SITE["ga4"], "px": SITE["meta_pixel"] if SITE["mkt"] else "", "cats": cats})
+    cfg = json.dumps({"ga4": SITE["ga4"] if LIVE else "", "px": SITE["meta_pixel"] if SITE["mkt"] else "", "cats": cats})
     quali = " e ".join(x for x in (("statistici (Google Analytics), per capire come migliorare il sito" if SITE["stat"] else ""),
                                    ("di marketing (Meta), per mostrarti le nostre offerte su Facebook e Instagram" if SITE["mkt"] else "")) if x)
     mk = ('<label class="cb-cat"><input type="checkbox" name="mkt"><span><strong>Marketing</strong> Pixel di Meta: misura le visite arrivate dalle nostre campagne su Facebook e Instagram e ci permette di mostrarti i nostri annunci.</span></label>' if SITE["mkt"] else "")
