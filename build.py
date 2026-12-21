@@ -15,7 +15,7 @@ SITE = {
     "street": "Via dei Ronchi 51/B", "cap": "10091", "city": "Alpignano", "prov": "TO",
     "fb": "https://www.facebook.com/ceravoloinfissi",
     "gbp": "https://maps.app.goo.gl/naNBkkmWqEahBwmT9",          # scheda Google Business Profile
-    "gbp_voto": "5,0", "gbp_n": 12,   # aggiornare quando crescono le recensioni
+    "gbp_voto": "5,0", "gbp_n": 13,   # aggiornare quando crescono le recensioni
     "gbp_cid": "https://maps.google.com/?cid=8017892061778942660", "lat": 45.10745, "lng": 7.51352,
     "ig": "https://www.instagram.com/ceravoloinfissi",
     "orari": None,
@@ -262,12 +262,17 @@ REVIEWS = {
 }
 STARS = '<span class="stars" aria-label="5 stelle su 5">★★★★★</span>'
 
+def gbadge(extra=""):
+    """Badge cliccabile: voto e numero di recensioni, porta alla scheda Google."""
+    return (f'<a class="gbadge{extra}" href="{SITE["gbp"]}" target="_blank" rel="noopener" aria-label="Voto {SITE["gbp_voto"]} su 5 con {SITE["gbp_n"]} recensioni su Google: leggile sulla nostra scheda">'
+            f'<strong>{SITE["gbp_voto"]}</strong>{STARS}<span><b>Google</b> · {SITE["gbp_n"]} recensioni</span></a>')
+
 def reviews_block(keys, titolo="Cosa dicono i nostri clienti"):
     cards = "".join(f"""<figure class="rev">{STARS}<blockquote>“{esc(REVIEWS[k]['t'])}”</blockquote>
 <figcaption><span class="rev-av" aria-hidden="true">{REVIEWS[k]['n'][0]}</span><span><strong>{esc(REVIEWS[k]['n'])}</strong><small>Recensione Google · {esc(REVIEWS[k]['tag'])}</small></span></figcaption></figure>""" for k in keys)
     g = "g3" if len(keys) >= 3 else "g2"
     return f"""<div class="rev-head"><div><h2>{titolo}</h2>
-<p class="rev-score"><strong>{SITE['gbp_voto']}</strong> {STARS} <span>{SITE['gbp_n']} recensioni su Google</span></p></div>
+{gbadge()}</div>
 <a class="btn btn-outline" href="{SITE['gbp']}" target="_blank" rel="noopener">Leggi tutte le recensioni</a></div>
 <div class="grid {g} rev-grid">{cards}</div>"""
 
@@ -668,6 +673,7 @@ def home():
 <p class="lead">Contattaci senza impegno per una consulenza o un sopralluogo gratuito <strong>oggi stesso</strong>!</p>
 <div class="ctas"><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo</a><a class="btn btn-outline" href="{TEL_LINK}" aria-label="Chiama ora il {SITE['tel']}">{TELI} Chiama ora</a></div>
 <ul class="badges"><li>Oltre 30 anni di esperienza</li><li>Produzione propria ad Alpignano</li><li>Assistenza tecnica continua</li></ul>
+{gbadge(" hero-g")}
 </div></div>
 <div class="hero-img">{pic(("finestra-ad-arco-alluminio-torino","Finestra ad arco su misura installata a Torino"), eager=True, sizes="(max-width:900px) 100vw, 46vw")}</div>
 </section>

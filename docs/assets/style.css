@@ -318,3 +318,11 @@ form.lead .or:before,form.lead .or:after{content:"";flex:1;height:1px;background
 /* "Chiama ora" uguale a "Richiedi sopralluogo" */
 .btn-outline[href^="tel:"]{background:#DCA54A;color:#000;border-color:#DCA54A;box-shadow:0 6px 22px rgba(220,165,74,.28)}
 .btn-outline[href^="tel:"]:hover,.btn-outline[href^="tel:"]:focus-visible,.btn-outline[href^="tel:"]:active{background:#000;color:#DCA54A;border-color:#DCA54A;box-shadow:0 6px 22px rgba(220,165,74,.25)}
+
+/* Badge recensioni Google */
+.gbadge{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border:1px solid rgba(220,165,74,.45);border-radius:30px;background:rgba(255,255,255,.04);color:#e8e3d8;text-decoration:none;font-size:14px;transition:background .2s,border-color .2s}
+.gbadge strong{font-family:Inter,sans-serif;font-size:1.15rem;color:#fff}
+.gbadge .stars{font-size:.95rem}
+.gbadge b{color:#fff}
+.gbadge:hover,.gbadge:focus-visible{background:rgba(220,165,74,.14);border-color:#DCA54A}
+.hero-g{margin-top:18px}
