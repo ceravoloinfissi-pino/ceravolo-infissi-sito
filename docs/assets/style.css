@@ -56,13 +56,13 @@ nav.main a:hover,nav.main a[aria-current=page]{color:var(--gold)}
 
 /* pulsanti a pillola */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;border-radius:25px;font-family:Inter,sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:.2s;line-height:1.2;text-align:center}
-.btn-primary{background:#F3E9D2;color:#8F6B30;border-color:#F3E9D2;box-shadow:0 6px 22px rgba(243,233,210,.18)}
+.btn-primary{background:#DCA54A;color:#000;border-color:#DCA54A;box-shadow:0 6px 22px rgba(220,165,74,.28)}
 /* passaggio del mouse uguale per tutti i pulsanti (tranne WhatsApp): nero con scritta e bordo oro */
 .btn-ghost:hover,.btn-ghost:focus-visible,.zones a:hover,.zones a:focus-visible{background:#000;color:var(--btn);border-color:var(--btn);box-shadow:0 6px 22px rgba(195,142,46,.25)}
 .btn-ghost{border-color:#fff;color:#fff;background:transparent}
 .btn-outline{border-color:var(--btn);color:var(--btn);background:transparent}
 .btn-wa{background:var(--wa);color:#062e17}
-.btn-primary:hover,.btn-primary:focus-visible,.btn-primary:active,.btn-outline:hover,.btn-outline:focus-visible,.btn-outline:active{background:#C9A86C;color:#000;border-color:#C9A86C;box-shadow:0 6px 22px rgba(195,142,46,.35)}
+.btn-primary:hover,.btn-primary:focus-visible,.btn-primary:active,.btn-outline:hover,.btn-outline:focus-visible,.btn-outline:active{background:#EDC170;color:#000;border-color:#EDC170;box-shadow:0 6px 22px rgba(195,142,46,.35)}
 .btn-wa:hover{background:#1fbd5a;color:#062e17}
 .btn-sm{padding:12px 20px;font-size:13px;white-space:nowrap}
 .more{color:var(--white);font-weight:500;font-size:14px}
