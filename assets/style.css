@@ -56,7 +56,7 @@ nav.main a:hover,nav.main a[aria-current=page]{color:var(--gold)}
 
 /* pulsanti a pillola */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 30px;border-radius:25px;font-family:Inter,sans-serif;font-weight:700;font-size:15px;text-transform:uppercase;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:.2s;line-height:1.2;text-align:center}
-.btn-primary{background:#D9BE8A;color:#000;border-color:#D9BE8A;box-shadow:0 6px 22px rgba(217,190,138,.30)}
+.btn-primary{background:#fff;color:#9A7438;border-color:#fff;box-shadow:0 6px 22px rgba(255,255,255,.16)}
 /* passaggio del mouse uguale per tutti i pulsanti (tranne WhatsApp): nero con scritta e bordo oro */
 .btn-ghost:hover,.btn-ghost:focus-visible,.zones a:hover,.zones a:focus-visible{background:#000;color:var(--btn);border-color:var(--btn);box-shadow:0 6px 22px rgba(195,142,46,.25)}
 .btn-ghost{border-color:#fff;color:#fff;background:transparent}
