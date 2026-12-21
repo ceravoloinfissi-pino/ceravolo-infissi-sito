@@ -177,7 +177,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Ceravolo Infissi, torna alla home">{LOGO}</a>
 <nav class="main" aria-label="Menu principale"><ul>{nav}</ul></nav>
-<a class="btn btn-primary btn-sm hide-m" href="contatti.html#sopralluogo">{CALI} Richiedi sopralluogo gratuito</a>
+<a class="btn btn-primary btn-sm hide-m" href="contatti.html#sopralluogo">Richiedi sopralluogo gratuito</a>
 <button class="menu-btn" aria-expanded="false" aria-label="Apri il menu">Menu</button>
 </div></header>
 <main id="contenuto">
@@ -234,13 +234,13 @@ def lead_form(title="Richiedi il sopralluogo gratuito", comune=None):
 def cta_band(h="Richiedi il tuo sopralluogo gratuito oggi stesso!", p="Ceravolo Infissi offre soluzioni personalizzate per ogni tipo di serramento, con un servizio attento e professionale dal 1994. Sopralluogo e preventivo dettagliato senza impegno."):
     return f"""<section class="cta-final"><div class="wrap">
 <h2>{h}</h2><p>{p}</p>
-<a class="btn btn-primary" href="contatti.html#sopralluogo">{CALI} Richiedi sopralluogo gratuito</a>
+<a class="btn btn-primary" href="contatti.html#sopralluogo">{CALI} Richiedi sopralluogo</a>
 </div></section>"""
 
 def cta_box(h="Richiedi il tuo sopralluogo gratuito oggi stesso!", p="Veniamo a casa tua, prendiamo le misure e ti consigliamo la soluzione migliore. Senza impegno."):
     return f"""<section class="cta-sec"><div class="wrap"><div class="cta-box">
 <h2>{h}</h2><p>{p}</p>
-<div class="ctas"><a class="btn btn-primary" href="contatti.html#sopralluogo">{CALI} Richiedi sopralluogo gratuito</a><a class="btn btn-wa btn-round" href="{WA_LINK}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">{WAI('wa-ico lg')}</a></div>
+<div class="ctas"><a class="btn btn-primary" href="contatti.html#sopralluogo">{CALI} Richiedi sopralluogo</a><a class="btn btn-wa btn-round" href="{WA_LINK}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">{WAI('wa-ico lg')}</a></div>
 </div></div></section>"""
 
 STEPS = """<div class="steps">
@@ -369,7 +369,7 @@ def product_page(p):
 <h2 style="font-size:1.35rem;margin-top:1.2em">Perché sceglierli</h2>
 <ul class="check">{''.join(f'<li>{x}</li>' for x in p['pros'])}</ul>
 <p><strong>Per chi sono indicati:</strong> {p['forwho']}</p>
-<p><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi un sopralluogo gratuito</a></p>
+<p><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo</a></p>
 </div>
 <div>{((pic(p['img'],'r43') + ('<div style="height:16px"></div>' + pic(p['img0'],'r43') if p.get('img0') else '') + ('<div style="height:16px"></div>' + pic(p.get('img2', LAB2),'r43') if p.get('img2', LAB2) else '')) if p.get('img') else pic(LAB_OP,'r43'))}</div>
 </div></section>
@@ -569,7 +569,7 @@ POSTS.extend([
 <ul class="check"><li><strong>Scegliere solo in base al prezzo più basso.</strong> Un serramento economico che isola male costa di più negli anni.</li><li><strong>Rivolgersi a chi rivende senza produrre.</strong> Più passaggi significano tempi più lunghi e assistenza più difficile. <a href="produttore-infissi-o-rivenditore.html">Leggi la differenza</a>.</li><li><strong>Sottovalutare le grandi aperture.</strong> Portefinestre e vetrate ampie richiedono profili e ferramenta adeguati.</li><li><strong>Ignorare lo stile della casa.</strong> Il serramento deve stare bene con l'architettura, dentro e fuori.</li></ul>
 <h2>Ceravolo Infissi: produttore diretto per chi vuole qualità vera</h2>
 <p>Dal 1994 produciamo serramenti su misura nella nostra officina di Alpignano e li installiamo a Torino e in provincia. Progettiamo ogni serramento in base a dimensioni, architettura ed esposizione della tua casa, e restiamo il tuo riferimento anche dopo la posa.</p>
-<p><a class="btn btn-primary" href="contatti.html#sopralluogo">{CALI} Richiedi un sopralluogo gratuito</a></p>"""),
+<p><a class="btn btn-primary" href="contatti.html#sopralluogo">{CALI} Richiedi sopralluogo</a></p>"""),
 ])
 
 POSTS.insert(0, dict(slug="bonus-infissi-2027-torino.html", date="2026-12-21",
@@ -645,7 +645,7 @@ def home():
 <p class="lead"><strong>Finestre, porte, vetrate, sistemi oscuranti</strong>: troviamo insieme la soluzione più adatta al tuo progetto. Produzione propria ad Alpignano, installazione con il nostro personale e assistenza diretta <strong>dal 1994</strong> su Torino e provincia.</p>
 <p class="lead">Ti guidiamo passo dopo passo nella scelta dei tuoi <strong>serramenti</strong> per migliorare comfort, sicurezza, isolamento ed estetica della tua casa.</p>
 <p class="lead">Contattaci senza impegno per una consulenza o un sopralluogo gratuito <strong>oggi stesso</strong>!</p>
-<div class="ctas"><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo gratuito</a><a class="btn btn-outline" href="{TEL_LINK}" aria-label="Chiama ora il {SITE['tel']}">{TELI} Chiama ora</a></div>
+<div class="ctas"><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo</a><a class="btn btn-outline" href="{TEL_LINK}" aria-label="Chiama ora il {SITE['tel']}">{TELI} Chiama ora</a></div>
 <ul class="badges"><li>Oltre 30 anni di esperienza</li><li>Produzione propria ad Alpignano</li><li>Assistenza tecnica continua</li></ul>
 </div></div>
 <div class="hero-img">{pic(("finestra-ad-arco-alluminio-torino","Finestra ad arco su misura installata a Torino"), eager=True, sizes="(max-width:900px) 100vw, 46vw")}</div>
@@ -827,7 +827,7 @@ def chi_siamo():
 <section class="s"><div class="wrap split">
 <div>{pic(LAB_EST,'r43')}</div>
 <div><h2>L'officina di Alpignano</h2><p>Qui progettiamo e produciamo su misura finestre, portefinestre e serramenti per le case di Torino e provincia. Il sopralluogo lo facciamo direttamente a casa tua: vediamo le aperture, prendiamo le misure e ti consigliamo sul posto.</p>
-<p><a class="btn btn-primary" href="contatti.html#sopralluogo">{CALI} Prenota il sopralluogo gratuito</a></p></div>
+<p><a class="btn btn-primary" href="contatti.html#sopralluogo">{CALI} Richiedi sopralluogo</a></p></div>
 </div>
 <div class="wrap" style="margin-top:40px"><div class="center intro"><h3>Dal profilo grezzo al serramento posato</h3><p>Lavoriamo i profili nella nostra officina, assembliamo i serramenti su misura e li consegniamo noi con i nostri mezzi, pronti per la posa.</p></div>
 <div class="grid g4 gallery steps-gal">{"".join(f'<figure>{pic(x,"r34",sizes="(max-width:640px) 100vw, 25vw")}<figcaption><strong>{i}.</strong> {t}</figcaption></figure>' for i,(x,t) in enumerate([(LAB_MAG,"I profili arrivano in magazzino"),(TRONC,"Taglio su misura dei profili"),(PINO_LAB,"Lavorazione in officina"),(TELAI_BLU,"Assemblaggio dei telai"),(LAB_LEGNO,"Finiture anche effetto legno"),(LAB1,"Serramenti pronti per la consegna"),(FURGONE,"Trasporto con i nostri mezzi"),(PINO_POSA,"Posa fatta da noi")],1))}</div></div>
