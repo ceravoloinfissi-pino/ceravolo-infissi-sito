@@ -330,5 +330,5 @@ form.lead .or:before,form.lead .or:after{content:"";flex:1;height:1px;background
 .wa-float:hover::before,.wa-float:focus-visible::before{opacity:0;animation:none}
 
 /* Header e barra superiore più larghi su desktop */
-.topbar .wrap,header.site .wrap{max-width:1600px;padding-left:40px;padding-right:40px}
+.topbar .wrap,header.site .wrap{max-width:1400px;padding-left:40px;padding-right:40px}
 @media (max-width:860px){.topbar .wrap,header.site .wrap{padding-left:20px;padding-right:20px}}
