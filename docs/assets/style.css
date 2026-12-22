@@ -201,7 +201,7 @@ footer.site li{margin-bottom:8px}
 @media (max-width:520px){.fgrid{grid-template-columns:1fr}}
 
 /* barra fissa mobile + WhatsApp */
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;grid-template-columns:1fr 1fr;gap:8px;padding:9px;background:#000;border-top:1px solid var(--line)}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;grid-template-columns:1fr;gap:8px;padding:9px;background:#000;border-top:1px solid var(--line)}
 .mbar .btn{padding:13px 10px}
 @media (max-width:860px){.mbar{display:grid}}
 .wa-ico{display:inline-flex;vertical-align:-4px;width:20px;height:20px;color:var(--wa)}
@@ -328,3 +328,7 @@ form.lead .or:before,form.lead .or:after{content:"";flex:1;height:1px;background
 .gbadge:hover,.gbadge:focus-visible{background:rgba(146,115,74,.14);border-color:#A48459}
 .hero-g{margin-top:18px}
 .wa-float:hover::before,.wa-float:focus-visible::before{opacity:0;animation:none}
+
+/* Header e barra superiore più larghi su desktop */
+.topbar .wrap,header.site .wrap{max-width:1600px;padding-left:40px;padding-right:40px}
+@media (max-width:860px){.topbar .wrap,header.site .wrap{padding-left:20px;padding-right:20px}}
