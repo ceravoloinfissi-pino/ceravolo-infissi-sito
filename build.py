@@ -1109,7 +1109,7 @@ def professionisti():
             ("Fate sopralluoghi e rilievi in cantiere?","Sì. Prima della produzione veniamo in cantiere a verificare le misure dei fori finiti, così il serramento arriva esatto e la posa non riserva sorprese."),
             ("Fornite i valori di trasmittanza per le pratiche di detrazione?","Sì: per ogni serramento indichiamo la trasmittanza (Uw) e consegniamo la documentazione tecnica necessaria alle pratiche. Trovi un riepilogo delle agevolazioni nella nostra <a href=\"bonus-infissi-2027-torino.html\">guida al bonus infissi 2027</a>."),
             ("Realizzate serramenti fuori standard?","Sì, essendo produttori lavoriamo su misura: archi, grandi vetrate, scorrevoli, forme speciali e serramenti per edifici storici con vincoli estetici."),
-            ("Lavorate anche fuori dalla provincia di Torino?","Sì. Oltre a Torino e provincia seguiamo cantieri nelle Langhe e nel Monferrato, e valutiamo progetti nel resto del Piemonte.")]
+            ("Lavorate anche fuori dalla provincia di Torino?","Sì. Oltre a Torino e provincia seguiamo cantieri in tutto il Piemonte, dalle Langhe al Monferrato.")]
     def scheda(x):
         rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in x["dati"])
         tab = f'<table class="tbl sk-tbl">{rows}</table>' if rows else '<p class="sk-note">Scheda tecnica, sezioni e valori disponibili su richiesta.</p>'
@@ -1160,7 +1160,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();
 }});}})();
 </script>"""
     body = page_hero("Serramenti su misura per architetti, geometri e progettisti a Torino",
-                     "Un produttore diretto per i tuoi progetti: schede tecniche, valori di trasmittanza, invio dei file DWG e rilievo in cantiere. Dalla nostra officina di Alpignano a Torino, provincia e Piemonte.", crumbs) + f"""
+                     "Un produttore diretto per i tuoi progetti: schede tecniche, valori di trasmittanza, invio dei file DWG e rilievo in cantiere. Dalla nostra officina di Alpignano a Torino, provincia e in tutto il Piemonte.", crumbs) + f"""
 <section class="s"><div class="wrap split" style="align-items:start">
 <div><h2>Un serramentista che parla la tua lingua</h2>
 <p>Quando progetti una ristrutturazione o una nuova costruzione ti serve un fornitore che legga il progetto, rispetti le scelte architettoniche e consegni serramenti esatti al millimetro. Ceravolo Infissi produce su misura nella propria <a href="produzione-infissi-torino.html">officina di Alpignano</a> dal 1994: chi studia il tuo abaco è lo stesso che costruisce e installa i serramenti.</p>
@@ -1182,7 +1182,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();
 <p>Nelle ristrutturazioni con detrazione fiscale servono dati precisi: per ogni serramento indichiamo la <strong>trasmittanza termica (Uw)</strong> e forniamo la documentazione tecnica richiesta per la pratica. Lavoriamo spesso su condomini, case indipendenti e cascine in cui il geometra coordina più lavorazioni: ti diamo tempi chiari e un referente unico.</p>
 <p>Approfondisci nella nostra <a href="bonus-infissi-2027-torino.html">guida al bonus infissi 2027</a>.</p>
 <h2 style="margin-top:1.2em">Dove lavoriamo</h2>
-<p>Seguiamo cantieri a <a href="infissi-torino.html">Torino</a> e in tutta la provincia, da <a href="infissi-rivoli.html">Rivoli</a> a <a href="infissi-pianezza.html">Pianezza</a>, da <a href="infissi-venaria-reale.html">Venaria</a> a <a href="infissi-cirie.html">Ciriè</a>, oltre alle <a href="infissi-langhe.html">Langhe</a> e al <a href="infissi-monferrato.html">Monferrato</a>. Per progetti nel resto del Piemonte valutiamo insieme tempi e logistica.</p>
+<p>Seguiamo cantieri a <a href="infissi-torino.html">Torino</a> e in tutta la provincia, da <a href="infissi-rivoli.html">Rivoli</a> a <a href="infissi-pianezza.html">Pianezza</a>, da <a href="infissi-venaria-reale.html">Venaria</a> a <a href="infissi-cirie.html">Ciriè</a>, oltre alle <a href="infissi-langhe.html">Langhe</a> e al <a href="infissi-monferrato.html">Monferrato</a>. E lavoriamo in tutto il Piemonte: concordiamo insieme tempi e logistica del cantiere.</p>
 <h2 style="margin-top:1.2em">Domande frequenti</h2>{faq_html(faqs)}</div>
 <div class="card" id="invia-progetto">{form}</div>
 </div></section>{cta_band("Hai un progetto in corso? Parliamone.", "Mandaci il progetto o chiamaci: ti rispondiamo noi, dall'officina.")}"""
@@ -1191,7 +1191,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();
            "audience": {"@type": "BusinessAudience", "audienceType": "Architetti, geometri, ingegneri, imprese edili"},
            "areaServed": [{"@type": "AdministrativeArea", "name": "Città metropolitana di Torino"}, {"@type": "AdministrativeArea", "name": "Piemonte"}]}
     return layout(slug, "Serramenti per architetti e geometri a Torino | Ceravolo Infissi",
-                  "Serramenti su misura per architetti, geometri e imprese a Torino e in Piemonte: schede tecniche, valori Uw, invio file DWG e foto, rilievo in cantiere. Produttore dal 1994.",
+                  "Serramenti su misura per architetti, geometri e imprese a Torino e in tutto il Piemonte: schede tecniche, valori Uw, invio file DWG e foto, rilievo in cantiere. Produttore dal 1994.",
                   body, crumbs=crumbs, schema=[faq_schema(faqs), svc])
 
 def notfound():
