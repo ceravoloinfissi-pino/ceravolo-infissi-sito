@@ -80,9 +80,7 @@ def ph(label, cls=""):
     return f'<div class="ph {cls}" role="img" aria-label="{esc(label)}"><span>{esc(label)}</span></div>'
 
 # ------------------------------------------------------------------ NAV
-NAV = [("index.html", "Home"), ("prodotti.html", "Prodotti"), ("zone-servite.html", "Zone servite"),
-       ("lavori-realizzati.html", "Lavori"), ("assistenza.html", "Assistenza"),
-       ("chi-siamo.html", "Chi siamo"), ("blog.html", "Blog"), ("contatti.html", "Contatti")]
+NAV = [('index.html', 'Home'), ('prodotti.html', 'Prodotti'), ('lavori-realizzati.html', 'Lavori'), ('assistenza.html', 'Assistenza'), ('chi-siamo.html', 'Chi siamo'), ('zone-servite.html', 'Zone servite'), ('blog.html', 'Blog'), ('contatti.html', 'Contatti')]
 
 PRODUCTS = []   # riempito sotto
 ZONES = []
