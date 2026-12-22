@@ -350,3 +350,18 @@ a.zcard:hover .more,a.zcard:focus-visible .more{background:#000;color:var(--gold
   .hero .txt{padding-top:250px}
   .hero h1{text-shadow:0 2px 18px rgba(0,0,0,.65)}
 }
+
+/* Area professionisti (bozza) */
+form.pform input,form.pform select,form.pform textarea{width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,.18);border-radius:6px;font:inherit;font-size:16px;background:#1b1a14;color:#fff}
+form.pform input:focus,form.pform select:focus,form.pform textarea:focus{outline:2px solid var(--gold);border-color:var(--gold)}
+form.pform input[type=file]{padding:10px;cursor:pointer}
+form.pform input[type=file]::file-selector-button{background:var(--btn);color:#fff;border:0;border-radius:20px;padding:8px 16px;margin-right:12px;font-weight:600;cursor:pointer}
+form.pform .row{margin-bottom:14px}form.pform label{display:block;font-weight:600;margin-bottom:6px}
+form.pform .hint{font-weight:400;color:var(--muted);font-size:.85em}
+form.pform .privacy{display:flex;gap:10px;align-items:flex-start}form.pform .privacy input{width:auto;margin-top:4px}
+form.pform .pf-msg{margin:12px 0 0;color:var(--gold);font-weight:600}
+.sk{display:flex;flex-direction:column;gap:6px}.sk .btn{margin-top:auto;align-self:flex-start}
+.sk-tag{align-self:flex-start;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold);border-radius:20px;padding:3px 10px}
+.sk h3{color:var(--gold);margin:6px 0 0}.sk-sub{color:var(--muted);margin:0 0 6px}
+.sk-tbl{width:100%;font-size:14px;margin-bottom:14px}.sk-tbl td{padding:6px 0;border-bottom:1px solid var(--line)}.sk-tbl td:last-child{text-align:right;color:#fff}
+.sk-note{font-size:14px;color:var(--muted);margin-bottom:14px}
