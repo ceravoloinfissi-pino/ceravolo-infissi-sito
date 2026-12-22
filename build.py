@@ -777,7 +777,7 @@ def prodotti():
 
 def zone_hub():
     crumbs = [("zone-servite.html", "Zone servite")]
-    cards = "".join(f'<a class="card" href="{z["slug"]}"><h3>{esc(z["name"])}</h3><p>{esc(z["lead"])}</p><span class="more">Vai alla pagina</span></a>' for z in ZONES)
+    cards = "".join(f'<a class="card zcard" href="{z["slug"]}"><h3>{esc(z["name"])}</h3><p>{esc(z["lead"])}</p><span class="more">Vai alla pagina</span></a>' for z in ZONES)
     body = page_hero("Zone servite: infissi a Torino, provincia e Piemonte", "Dalla nostra officina di Alpignano raggiungiamo Torino e i comuni della cintura in tempi brevi, per sopralluoghi, posa e assistenza.", crumbs) + f"""
 <section class="s"><div class="wrap">
 <div class="intro"><p>Essere vicini al cliente è parte del nostro modo di lavorare: significa sopralluoghi rapidi, posa senza ritardi e, soprattutto, <strong>assistenza tecnica quando serve</strong>. Lavoriamo a <strong>Torino</strong> e in tutta la <strong>provincia</strong>; per progetti in altre zone del <strong>Piemonte</strong> contattaci e valutiamo insieme.</p></div>

@@ -332,3 +332,11 @@ form.lead .or:before,form.lead .or:after{content:"";flex:1;height:1px;background
 /* Header e barra superiore più larghi su desktop */
 .topbar .wrap,header.site .wrap{max-width:1400px;padding-left:40px;padding-right:40px}
 @media (max-width:860px){.topbar .wrap,header.site .wrap{padding-left:20px;padding-right:20px}}
+
+/* Zone servite: nomi città e pulsanti in marroncino */
+.zcard{display:flex;flex-direction:column}
+.zcard h3{color:var(--gold)}
+.zcard p{flex:1}
+.zcard .more{align-self:flex-start;margin-top:14px;display:inline-block;padding:10px 20px;border-radius:25px;background:var(--btn);color:#fff;font-weight:600;font-size:14px;transition:background .2s,color .2s,box-shadow .2s;border:1px solid var(--btn)}
+a.zcard:hover .more,a.zcard:focus-visible .more{background:#000;color:var(--gold);border-color:var(--gold);box-shadow:0 6px 22px rgba(146,115,74,.25)}
+.zcard .more::after{color:inherit}
