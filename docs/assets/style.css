@@ -340,3 +340,13 @@ form.lead .or:before,form.lead .or:after{content:"";flex:1;height:1px;background
 .zcard .more{align-self:flex-start;margin-top:14px;display:inline-block;padding:10px 20px;border-radius:25px;background:var(--btn);color:#fff;font-weight:600;font-size:14px;transition:background .2s,color .2s,box-shadow .2s;border:1px solid var(--btn)}
 a.zcard:hover .more,a.zcard:focus-visible .more{background:#000;color:var(--gold);border-color:var(--gold);box-shadow:0 6px 22px rgba(146,115,74,.25)}
 .zcard .more::after{color:inherit}
+
+/* Hero smartphone: foto in alto che sfuma nel testo iniziale */
+@media (max-width:900px){
+  .hero .wrap{display:block;padding-top:0;padding-bottom:36px;position:static}
+  .hero-img{position:absolute;top:0;left:0;right:0;width:auto;height:430px;margin:0;border-radius:0;order:0}
+  .hero-img .pic{object-position:center 35%}
+  .hero-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,6,.05) 0%,rgba(20,16,6,.25) 35%,rgba(20,16,6,.8) 70%,var(--bg-hero) 100%)}
+  .hero .txt{padding-top:250px}
+  .hero h1{text-shadow:0 2px 18px rgba(0,0,0,.65)}
+}
