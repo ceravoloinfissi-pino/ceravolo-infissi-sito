@@ -371,3 +371,28 @@ form.pform .pf-msg{margin:12px 0 0;color:var(--gold);font-weight:600}
 .sk-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.sk .sk-btns .btn{margin-top:0}
 .sk-btns .btn{padding:10px 18px;font-size:13px}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Menu: tendina Prodotti */
+nav.main li.has-sub{position:relative;display:flex;align-items:center}
+nav.main .sub-btn{background:none;border:0;color:#fff;padding:8px 6px 8px 0;margin-left:-6px;cursor:pointer;display:flex;align-items:center}
+nav.main .sub-btn svg{width:15px;height:15px;transition:transform .2s}
+nav.main ul.sub{display:none;position:absolute;top:100%;left:0;min-width:260px;background:#0E0D06;border:1px solid var(--line);border-radius:12px;padding:8px 0;flex-direction:column;align-items:stretch;gap:0;box-shadow:0 18px 40px rgba(0,0,0,.55);z-index:70}
+nav.main ul.sub::before{content:"";position:absolute;left:0;right:0;top:-18px;height:18px}
+nav.main ul.sub a{padding:10px 18px;font-size:14.5px}
+nav.main ul.sub a:hover,nav.main ul.sub a:focus-visible{background:rgba(164,132,89,.12);color:var(--gold)}
+nav.main ul.sub li:first-child a{font-weight:700;color:var(--gold);border-bottom:1px solid var(--line);margin-bottom:4px}
+nav.main li.has-sub.open>ul.sub{display:flex}
+nav.main li.has-sub.open .sub-btn svg{transform:rotate(180deg)}
+@media (min-width:1241px){
+  nav.main ul.sub{top:calc(100% + 14px)}
+  nav.main li.has-sub:hover>ul.sub,nav.main li.has-sub:focus-within>ul.sub{display:flex}
+  nav.main li.has-sub:hover .sub-btn svg{transform:rotate(180deg)}
+  nav.main li.has-sub:hover>a{color:var(--gold)}
+}
+@media (max-width:1240px){
+  nav.main li.has-sub{flex-wrap:wrap;justify-content:space-between}
+  nav.main .sub-btn{padding:8px 4px 8px 16px;margin:0}
+  nav.main .sub-btn svg{width:20px;height:20px}
+  nav.main ul.sub{position:static;width:100%;min-width:0;border:0;border-left:2px solid var(--gold);border-radius:0;box-shadow:none;background:transparent;padding:0 0 8px 0;margin:2px 0 6px 10px}
+  nav.main ul.sub a{padding:8px 14px}
+}

@@ -2,6 +2,11 @@
 (function(){
   var b=document.querySelector('.menu-btn'),n=document.querySelector('nav.main');
   if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)})}
+  document.querySelectorAll('nav.main .sub-btn').forEach(function(s){var li=s.parentNode;
+    s.addEventListener('click',function(e){e.stopPropagation();var o=li.classList.toggle('open');s.setAttribute('aria-expanded',o)});
+    document.addEventListener('click',function(e){if(!li.contains(e.target)&&li.classList.contains('open')){li.classList.remove('open');s.setAttribute('aria-expanded','false')}});
+    li.addEventListener('keydown',function(e){if(e.key==='Escape'){li.classList.remove('open');s.setAttribute('aria-expanded','false');s.focus()}});
+  });
 })();
 // Consenso cookie (Linee guida Garante 10/6/2021): nulla di non tecnico si carica senza consenso
 (function(){

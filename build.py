@@ -142,7 +142,15 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
         lds.append({"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": items})
     if schema: lds.extend(schema if isinstance(schema, list) else [schema])
     ld_html = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in lds)
-    nav = "".join(f'<li><a href="{p}"{" aria-current=page" if (active or path)==p else ""}>{n}</a></li>' for p, n in NAV)
+    def nav_li(p, n):
+        cur = " aria-current=page" if (active or path) == p else ""
+        if p != "prodotti.html":
+            return f'<li><a href="{p}"{cur}>{n}</a></li>'
+        sub = "".join(f'<li><a href="{x["slug"]}"{" aria-current=page" if path == x["slug"] else ""}>{esc(x["short"])}</a></li>' for x in PRODUCTS)
+        chev = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>'
+        return (f'<li class="has-sub"><a href="{p}"{cur}>{n}</a><button type="button" class="sub-btn" aria-expanded="false" aria-controls="sub-prodotti" aria-label="Mostra i prodotti">{chev}</button>'
+                f'<ul class="sub" id="sub-prodotti"><li><a href="prodotti.html">Tutti i prodotti</a></li>{sub}</ul></li>')
+    nav = "".join(nav_li(p, n) for p, n in NAV)
     orari = f'<li>{esc(SITE["orari"])}</li>' if SITE["orari"] else '<li>Sopralluoghi su appuntamento</li>'
     prod_links = "".join(f'<li><a href="{p["slug"]}">{esc(p["short"])}</a></li>' for p in PRODUCTS)
     zone_links = "".join(f'<li><a href="{z["slug"]}">{esc(z["name"])}</a></li>' for z in ZONES)
