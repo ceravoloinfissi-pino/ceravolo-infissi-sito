@@ -29,7 +29,7 @@ SITE = {
 COMUNI = ["Torino", "Alpignano", "Rivoli", "Collegno", "Grugliasco", "Pianezza",
           "Venaria Reale", "Borgaro Torinese", "Caselle Torinese", "Ciriè",
           "Moncalieri", "Orbassano", "Druento", "San Gillio", "Avigliana"]
-AREE_PIEMONTE = ["Langhe", "Monferrato"]   # zone fuori provincia
+AREE_PIEMONTE = ["Langhe", "Monferrato", "Cuneese", "Biellese", "Sestriere", "Valle d'Aosta"]   # zone fuori provincia
 TODAY = datetime.date.today().isoformat()
 OUT = os.environ.get("CV_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 LIVE = bool(os.environ.get("CV_LIVE"))
@@ -702,7 +702,7 @@ def home():
     prods = "".join(f'<a class="card" href="{p["slug"]}">{card_pic(p)}<h3>{esc(p["short"])}</h3><p>{esc(p["lead"][:150].rsplit(" ",1)[0])}…</p><span class="more">Scopri di più</span></a>' for p in PRODUCTS[:6])
     faqs = [("Posso usare il bonus infissi?","Sì. Nel 2026 la sostituzione delle finestre si detrae al 50% sulla casa dove abiti e al 36% sulle altre, in 10 anni. Il disegno di Legge di Bilancio 2027 prevede le stesse aliquote anche per il 2027. Leggi la <a href=\"bonus-infissi-2027-torino.html\">guida al bonus infissi</a>."),
             ("Il sopralluogo è davvero gratuito?","Sì. Veniamo a casa tua, prendiamo le misure, valutiamo i problemi da risolvere e ti lasciamo un preventivo dettagliato. Non hai alcun obbligo."),
-            ("In quali zone lavorate?","A Torino e in tutta la provincia, in particolare ad Alpignano, Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Borgaro, Caselle e Ciriè. Lavoriamo anche nelle <a href=\"infissi-langhe.html\">Langhe</a> e nel <a href=\"infissi-monferrato.html\">Monferrato</a>; per altre zone del Piemonte contattaci."),
+            ("In quali zone lavorate?","A Torino e in tutta la provincia, in particolare ad Alpignano, Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Borgaro, Caselle e Ciriè. Lavoriamo anche nelle <a href=\"infissi-langhe.html\">Langhe</a> e nel <a href=\"infissi-monferrato.html\">Monferrato</a>, dal Cuneese al Biellese, a Sestriere e in Valle d'Aosta; per altre zone contattaci."),
             ("Siete davvero produttori?","Sì: dal 1994 realizziamo i serramenti nella nostra officina di Alpignano e li installiamo con il nostro personale, senza intermediari. Scopri come funziona la nostra <a href=\"produzione-infissi-torino.html\">produzione diretta</a>."),
             ("Cosa succede se dopo l'installazione c'è un problema?","Ci chiami e interveniamo noi, direttamente. L'assistenza tecnica continua è uno dei motivi per cui i nostri clienti ci scelgono: non spariamo dopo la posa.")]
     vals = [("Qualità garantita","Ogni serramento nasce nella nostra officina di Alpignano: materiali selezionati e controllo diretto su ogni lavorazione, senza intermediari."),
@@ -786,7 +786,7 @@ def zone_hub():
     cards = "".join(f'<a class="card zcard" href="{z["slug"]}"><h3>{esc(z["name"])}</h3><p>{esc(z["lead"])}</p><span class="more">Vai alla pagina</span></a>' for z in ZONES)
     body = page_hero("Zone servite: infissi a Torino, provincia e Piemonte", "Dalla nostra officina di Alpignano raggiungiamo Torino e i comuni della cintura in tempi brevi, per sopralluoghi, posa e assistenza.", crumbs) + f"""
 <section class="s"><div class="wrap">
-<div class="intro"><p>Essere vicini al cliente è parte del nostro modo di lavorare: significa sopralluoghi rapidi, posa senza ritardi e, soprattutto, <strong>assistenza tecnica quando serve</strong>. Lavoriamo a <strong>Torino</strong> e in tutta la <strong>provincia</strong>; per progetti in altre zone del <strong>Piemonte</strong> contattaci e valutiamo insieme.</p></div>
+<div class="intro"><p>Essere vicini al cliente è parte del nostro modo di lavorare: significa sopralluoghi rapidi, posa senza ritardi e, soprattutto, <strong>assistenza tecnica quando serve</strong>. Lavoriamo a <strong>Torino</strong> e in tutta la <strong>provincia</strong>, e seguiamo cantieri in tutto il <strong>Piemonte</strong>: dalle Langhe al Monferrato, dal <strong>Cuneese</strong> al <strong>Biellese</strong>, fino alle località di montagna come <strong>Sestriere</strong>, e anche in <strong>Valle d'Aosta</strong>. Per progetti in altre zone contattaci e valutiamo insieme.</p></div>
 <div class="grid g3" style="margin-top:20px">{cards}</div></div></section>{cta_band()}"""
     return layout("zone-servite.html", "Zone servite: infissi a Torino e provincia | Ceravolo Infissi",
                   "Infissi su misura a Torino e provincia: Alpignano, Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Borgaro, Caselle, Ciriè e Piemonte.", body, crumbs=crumbs)
@@ -1122,7 +1122,7 @@ def professionisti():
             ("Fate sopralluoghi e rilievi in cantiere?","Sì. Prima della produzione veniamo in cantiere a verificare le misure dei fori finiti, così il serramento arriva esatto e la posa non riserva sorprese."),
             ("Fornite i valori di trasmittanza per le pratiche di detrazione?","Sì: per ogni serramento indichiamo la trasmittanza (Uw) e consegniamo la documentazione tecnica necessaria alle pratiche. Trovi un riepilogo delle agevolazioni nella nostra <a href=\"bonus-infissi-2027-torino.html\">guida al bonus infissi 2027</a>."),
             ("Realizzate serramenti fuori standard?","Sì, essendo produttori lavoriamo su misura: archi, grandi vetrate, scorrevoli, forme speciali e serramenti per edifici storici con vincoli estetici."),
-            ("Lavorate anche fuori dalla provincia di Torino?","Sì. Oltre a Torino e provincia seguiamo cantieri in tutto il Piemonte, dalle Langhe al Monferrato. E, a seconda del progetto, lavoriamo anche fuori regione: abbiamo realizzato cantieri a Lecco, a Nizza e in Toscana. Raccontaci il tuo progetto e valutiamo insieme tempi e logistica.")]
+            ("Lavorate anche fuori dalla provincia di Torino?","Sì. Oltre a Torino e provincia seguiamo cantieri in tutto il Piemonte, dalle Langhe al Monferrato, dal Cuneese al Biellese, fino alle località di montagna come Sestriere, e anche in Valle d'Aosta. E, a seconda del progetto, lavoriamo anche più lontano: abbiamo realizzato cantieri a Lecco, in Toscana e perfino a Nizza, in Francia. Raccontaci il tuo progetto e valutiamo insieme tempi e logistica.")]
     def scheda(x):
         rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in x["dati"])
         tab = f'<table class="tbl sk-tbl">{rows}</table>' if rows else '<p class="sk-note">Sezioni, trasmittanza e tipologie di apertura: ti inviamo la scheda completa.</p>'
@@ -1203,7 +1203,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();
 <p>Nelle ristrutturazioni con detrazione fiscale servono dati precisi: per ogni serramento indichiamo la <strong>trasmittanza termica (Uw)</strong> e forniamo la documentazione tecnica richiesta per la pratica. Lavoriamo spesso su condomini, case indipendenti e cascine in cui il geometra coordina più lavorazioni: ti diamo tempi chiari e un referente unico.</p>
 <p>Approfondisci nella nostra <a href="bonus-infissi-2027-torino.html">guida al bonus infissi 2027</a>.</p>
 <h2 style="margin-top:1.2em">Dove lavoriamo</h2>
-<p>Seguiamo cantieri a <a href="infissi-torino.html">Torino</a> e in tutta la provincia, da <a href="infissi-rivoli.html">Rivoli</a> a <a href="infissi-pianezza.html">Pianezza</a>, da <a href="infissi-venaria-reale.html">Venaria</a> a <a href="infissi-cirie.html">Ciriè</a>, oltre alle <a href="infissi-langhe.html">Langhe</a> e al <a href="infissi-monferrato.html">Monferrato</a>. E lavoriamo in tutto il Piemonte: concordiamo insieme tempi e logistica del cantiere.</p>
+<p>Seguiamo cantieri a <a href="infissi-torino.html">Torino</a> e in tutta la provincia, da <a href="infissi-rivoli.html">Rivoli</a> a <a href="infissi-pianezza.html">Pianezza</a>, da <a href="infissi-venaria-reale.html">Venaria</a> a <a href="infissi-cirie.html">Ciriè</a>, oltre alle <a href="infissi-langhe.html">Langhe</a> e al <a href="infissi-monferrato.html">Monferrato</a>. E lavoriamo in tutto il Piemonte, dal Cuneese al Biellese, fino alle località di montagna come Sestriere, e anche in Valle d'Aosta: concordiamo insieme tempi e logistica del cantiere.</p>
 <h2 style="margin-top:1.2em">Domande frequenti</h2>{faq_html(faqs)}</div>
 <div class="card" id="invia-progetto">{form if ARCH_UPLOAD else richiesta}</div>
 </div></section>{cta_band("Hai un progetto in corso? Parliamone.", "Caricalo dal modulo, mandacelo via email o WhatsApp, oppure chiamaci: ti rispondiamo noi, dall'officina.")}"""
