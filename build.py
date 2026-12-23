@@ -47,6 +47,9 @@ if os.path.exists(os.path.join(_HERE, "assets", "logo.png")):
 else:  # segnaposto finché non arriva il file del logo
     LOGO = '<span class="logo-txt"><span class="mark"></span><span><b>CERAVOLO</b><small>INFISSI</small></span></span>'
 
+import hashlib
+_HERE = os.path.dirname(os.path.abspath(__file__))
+ASSET_V = {k: hashlib.md5(open(os.path.join(_HERE, "assets", f), "rb").read()).hexdigest()[:8] for k, f in (("css", "style.css"), ("js", "main.js"))}   # evita che il browser usi file vecchi in cache
 def esc(s): return html.escape(s, quote=True)
 TELI = '<span class="tel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>'
 CALI = '<span class="tel-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span>'
@@ -174,7 +177,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <meta name="geo.region" content="IT-TO"><meta name="geo.placename" content="Alpignano, Torino">
 <meta property="og:image" content="{BASE_URL}/assets/og/{OGIMG.get(path, 'finestra-ad-arco-alluminio-torino')}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/style.css?v={ASSET_V['css']}">
 {ld_html}
 </head>
 <body>
@@ -213,7 +216,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <div class="wa-pop" id="wa-pop" hidden><button type="button" class="wa-x" aria-label="Chiudi">×</button>
 <a href="{WA_LINK}?text=Buongiorno%2C%20vorrei%20informazioni%20per%20un%20preventivo." target="_blank" rel="noopener"><span class="wa-head">{WAI('wa-ico')}<strong>Ceravolo Infissi</strong></span><span class="wa-msg">Ciao! 👋 Vuoi un preventivo o un sopralluogo gratuito? Scrivici qui, ti rispondiamo noi.</span><span class="wa-cta">Apri la chat</span></a></div>
 <a class="wa-float" href="{WA_LINK}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">{WA_SVG}<span class="wa-badge">1</span></a>
-{consent}<script src="assets/main.js" defer></script>
+{consent}<script src="assets/main.js?v={ASSET_V['js']}" defer></script>
 </body>
 </html>"""
 
