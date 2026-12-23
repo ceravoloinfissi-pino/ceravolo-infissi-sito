@@ -33,7 +33,8 @@ AREE_PIEMONTE = ["Langhe", "Monferrato"]   # zone fuori provincia
 TODAY = datetime.date.today().isoformat()
 OUT = os.environ.get("CV_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 LIVE = bool(os.environ.get("CV_LIVE"))
-ARCH = os.environ.get("CV_ARCH") == "1" and not LIVE   # area professionisti: solo bozza, mai online finché non si decide   # True = versione online: niente meta per l'anteprima
+ARCH = True            # area professionisti online
+ARCH_UPLOAD = os.environ.get("CV_UPLOAD") == "1" and not LIVE   # modulo caricamento DWG/foto: ancora da collegare a Google Drive   # True = versione online: niente meta per l'anteprima
 
 WA_LINK = f"https://wa.me/{SITE['wa_href']}"
 TEL_LINK = f"tel:{SITE['tel_href']}"
@@ -133,7 +134,7 @@ def consent_html():
 
 def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noindex=False):
     canon = BASE_URL + "/" + ("" if path == "index.html" else path)
-    lds = [localbusiness()] if path == "index.html" else []
+    lds = [localbusiness(), {"@context": "https://schema.org", "@type": "WebSite", "name": "Ceravolo Infissi", "alternateName": "Ceravolo Infissi Alpignano", "url": BASE_URL + "/"}] if path == "index.html" else []
     if crumbs:
         items = [{"@type": "ListItem", "position": 1, "name": "Home", "item": BASE_URL + "/"}]
         for i, (p, n) in enumerate(crumbs, start=2):
@@ -164,7 +165,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <meta name="theme-color" content="#000000">{gsc_meta}
 <meta name="geo.region" content="IT-TO"><meta name="geo.placename" content="Alpignano, Torino">
 <meta property="og:image" content="{BASE_URL}/assets/og/{OGIMG.get(path, 'finestra-ad-arco-alluminio-torino')}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="icon" href="favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png"><link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png"><link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 {ld_html}
 </head>
@@ -294,7 +295,7 @@ PRODUCTS.extend([
   desc="Infissi in alluminio a taglio termico, anche minimali, prodotti su misura ad Alpignano e installati a Torino e provincia. Sopralluogo e preventivo gratuiti, assistenza diretta.",
   h1="Infissi in alluminio a Torino, prodotti su misura nella nostra officina",
   lead="Robusti, sottili e senza manutenzione: realizziamo infissi in alluminio a taglio termico ad Alpignano e li installiamo in tutta la provincia di Torino, senza intermediari.",
-  intro="<p>L'alluminio è il materiale che consigliamo più spesso a chi vuole serramenti che durano decenni senza pensieri. Non si deforma, non teme umidità e sbalzi di temperatura e permette profili sottili, quindi <strong>più luce a parità di finestra</strong>.</p><p>Con il <strong>taglio termico</strong>, cioè una barriera isolante dentro il profilo, l'alluminio di oggi isola molto bene: insieme al vetrocamera giusto riduce dispersioni, spifferi e condensa. In fase di preventivo ti indichiamo i valori di isolamento del serramento proposto, così puoi confrontare le offerte in modo serio.</p><h2 style=\"font-size:1.35rem;margin-top:1.2em\">Infissi minimali in alluminio</h2><p>Per chi cerca un design essenziale realizziamo anche <strong>infissi minimali in alluminio</strong>: profili ridotti al minimo, telai sottilissimi e grandi superfici vetrate che lasciano entrare tutta la luce possibile. Sono la soluzione preferita da architetti e progettisti per case moderne, vetrate a tutta altezza e affacci sul giardino o sul terrazzo.</p>",
+  intro="<p>L'alluminio è il materiale che consigliamo più spesso a chi vuole serramenti che durano decenni senza pensieri. Non si deforma, non teme umidità e sbalzi di temperatura e permette profili sottili, quindi <strong>più luce a parità di finestra</strong>.</p><p>Con il <strong>taglio termico</strong>, cioè una barriera isolante dentro il profilo, l'alluminio di oggi isola molto bene: insieme al vetrocamera giusto riduce dispersioni, spifferi e condensa. In fase di preventivo ti indichiamo i valori di isolamento del serramento proposto, così puoi confrontare le offerte in modo serio.</p><h2 style=\"font-size:1.35rem;margin-top:1.2em\">Infissi minimali in alluminio</h2><p>Per chi cerca un design essenziale realizziamo anche <strong>infissi minimali in alluminio</strong>: profili ridotti al minimo, telai sottilissimi e grandi superfici vetrate che lasciano entrare tutta la luce possibile. Sono la soluzione preferita da architetti e progettisti per case moderne, vetrate a tutta altezza e affacci sul giardino o sul terrazzo. Sei un architetto o un geometra? Trovi le <a href=\"serramenti-architetti-geometri-torino.html\">schede tecniche per progettisti</a> nell'area a te dedicata.</p>",
   pros=["Manutenzione praticamente nulla: non va verniciato e non si deforma","Profili sottili e grandi vetrate, ideali per case moderne e portefinestre","Disponibili anche infissi minimali, con profili ridotti al minimo","Ampia scelta di colori e finiture, anche effetto legno","Ottima resistenza a vento, pioggia e smog della città","Prodotti su misura ad Alpignano e installati dal nostro personale"],
   forwho="Appartamenti in città che vogliono eliminare spifferi e rumore, ville e case indipendenti con grandi aperture, chi vuole un serramento che non richiede manutenzione.",
   faqs=[("Quanto costano gli infissi in alluminio a Torino?","Il prezzo dipende da misure, tipo di apertura, vetro e accessori: per questo non diamo listini generici. Dopo il sopralluogo gratuito ricevi un preventivo dettagliato voce per voce. Essendo produttori diretti, non paghi il ricarico di un rivenditore."),
@@ -406,15 +407,20 @@ PRODUCTS.extend([
 def product_page(p):
     crumbs = [("prodotti.html", "Prodotti"), (p["slug"], p["short"])]
     others = "".join(f'<li><a href="{o["slug"]}">{esc(o["short"])}</a></li>' for o in PRODUCTS if o is not p)
+    imgs = ([p['img']] + ([p['img0']] if p.get('img0') else []) + ([p.get('img2', LAB2)] if p.get('img2', LAB2) else [])) if p.get('img') else [LAB_OP]
+    resta_sotto = imgs[-1] if (p["slug"] == "infissi-legno-alluminio-torino.html" and len(imgs) > 1) else None   # il campione resta sotto anche da cellulare
+    sopra = [x for x in imgs if x is not resta_sotto]
+    col = '<div style="height:16px"></div>'.join((pic(x, 'r43') if x is resta_sotto else f'<div class="d-only">{pic(x, "r43")}</div>') for x in imgs)
+    mob = '<div class="wrap m-only m-pics">' + "".join(pic(x, 'r43', eager=(i == 0), sizes="100vw") for i, x in enumerate(sopra)) + '</div>'
     body = page_hero(p["h1"], p["lead"], crumbs) + f"""
-<section class="s"><div class="wrap split" style="align-items:start">
+<section class="s">{mob}<div class="wrap split" style="align-items:start">
 <div>{p['intro']}
 <h2 style="font-size:1.35rem;margin-top:1.2em">Perché sceglierli</h2>
 <ul class="check">{''.join(f'<li>{x}</li>' for x in p['pros'])}</ul>
 <p><strong>Per chi sono indicati:</strong> {p['forwho']}</p>
 <p><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo</a></p>
 </div>
-<div>{((pic(p['img'],'r43') + ('<div style="height:16px"></div>' + pic(p['img0'],'r43') if p.get('img0') else '') + ('<div style="height:16px"></div>' + pic(p.get('img2', LAB2),'r43') if p.get('img2', LAB2) else '')) if p.get('img') else pic(LAB_OP,'r43'))}</div>
+<div>{col}</div>
 </div></section>
 {('<section class="s rev-sec"><div class="wrap">' + reviews_block(p['rev'], "Chi li ha scelti dice") + '</div></section>') if p.get('rev') else ''}
 <section class="s alt"><div class="wrap">
@@ -1091,32 +1097,38 @@ def produzione():
                   body, crumbs=crumbs, schema=faq_schema(faqs))
 
 # ------------------------------------------------------------------ AREA PROFESSIONISTI (bozza)
-SCHEDE = [  # da completare con le schede tecniche del fornitore
-    dict(nome="Alluminio a taglio termico", sotto="Sistema base", stato="in arrivo", pdf=None,
-         dati=[("Sistema", "[da completare]"), ("Profondità telaio", "[da completare]"), ("Trasmittanza Uw", "[da completare]"), ("Aperture", "Battente, anta-ribalta, scorrevole")]),
-    dict(nome="Alluminio minimale", sotto="Profili sottili, grandi vetrate", stato="in arrivo", pdf=None,
-         dati=[("Sistema", "[da completare]"), ("Vista profilo", "[da completare]"), ("Trasmittanza Uw", "[da completare]"), ("Aperture", "[da completare]")]),
-    dict(nome="Legno-alluminio", sotto="Legno dentro, alluminio fuori", stato="su richiesta", pdf=None, dati=[]),
-    dict(nome="PVC", sotto="Isolamento e convenienza", stato="su richiesta", pdf=None, dati=[]),
+SCHEDE = [  # per ora tutte su richiesta; quando arrivano i PDF: pdf="assets/schede/....pdf" e i dati
+    dict(nome="Alluminio a taglio termico", sotto="Sistema base: battente, anta-ribalta, scorrevole", pdf=None, dati=[]),
+    dict(nome="Alluminio minimale", sotto="Profili sottili e grandi vetrate", pdf=None, dati=[]),
+    dict(nome="Legno-alluminio", sotto="Legno dentro, alluminio fuori", pdf=None, dati=[]),
+    dict(nome="PVC", sotto="Isolamento e convenienza", pdf=None, dati=[]),
 ]
+
+def scheda_links(nome=None):
+    from urllib.parse import quote
+    oggetto = "Richiesta scheda tecnica" + (f" – {nome}" if nome else "")
+    corpo = f"Buongiorno, sono un professionista e vorrei ricevere la scheda tecnica{(' del sistema ' + nome) if nome else ' dei vostri sistemi'}.\n\nNome:\nStudio:\nTelefono:\n"
+    mail = f"mailto:{SITE['email']}?subject={quote(oggetto)}&body={quote(corpo)}"
+    wa = WA_LINK + "?text=" + quote(f"Buongiorno, sono un professionista e vorrei ricevere la scheda tecnica{(' del sistema ' + nome) if nome else ' dei vostri sistemi'}.")
+    return mail, wa
 
 def professionisti():
     slug = "serramenti-architetti-geometri-torino.html"
     crumbs = [(slug, "Architetti e geometri")]
     faqs = [("Lavorate su capitolato o su progetto dello studio?","Sì. Puoi inviarci il progetto in DWG, DXF o PDF, oppure le foto e le misure indicative: lo studiamo in officina e ti mandiamo un preventivo voce per voce, aperture per aperture."),
-            ("Che file posso inviarvi?","DWG e DXF per piante, prospetti e abachi dei serramenti, PDF per capitolati e computi, foto per i rilievi in cantiere. Puoi caricarli direttamente dal modulo di questa pagina."),
+            ("Che file posso inviarvi?",f"DWG e DXF per piante, prospetti e abachi dei serramenti, PDF per capitolati e computi, foto per i rilievi in cantiere. Puoi inviarceli via email a <a href=\"mailto:{SITE['email']}\">{SITE['email']}</a> o su <a href=\"{WA_LINK}\">WhatsApp</a>."),
             ("Fate sopralluoghi e rilievi in cantiere?","Sì. Prima della produzione veniamo in cantiere a verificare le misure dei fori finiti, così il serramento arriva esatto e la posa non riserva sorprese."),
             ("Fornite i valori di trasmittanza per le pratiche di detrazione?","Sì: per ogni serramento indichiamo la trasmittanza (Uw) e consegniamo la documentazione tecnica necessaria alle pratiche. Trovi un riepilogo delle agevolazioni nella nostra <a href=\"bonus-infissi-2027-torino.html\">guida al bonus infissi 2027</a>."),
             ("Realizzate serramenti fuori standard?","Sì, essendo produttori lavoriamo su misura: archi, grandi vetrate, scorrevoli, forme speciali e serramenti per edifici storici con vincoli estetici."),
             ("Lavorate anche fuori dalla provincia di Torino?","Sì. Oltre a Torino e provincia seguiamo cantieri in tutto il Piemonte, dalle Langhe al Monferrato.")]
     def scheda(x):
         rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in x["dati"])
-        tab = f'<table class="tbl sk-tbl">{rows}</table>' if rows else '<p class="sk-note">Scheda tecnica, sezioni e valori disponibili su richiesta.</p>'
+        tab = f'<table class="tbl sk-tbl">{rows}</table>' if rows else '<p class="sk-note">Sezioni, trasmittanza e tipologie di apertura: ti inviamo la scheda completa.</p>'
         if x["pdf"]:
-            btn = f'<a class="btn btn-primary" href="{x["pdf"]}" download>Scarica la scheda (PDF)</a>'
-        else:
-            btn = f'<a class="btn btn-outline" href="#invia-progetto" data-scheda="{esc(x["nome"])}">Richiedi la scheda</a>'
-        return f'<div class="card sk"><span class="sk-tag">{esc(x["stato"])}</span><h3>{esc(x["nome"])}</h3><p class="sk-sub">{esc(x["sotto"])}</p>{tab}{btn}</div>'
+            return f'<div class="card sk"><span class="sk-tag">PDF</span><h3>{esc(x["nome"])}</h3><p class="sk-sub">{esc(x["sotto"])}</p>{tab}<a class="btn btn-primary" href="{x["pdf"]}" download>Scarica la scheda</a></div>'
+        mail, wa = scheda_links(x["nome"])
+        return (f'<div class="card sk"><span class="sk-tag">Su richiesta</span><h3>{esc(x["nome"])}</h3><p class="sk-sub">{esc(x["sotto"])}</p>{tab}'
+                f'<div class="sk-btns"><a class="btn btn-outline" href="{mail}">Via email</a><a class="btn btn-wa" href="{wa}" target="_blank" rel="noopener" aria-label="Richiedi la scheda {esc(x["nome"])} su WhatsApp">{WAI()} WhatsApp</a></div></div>')
     schede = "".join(scheda(x) for x in SCHEDE)
     opts = "".join(f"<option>{c}</option>" for c in COMUNI + AREE_PIEMONTE) + "<option>Altro comune della provincia</option><option>Altra zona del Piemonte</option>"
     ruoli = "".join(f"<option>{r}</option>" for r in ["Architetto", "Geometra", "Ingegnere", "Impresa edile", "Interior designer", "Altro"])
@@ -1158,6 +1170,13 @@ f.addEventListener('submit',function(e){{e.preventDefault();
  .catch(function(){{m.textContent='Invio non riuscito. Riprova o scrivici a {SITE["email"]}.';}});
 }});}})();
 </script>"""
+    mail_all, wa_all = scheda_links()
+    richiesta = f"""<h2 style="font-size:1.3rem">Richiedi le schede tecniche</h2>
+<p>Scrivici quali sistemi ti interessano: ti inviamo le schede tecniche con sezioni e valori di trasmittanza, pronte per il capitolato.</p>
+<div class="sk-btns"><a class="btn btn-primary" href="{mail_all}">Richiedi via email</a><a class="btn btn-wa" href="{wa_all}" target="_blank" rel="noopener">{WAI()} Richiedi su WhatsApp</a></div>
+<h3 style="margin-top:26px">Hai già un progetto?</h3>
+<p>Mandaci i file DWG, DXF o PDF, oppure le foto del cantiere, a <a href="mailto:{SITE['email']}">{SITE['email']}</a> o su WhatsApp al <a href="{WA_LINK}">{SITE['wa']}</a>: lo studiamo in officina e ti rispondiamo con un preventivo dettagliato.</p>
+<p class="alt" style="margin-top:14px">Preferisci parlarne a voce? Chiama il <a href="{TEL_LINK}">{SITE['tel']}</a></p>"""
     body = page_hero("Serramenti su misura per architetti, geometri e progettisti a Torino",
                      "Un produttore diretto per i tuoi progetti: schede tecniche, valori di trasmittanza, invio dei file DWG e rilievo in cantiere. Dalla nostra officina di Alpignano a Torino, provincia e in tutto il Piemonte.", crumbs) + f"""
 <section class="s"><div class="wrap split" style="align-items:start">
@@ -1165,15 +1184,15 @@ f.addEventListener('submit',function(e){{e.preventDefault();
 <p>Quando progetti una ristrutturazione o una nuova costruzione ti serve un fornitore che legga il progetto, rispetti le scelte architettoniche e consegni serramenti esatti al millimetro. Ceravolo Infissi produce su misura nella propria <a href="produzione-infissi-torino.html">officina di Alpignano</a> dal 1994: chi studia il tuo abaco è lo stesso che costruisce e installa i serramenti.</p>
 <ul class="check"><li><strong>Un solo interlocutore</strong>, dal preventivo alla posa, senza rivenditori in mezzo.</li>
 <li><strong>Schede tecniche e valori Uw</strong> da inserire nel capitolato e nelle pratiche.</li>
-<li><strong>File DWG, DXF e foto</strong>: ci mandi il progetto così com'è.</li>
+<li><strong>File DWG, DXF e foto</strong>: ci mandi il progetto così com'è, via email o WhatsApp.</li>
 <li><strong>Rilievo in cantiere</strong> sui fori finiti prima della produzione.</li>
 <li><strong>Fuori standard</strong>: archi, grandi vetrate, scorrevoli, profili minimali, edifici vincolati.</li>
 <li><strong>Posa del nostro personale</strong> e <a href="assistenza.html">assistenza tecnica continua</a>.</li></ul>
-<p><a class="btn btn-primary" href="#invia-progetto">Invia il tuo progetto</a></p></div>
+<p><a class="btn btn-primary" href="#schede">Richiedi le schede tecniche</a></p></div>
 <div>{pic(PINO_LAB,'r43')}<div style="height:16px"></div>{pic(TELAI_BLU,'r43')}</div>
 </div></section>
 <section class="s alt" id="schede"><div class="wrap">
-<div class="center intro"><span class="kicker">Area tecnica</span><h2>Schede tecniche dei nostri sistemi</h2><p>Sezioni, trasmittanze e tipologie di apertura dei serramenti che produciamo, pronte per il capitolato.</p></div>
+<div class="center intro"><span class="kicker">Area tecnica</span><h2>Schede tecniche dei nostri sistemi</h2><p>Sezioni, trasmittanze e tipologie di apertura dei serramenti che produciamo, pronte per il capitolato. Richiedile via email o WhatsApp: te le inviamo noi.</p></div>
 <div class="grid g4 sk-grid">{schede}</div>
 </div></section>
 <section class="s"><div class="wrap split" style="align-items:start">
@@ -1183,8 +1202,8 @@ f.addEventListener('submit',function(e){{e.preventDefault();
 <h2 style="margin-top:1.2em">Dove lavoriamo</h2>
 <p>Seguiamo cantieri a <a href="infissi-torino.html">Torino</a> e in tutta la provincia, da <a href="infissi-rivoli.html">Rivoli</a> a <a href="infissi-pianezza.html">Pianezza</a>, da <a href="infissi-venaria-reale.html">Venaria</a> a <a href="infissi-cirie.html">Ciriè</a>, oltre alle <a href="infissi-langhe.html">Langhe</a> e al <a href="infissi-monferrato.html">Monferrato</a>. E lavoriamo in tutto il Piemonte: concordiamo insieme tempi e logistica del cantiere.</p>
 <h2 style="margin-top:1.2em">Domande frequenti</h2>{faq_html(faqs)}</div>
-<div class="card" id="invia-progetto">{form}</div>
-</div></section>{cta_band("Hai un progetto in corso? Parliamone.", "Mandaci il progetto o chiamaci: ti rispondiamo noi, dall'officina.")}"""
+<div class="card" id="invia-progetto">{form if ARCH_UPLOAD else richiesta}</div>
+</div></section>{cta_band("Hai un progetto in corso? Parliamone.", "Mandaci il progetto via email o WhatsApp, oppure chiamaci: ti rispondiamo noi, dall'officina.")}"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": "Serramenti su misura per architetti, geometri e progettisti",
            "serviceType": "Produzione e posa di serramenti su progetto", "provider": {"@type": "LocalBusiness", "name": SITE["name"], "url": BASE_URL + "/"},
            "audience": {"@type": "BusinessAudience", "audienceType": "Architetti, geometri, ingegneri, imprese edili"},
