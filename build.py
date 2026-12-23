@@ -1148,6 +1148,7 @@ def professionisti():
 <div class="row"><label for="p-dwg">File di progetto <span class="hint">DWG, DXF o PDF</span></label><input id="p-dwg" name="progetto" type="file" accept=".dwg,.dxf,.pdf" multiple></div>
 <div class="row"><label for="p-foto">Foto del cantiere <span class="hint">anche più di una</span></label><input id="p-foto" name="foto" type="file" accept="image/*" multiple></div>
 <div class="row"><label for="p-msg">Note</label><textarea id="p-msg" name="messaggio" rows="3" placeholder="Es. 14 aperture, villa in ristrutturazione, consegna prevista a primavera"></textarea></div>
+<div class="hp" aria-hidden="true"><label>Sito web<input name="sito" tabindex="-1" autocomplete="off"></label></div>
 <div class="row privacy"><input type="checkbox" id="p-pr" required><label for="p-pr" style="font-weight:400">Ho letto l'<a href="privacy.html">informativa privacy</a>.</label></div>
 <button class="btn btn-primary" type="submit">Invia il progetto</button>
 <p class="pf-msg" role="status" aria-live="polite"></p>
@@ -1161,12 +1162,12 @@ f.addEventListener('submit',function(e){{e.preventDefault();
  if(!f.checkValidity()){{f.reportValidity();return;}}
  var files=[].slice.call(f.querySelector('#p-dwg').files).concat([].slice.call(f.querySelector('#p-foto').files));
  var tot=files.reduce(function(s,x){{return s+x.size;}},0);
- if(tot>25*1024*1024){{m.textContent='I file superano 25 MB in totale: inviane una parte o scrivici per un link di condivisione.';return;}}
+ if(tot>20*1024*1024){{m.textContent='I file superano 20 MB in totale: carica i più importanti e incolla nelle note un link WeTransfer o Drive per gli altri.';return;}}
  if(!ENDPOINT){{m.textContent='Bozza: il caricamento dei file non è ancora collegato.';return;}}
  m.textContent='Invio in corso…';
  Promise.all(files.map(b64)).then(function(list){{var d={{}};new FormData(f).forEach(function(v,k){{if(typeof v==='string')d[k]=v;}});d.files=list;
-  return fetch(ENDPOINT,{{method:'POST',body:JSON.stringify(d)}});}})
- .then(function(){{m.textContent='Grazie! Abbiamo ricevuto il progetto: ti ricontattiamo a breve.';f.reset();if(window.cvTrack)cvTrack('generate_lead',{{form:'professionisti'}});}})
+  return fetch(ENDPOINT,{{method:'POST',headers:{{'Content-Type':'text/plain;charset=utf-8'}},body:JSON.stringify(d)}});}})
+ .then(function(r){{return r.json();}}).then(function(j){{if(!j||!j.ok)throw new Error('ko');m.textContent='Grazie! Abbiamo ricevuto il progetto: ti ricontattiamo a breve.';f.reset();if(window.cvTrack)cvTrack('generate_lead',{{form:'professionisti'}});}})
  .catch(function(){{m.textContent='Invio non riuscito. Riprova o scrivici a {SITE["email"]}.';}});
 }});}})();
 </script>"""
