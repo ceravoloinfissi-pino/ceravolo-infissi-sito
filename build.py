@@ -20,7 +20,7 @@ SITE = {
     "ig": "https://www.instagram.com/ceravoloinfissi",
     "orari": None,
     # --- Tracciamento (si attiva solo col consenso del visitatore) ---
-    "ga4": "G-6M2MHKP6ZX",          # ID Google Analytics 4 (attivo solo nella versione online, non nell'anteprima)
+    "upload_endpoint": "https://script.google.com/macros/s/AKfycbym971YGnRv8fHF9lNuWhhrLps5pYCp_LHrsEX69Zat_YQpmvt8YddDVDL9u2jIROj4Fg/exec", "ga4": "G-6M2MHKP6ZX",          # ID Google Analytics 4 (attivo solo nella versione online, non nell'anteprima)
     "stat": True,         # True = banner + policy prevedono le statistiche GA4
     "meta_pixel": "",     # ID Pixel di Meta (Facebook/Instagram), es. "123456789012345"
     "mkt": False,         # True quando si attiva il Pixel: aggiunge la categoria Marketing al banner
@@ -34,7 +34,7 @@ TODAY = datetime.date.today().isoformat()
 OUT = os.environ.get("CV_OUT") or os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 LIVE = bool(os.environ.get("CV_LIVE"))
 ARCH = True            # area professionisti online
-ARCH_UPLOAD = os.environ.get("CV_UPLOAD") == "1" and not LIVE   # modulo caricamento DWG/foto: ancora da collegare a Google Drive   # True = versione online: niente meta per l'anteprima
+ARCH_UPLOAD = bool(SITE.get("upload_endpoint"))   # modulo caricamento DWG/foto collegato a Google Drive (Apps Script)   # True = versione online: niente meta per l'anteprima
 
 WA_LINK = f"https://wa.me/{SITE['wa_href']}"
 TEL_LINK = f"tel:{SITE['tel_href']}"
@@ -937,7 +937,7 @@ def blog():
     return layout("blog.html", "Blog infissi e serramenti: guide e consigli | Ceravolo Infissi",
                   "Guide pratiche su infissi e serramenti: materiali, prezzi, isolamento termico e acustico, ristrutturazione. Dal produttore Ceravolo Infissi di Alpignano.", body, crumbs=crumbs)
 
-AGG = "21 dicembre 2026"   # data ultimo aggiornamento documenti legali
+AGG = "23 dicembre 2026"   # data ultimo aggiornamento documenti legali
 TIT = lambda: f"<strong>{SITE['legal']}</strong> (ditta individuale), {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']}) – P.IVA {SITE['piva']} – REA {SITE['rea']} – email <a href=\"mailto:{SITE['email']}\">{SITE['email']}</a> – tel. <a href=\"{TEL_LINK}\">{SITE['tel']}</a>"
 
 def PRIV_TRACK():
@@ -967,7 +967,8 @@ def privacy():
 <p><strong>Dati che ci fornisci tu.</strong> Quando compili il modulo di richiesta sopralluogo, ci scrivi su WhatsApp, ci mandi un'email o ci telefoni, trattiamo i dati che decidi di comunicarci: nome e cognome, numero di telefono, email, comune e indirizzo dell'immobile, descrizione dell'intervento ed eventuali foto.</p>
 <p><strong>Dati di navigazione.</strong> Il sito è ospitato su <strong>GitHub Pages</strong>, servizio di GitHub, Inc. (Stati Uniti). Quando visiti una pagina, i server di GitHub registrano automaticamente alcuni dati tecnici, come indirizzo IP, data e ora della richiesta e tipo di browser, per garantire la sicurezza e il funzionamento del servizio. Noi non abbiamo accesso a questi registri e non li usiamo per identificarti.</p>
 {PRIV_TRACK()}
-<h2>3. Come funziona il modulo di contatto</h2><p>Il modulo non salva nulla sul sito: quando premi “invia”, prepara un messaggio con i dati inseriti e apre WhatsApp (oppure il tuo programma di posta) sul tuo dispositivo. Il messaggio ci arriva solo se decidi tu di inviarlo.</p>
+<h2>3. Come funzionano i moduli</h2><p><strong>Modulo di richiesta sopralluogo.</strong> Non salva nulla sul sito: quando premi “invia”, prepara un messaggio con i dati inseriti e apre WhatsApp (oppure il tuo programma di posta) sul tuo dispositivo. Il messaggio ci arriva solo se decidi tu di inviarlo.</p>
+<p><strong>Modulo “Invia il tuo progetto”</strong> (pagina per architetti, geometri e progettisti). I dati inseriti (nome, studio, ruolo, email, telefono, comune del cantiere, tipo di intervento, note) e i file che carichi (disegni DWG, DXF o PDF e foto) vengono inviati a un servizio di Google Apps Script collegato al nostro account Google e salvati in una cartella del nostro <strong>Google Drive</strong>; contestualmente riceviamo un'email di avviso. I file possono contenere dati personali di terzi (per esempio il committente o l'indirizzo dell'immobile): caricali solo se sei autorizzato a comunicarceli.</p>
 <h2>4. Finalità e basi giuridiche</h2>
 <ul>
 <li><strong>Rispondere alle tue richieste</strong> e organizzare sopralluogo, preventivo e assistenza tecnica. Base giuridica: esecuzione di misure precontrattuali o di un contratto richiesti da te (art. 6.1.b GDPR).</li>
@@ -981,15 +982,16 @@ def privacy():
 <h2>7. A chi possono essere comunicati</h2>
 <ul>
 <li><strong>GitHub, Inc.</strong>, che ospita il sito (GitHub Pages) e tratta i dati di navigazione come titolare autonomo, secondo la propria <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">informativa privacy</a>.</li>
+<li><strong>Google</strong> (Google Ireland Ltd e Google LLC), che fornisce i servizi Google Drive, Gmail e Apps Script con cui riceviamo e conserviamo i progetti inviati dal modulo per professionisti, come responsabile del trattamento.</li>
 <li>Commercialista e consulenti, per gli adempimenti fiscali e contabili.</li>
 <li>Fornitori e partner coinvolti nella fornitura e posa (per esempio un trasportatore), solo per i dati strettamente necessari.</li>
 <li>Autorità pubbliche, quando la legge lo richiede.</li>
 </ul>
 {PRIV_DEST()}<p>Se ci contatti tramite <strong>WhatsApp</strong>, il messaggio passa attraverso il servizio di WhatsApp Ireland Ltd (gruppo Meta), che tratta i dati come titolare autonomo secondo la propria informativa privacy.</p>
-<h2>8. Trasferimento fuori dall'Unione europea</h2><p>Alcuni fornitori (GitHub per l'hosting, WhatsApp{", Google" if SITE["stat"] else ""}{" e Meta" if SITE["mkt"] else ""}) possono trattare dati anche fuori dall'UE, in particolare negli Stati Uniti. In questi casi il trasferimento avviene solo con le garanzie previste dagli artt. 44–49 del GDPR, come la decisione di adeguatezza “EU-US Data Privacy Framework” o le clausole contrattuali standard approvate dalla Commissione europea.</p>
+<h2>8. Trasferimento fuori dall'Unione europea</h2><p>Alcuni fornitori (GitHub per l'hosting, WhatsApp, Google{" e Meta" if SITE["mkt"] else ""}) possono trattare dati anche fuori dall'UE, in particolare negli Stati Uniti. In questi casi il trasferimento avviene solo con le garanzie previste dagli artt. 44–49 del GDPR, come la decisione di adeguatezza “EU-US Data Privacy Framework” o le clausole contrattuali standard approvate dalla Commissione europea.</p>
 <h2>9. Per quanto tempo conserviamo i dati</h2>
 <ul>
-<li>Richieste di informazioni o preventivo non seguite da un ordine: fino a 24 mesi, per poter riprendere la pratica se ci ricontatti.</li>
+<li>Richieste di informazioni o preventivo non seguite da un ordine, compresi i file di progetto caricati dal modulo per professionisti: fino a 24 mesi, per poter riprendere la pratica se ci ricontatti.</li>
 <li>Dati di clienti, contratti e fatture: 10 anni, come previsto dalla legge (art. 2220 del Codice civile).</li>
 <li>Dati di navigazione: sono conservati da GitHub per il tempo indicato nella sua informativa privacy; noi non li conserviamo.</li>
 </ul>
@@ -1116,7 +1118,7 @@ def professionisti():
     slug = "serramenti-architetti-geometri-torino.html"
     crumbs = [(slug, "Architetti e geometri")]
     faqs = [("Lavorate su capitolato o su progetto dello studio?","Sì. Puoi inviarci il progetto in DWG, DXF o PDF, oppure le foto e le misure indicative: lo studiamo in officina e ti mandiamo un preventivo voce per voce, aperture per aperture."),
-            ("Che file posso inviarvi?",f"DWG e DXF per piante, prospetti e abachi dei serramenti, PDF per capitolati e computi, foto per i rilievi in cantiere. Puoi inviarceli via email a <a href=\"mailto:{SITE['email']}\">{SITE['email']}</a> o su <a href=\"{WA_LINK}\">WhatsApp</a>."),
+            ("Che file posso inviarvi?",f"DWG e DXF per piante, prospetti e abachi dei serramenti, PDF per capitolati e computi, foto per i rilievi in cantiere. Puoi caricarli direttamente dal modulo di questa pagina, oppure inviarceli via email a <a href=\"mailto:{SITE['email']}\">{SITE['email']}</a> o su <a href=\"{WA_LINK}\">WhatsApp</a>."),
             ("Fate sopralluoghi e rilievi in cantiere?","Sì. Prima della produzione veniamo in cantiere a verificare le misure dei fori finiti, così il serramento arriva esatto e la posa non riserva sorprese."),
             ("Fornite i valori di trasmittanza per le pratiche di detrazione?","Sì: per ogni serramento indichiamo la trasmittanza (Uw) e consegniamo la documentazione tecnica necessaria alle pratiche. Trovi un riepilogo delle agevolazioni nella nostra <a href=\"bonus-infissi-2027-torino.html\">guida al bonus infissi 2027</a>."),
             ("Realizzate serramenti fuori standard?","Sì, essendo produttori lavoriamo su misura: archi, grandi vetrate, scorrevoli, forme speciali e serramenti per edifici storici con vincoli estetici."),
@@ -1136,7 +1138,7 @@ def professionisti():
     mat = "".join(f"<option>{r}</option>" for r in ["Alluminio a taglio termico", "Alluminio minimale", "Legno-alluminio", "PVC", "Legno", "Da valutare insieme"])
     form = f"""<form class="pform" id="pform" novalidate>
 <h2 style="font-size:1.3rem">Invia il tuo progetto</h2>
-<p style="font-size:.95rem;color:var(--muted)">Carica i file del progetto o le foto del cantiere: li studiamo in officina e ti rispondiamo con un preventivo dettagliato.</p>
+<p style="font-size:.95rem;color:var(--muted)">Carica i file del progetto o le foto del cantiere: li studiamo in officina e ti rispondiamo con un preventivo dettagliato. Puoi anche chiederci le schede tecniche dei sistemi che ti interessano.</p>
 <div class="two"><div class="row"><label for="p-nome">Nome e cognome</label><input id="p-nome" name="nome" autocomplete="name" required></div>
 <div class="row"><label for="p-studio">Studio / impresa</label><input id="p-studio" name="studio" autocomplete="organization"></div></div>
 <div class="two"><div class="row"><label for="p-ruolo">Sei</label><select id="p-ruolo" name="ruolo">{ruoli}</select></div>
@@ -1185,11 +1187,11 @@ f.addEventListener('submit',function(e){{e.preventDefault();
 <p>Quando progetti una ristrutturazione o una nuova costruzione ti serve un fornitore che legga il progetto, rispetti le scelte architettoniche e consegni serramenti esatti al millimetro. Ceravolo Infissi produce su misura nella propria <a href="produzione-infissi-torino.html">officina di Alpignano</a> dal 1994: chi studia il tuo abaco è lo stesso che costruisce e installa i serramenti.</p>
 <ul class="check"><li><strong>Un solo interlocutore</strong>, dal preventivo alla posa, senza rivenditori in mezzo.</li>
 <li><strong>Schede tecniche e valori Uw</strong> da inserire nel capitolato e nelle pratiche.</li>
-<li><strong>File DWG, DXF e foto</strong>: ci mandi il progetto così com'è, via email o WhatsApp.</li>
+<li><strong>File DWG, DXF e foto</strong>: carichi il progetto così com'è dal modulo, con un clic.</li>
 <li><strong>Rilievo in cantiere</strong> sui fori finiti prima della produzione.</li>
 <li><strong>Fuori standard</strong>: archi, grandi vetrate, scorrevoli, profili minimali, edifici vincolati.</li>
 <li><strong>Posa del nostro personale</strong> e <a href="assistenza.html">assistenza tecnica continua</a>.</li></ul>
-<p><a class="btn btn-primary" href="#schede">Richiedi le schede tecniche</a></p></div>
+<p><a class="btn btn-primary" href="#invia-progetto">Invia il tuo progetto</a> &nbsp; <a class="btn btn-outline" href="#schede">Schede tecniche</a></p></div>
 <div>{pic(PINO_LAB,'r43')}<div style="height:16px"></div>{pic(TELAI_BLU,'r43')}</div>
 </div></section>
 <section class="s alt" id="schede"><div class="wrap">
@@ -1204,7 +1206,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();
 <p>Seguiamo cantieri a <a href="infissi-torino.html">Torino</a> e in tutta la provincia, da <a href="infissi-rivoli.html">Rivoli</a> a <a href="infissi-pianezza.html">Pianezza</a>, da <a href="infissi-venaria-reale.html">Venaria</a> a <a href="infissi-cirie.html">Ciriè</a>, oltre alle <a href="infissi-langhe.html">Langhe</a> e al <a href="infissi-monferrato.html">Monferrato</a>. E lavoriamo in tutto il Piemonte: concordiamo insieme tempi e logistica del cantiere.</p>
 <h2 style="margin-top:1.2em">Domande frequenti</h2>{faq_html(faqs)}</div>
 <div class="card" id="invia-progetto">{form if ARCH_UPLOAD else richiesta}</div>
-</div></section>{cta_band("Hai un progetto in corso? Parliamone.", "Mandaci il progetto via email o WhatsApp, oppure chiamaci: ti rispondiamo noi, dall'officina.")}"""
+</div></section>{cta_band("Hai un progetto in corso? Parliamone.", "Caricalo dal modulo, mandacelo via email o WhatsApp, oppure chiamaci: ti rispondiamo noi, dall'officina.")}"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": "Serramenti su misura per architetti, geometri e progettisti",
            "serviceType": "Produzione e posa di serramenti su progetto", "provider": {"@type": "LocalBusiness", "name": SITE["name"], "url": BASE_URL + "/"},
            "audience": {"@type": "BusinessAudience", "audienceType": "Architetti, geometri, ingegneri, imprese edili"},

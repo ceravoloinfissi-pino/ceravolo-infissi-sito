@@ -370,3 +370,4 @@ form.pform .pf-msg{margin:12px 0 0;color:var(--gold);font-weight:600}
 @media (max-width:900px){.m-only{display:block}.d-only{display:none}.m-pics{margin-bottom:26px}.m-pics picture+picture,.m-pics img+img{margin-top:14px}}
 .sk-btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}.sk .sk-btns .btn{margin-top:0}
 .sk-btns .btn{padding:10px 18px;font-size:13px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
