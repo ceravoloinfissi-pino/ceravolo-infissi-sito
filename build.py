@@ -95,7 +95,7 @@ def localbusiness():
         "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness",
         "@id": BASE_URL + "/#azienda", "name": SITE["name"], "url": BASE_URL + "/",
         "telephone": "+39 " + SITE["tel"], "email": SITE["email"], "vatID": "IT" + SITE["piva"], "legalName": SITE["legal"], "taxID": SITE["piva"], "foundingDate": "1994", "founder": {"@type": "Person", "name": "Giuseppe Ceravolo"},
-        "description": "Produttore di infissi e serramenti su misura con officina ad Alpignano (TO). Produzione propria, posa e assistenza tecnica diretta a Torino e provincia.",
+        "description": "Serramentista e produttore di infissi e serramenti su misura con officina ad Alpignano (TO) dal 1994. Produzione propria, posa e assistenza tecnica diretta a Torino, provincia e in tutto il Piemonte.",
         "address": {"@type": "PostalAddress", "streetAddress": SITE["street"], "postalCode": SITE["cap"],
                     "addressLocality": SITE["city"], "addressRegion": "TO", "addressCountry": "IT"},
         "areaServed": [{"@type": "City", "name": c} for c in COMUNI] + [{"@type": "AdministrativeArea", "name": a} for a in ["Città metropolitana di Torino"] + AREE_PIEMONTE],
@@ -105,7 +105,7 @@ def localbusiness():
         "image": [BASE_URL + "/assets/img/laboratorio-serramenti-alpignano-telai-1200.webp",
                   BASE_URL + "/assets/img/finestra-ad-arco-alluminio-torino-1200.webp"],
         "hasMap": SITE["gbp_cid"],
-        "knowsAbout": ["infissi in alluminio", "infissi in legno-alluminio", "infissi in PVC", "serramenti su misura",
+        "knowsAbout": ["serramentista", "serramenti", "infissi", "finestre e portefinestre", "infissi in alluminio", "infissi in legno-alluminio", "infissi in PVC", "serramenti su misura",
                        "porte blindate", "porte interne", "produzione diretta di infissi", "serramenti su misura dal produttore", "pergole bioclimatiche", "tende da sole", "zanzariere", "persiane e scuri", "sostituzione finestre"],
         "makesOffer": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": p["short"] + " a Torino e provincia",
                         "url": BASE_URL + "/" + p["slug"]}} for p in PRODUCTS],
@@ -302,7 +302,7 @@ def page_hero(h1, p, crumbs):
 # ------------------------------------------------------------------ PRODOTTI
 PRODUCTS.extend([
  dict(slug="infissi-alluminio-torino.html", short="Infissi in alluminio", rev=["simone", "antonio"], img2=TELAI_BLU, img=("scorrevole-alluminio-antracite-terrazzo","Scorrevole parallelo in alluminio bicolore antracite installato su terrazzo a Caselette"), photo="Foto reale: finestra in alluminio installata",
-  title="Infissi in alluminio a Torino su misura | Ceravolo Infissi",
+  title="Infissi e serramenti in alluminio a Torino su misura | Ceravolo",
   desc="Infissi in alluminio a taglio termico, anche minimali, prodotti su misura ad Alpignano e installati a Torino e provincia. Sopralluogo e preventivo gratuiti, assistenza diretta.",
   h1="Infissi in alluminio a Torino, prodotti su misura nella nostra officina",
   lead="Robusti, sottili e senza manutenzione: realizziamo infissi in alluminio a taglio termico ad Alpignano e li installiamo in tutta la provincia di Torino, senza intermediari.",
@@ -315,7 +315,7 @@ PRODUCTS.extend([
         ("Fate anche alluminio effetto legno?","Sì, sono disponibili finiture che riproducono il legno, utili quando vuoi un aspetto caldo con una manutenzione praticamente nulla. Il legno vero, con le vernici di oggi, richiede molta meno manutenzione rispetto al passato, ma dopo qualche anno va comunque ritrattato."),
         ("Posso accedere a detrazioni fiscali?","Sì: nel 2026 la sostituzione degli infissi si detrae al 50% sull'abitazione principale e al 36% sulle altre case. Ti diamo tutta la documentazione tecnica. Trovi i dettagli nella nostra <a href=\"bonus-infissi-2027-torino.html\">guida al bonus infissi 2027</a>.")]),
  dict(slug="infissi-legno-alluminio-torino.html", rev=["alex"], short="Infissi in legno-alluminio", img2=("campione-profilo-legno-alluminio-laboratorio-alpignano","Sezione di un profilo in legno-alluminio: legno all'interno, alluminio all'esterno"), img=("portafinestra-legno-alluminio-moncalieri","Portafinestra in legno-alluminio installata a Moncalieri"), photo="Foto reale: infisso legno-alluminio, vista interna",
-  title="Infissi in legno-alluminio a Torino | Produzione propria",
+  title="Infissi e serramenti in legno-alluminio a Torino | Ceravolo",
   desc="Infissi in legno-alluminio su misura per ville e case a Torino e provincia: il calore del legno dentro, la resistenza dell'alluminio fuori. Sopralluogo gratuito.",
   h1="Infissi in legno-alluminio a Torino: il legno dentro casa, l'alluminio fuori",
   lead="La scelta di chi ama il legno e vuole ridurre al minimo la manutenzione: all'interno l'estetica calda del legno, all'esterno un rivestimento in alluminio che protegge dalle intemperie.",
@@ -326,7 +326,7 @@ PRODUCTS.extend([
         ("Meglio legno-alluminio o legno puro?","Il legno puro, con le vernici moderne, richiede molta meno manutenzione di un tempo, ma all'esterno dopo qualche anno va ritrattato. Il legno-alluminio mantiene l'estetica interna del legno eliminando quasi del tutto la manutenzione: per questo, nella maggior parte dei casi, è la scelta più conveniente nel tempo."),
         ("Quanto costa rispetto all'alluminio?","In genere il legno-alluminio è una soluzione di fascia più alta. Dopo il sopralluogo ti prepariamo un preventivo che confronta le due opzioni sulle tue finestre, così decidi con i numeri davanti.")]),
  dict(slug="infissi-pvc-torino.html", short="Infissi in PVC", img=("finestra-pvc-bianca-su-misura","Finestra in PVC bianca a due ante con anta aperta"), img2=None, photo="Foto reale: finestra in PVC bianca installata",
-  title="Infissi in PVC a Torino | Su misura, installati dal produttore",
+  title="Infissi e serramenti in PVC a Torino su misura | Ceravolo",
   desc="Infissi in PVC su misura a Torino e provincia: ottimo isolamento, nessuna verniciatura e prezzo accessibile. Posa del nostro personale, sopralluogo gratuito.",
   h1="Infissi in PVC a Torino: isolamento e convenienza, su misura",
   lead="Il PVC unisce ottimo isolamento termico e acustico, facilità di pulizia e un prezzo accessibile. Lo realizziamo su misura e lo installiamo con il nostro personale a Torino e provincia.",
@@ -337,7 +337,7 @@ PRODUCTS.extend([
         ("Il PVC dura nel tempo?","Sì: i profili in PVC di qualità sono stabili, resistono a umidità e agenti atmosferici e non richiedono verniciature. Per mantenerli basta la normale pulizia."),
         ("Quanto si risparmia in bolletta cambiando le finestre?","Gli infissi incidono in modo importante sulla dispersione di calore di una casa. Il risparmio reale dipende da com'erano le vecchie finestre, dall'esposizione e dall'impianto: al sopralluogo ti diamo una valutazione concreta.")]),
  dict(slug="infissi-legno-torino.html", short="Infissi in legno", img=("finestra-legno-rovere-su-misura","Finestra in legno di rovere a due ante con vista sul giardino"), img2=None, photo="Foto reale: finestra in legno su edificio tradizionale",
-  title="Infissi in legno a Torino su misura | Ceravolo Infissi",
+  title="Infissi e serramenti in legno a Torino su misura | Ceravolo",
   desc="Infissi in legno su misura a Torino e provincia, anche per case d'epoca e centri storici. Produzione artigianale ad Alpignano, posa e assistenza diretta.",
   h1="Infissi in legno a Torino, per chi vuole il fascino del materiale naturale",
   lead="Il legno resta il materiale più caldo ed elegante. Lo consigliamo soprattutto per case d'epoca, centri storici ed edifici dove l'aspetto tradizionale è importante.",
@@ -577,12 +577,23 @@ def zone_page(z):
     comune = comune if comune in COMUNI + AREE_PIEMONTE else None
     nome = z["name"]
     a_nome = z.get("prep", "a " + nome)   # "a Rivoli", "nelle Langhe", "nel Monferrato"
+    loc = a_nome if z.get("prep") else nome
+    titolo = f"Infissi e serramenti {loc} | Serramentista dal 1994 – Ceravolo"
+    h1 = z["h1"].replace("Infissi ", "Infissi e serramenti ", 1) if z["h1"].startswith("Infissi ") else z["h1"]
+    h1 = h1.replace(": serramenti ", ": ", 1)   # evita "serramenti" ripetuto
+    desc = f"Serramentista {a_nome}: " + z["desc"][0].lower() + z["desc"][1:]
+    serr = (f'<h2 style="font-size:1.35rem;margin-top:1.2em">Il tuo serramentista {esc(a_nome)}</h2>'
+            f'<p>Cerchi un <strong>serramentista {esc(a_nome)}</strong>? Siamo serramentisti dal 1994 e, a differenza di molti, anche produttori: '
+            f'realizziamo <strong>serramenti su misura</strong> nella nostra <a href="produzione-infissi-torino.html">officina di Alpignano</a> e li installiamo con il nostro personale. '
+            f'Finestre e portefinestre, <a href="porte-blindate-torino.html">porte blindate</a>, <a href="persiane-scuri-oscuranti-torino.html">persiane e scuri</a>: '
+            f'un solo interlocutore dal sopralluogo all\'assistenza, senza rivenditori in mezzo.</p>')
     zfaq = [z["faq1"] if z.get("faq1") else (f"Il sopralluogo a {nome} è gratuito?", f"Sì. Veniamo a {nome} dalla nostra officina di Alpignano, prendiamo le misure, valutiamo il problema da risolvere e ti lasciamo un preventivo scritto, voce per voce. Non hai alcun obbligo."),
             (f"Cosa offrite {a_nome}?", "In breve: " + "; ".join(x[0].lower() + x[1:] for x in z["focus"]) + "."),
+            (f"Cercate un serramentista {a_nome}: perché scegliere voi?", f"Perché siamo serramentisti e produttori insieme: i serramenti che installiamo {a_nome} li costruiamo noi, su misura, nella nostra officina di Alpignano. Prendiamo le misure, produciamo e montiamo con il nostro personale, e restiamo il tuo riferimento anche dopo la posa."),
             (f"Se dopo la posa c'è un problema, chi viene {a_nome}?", "Veniamo noi, gli stessi che hanno prodotto e installato i serramenti. Offriamo assistenza tecnica continua per qualsiasi problematica: regolazioni, guarnizioni, ferramenta, chiusure.")]
-    body = page_hero(z["h1"], z["lead"], crumbs) + f"""
+    body = page_hero(h1, z["lead"], crumbs) + f"""
 <section class="s"><div class="wrap split" style="align-items:start">
-<div>{z['text']}
+<div>{z['text']}{serr}
 <h2 style="font-size:1.35rem;margin-top:1.2em">Cosa facciamo {esc(a_nome)}</h2>
 <ul class="check">{''.join(f'<li>{x}</li>' for x in z['focus'])}</ul>
 {pic(z['img'],'r43') if z.get('img') else ''}{('<div class="grid g3 gallery" style="margin-top:16px">' + ''.join(pic(m,'r34',sizes='(max-width:640px) 100vw, 17vw') for m in z['more']) + '</div>') if z.get('more') else ''}
@@ -596,11 +607,11 @@ def zone_page(z):
 </div></section>
 <section class="s"><div class="wrap narrow"><h2>Domande frequenti {esc(a_nome)}</h2>{faq_html(zfaq)}</div></section>
 {cta_band()}"""
-    svc = {"@context": "https://schema.org", "@type": "Service", "name": z["h1"],
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": h1,
            "serviceType": "Produzione, installazione e assistenza di infissi e serramenti",
            "provider": {"@id": BASE_URL + "/#azienda"}, "url": BASE_URL + "/" + z["slug"],
            "areaServed": [{"@type": "City", "name": c} for c in z.get("cities", [z["name"]])]}
-    return layout(z["slug"], z["title"], z["desc"], body, crumbs=crumbs, schema=[svc, faq_schema(zfaq)], active="zone-servite.html")
+    return layout(z["slug"], titolo, desc, body, crumbs=crumbs, schema=[svc, faq_schema(zfaq)], active="zone-servite.html")
 
 # ------------------------------------------------------------------ BLOG
 POSTS.extend([
@@ -722,7 +733,7 @@ def home():
     vh = "".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in vals)
     body = f"""<section class="hero"><div class="wrap">
 <div class="txt">
-<h1>Infissi su misura a Torino e provincia, da nostra produzione</h1>
+<h1>Infissi e serramenti su misura a Torino e provincia, da nostra produzione</h1>
 <p class="lead"><strong>Finestre, porte, vetrate, sistemi oscuranti</strong>: troviamo insieme la soluzione più adatta al tuo progetto. Produzione propria ad Alpignano, installazione con il nostro personale e assistenza diretta <strong>dal 1994</strong> su Torino e provincia.</p>
 <p class="lead">Ti guidiamo passo dopo passo nella scelta dei tuoi <strong>serramenti</strong> per migliorare comfort, sicurezza, isolamento ed estetica della tua casa.</p>
 <p class="lead">Contattaci senza impegno per una consulenza o un sopralluogo gratuito <strong>oggi stesso</strong>!</p>
@@ -771,8 +782,8 @@ def home():
 <div class="card" id="sopralluogo">{lead_form()}</div>
 </div></section>
 {cta_band()}"""
-    return layout("index.html", "Infissi Torino | Produzione diretta dal 1994 – Ceravolo Infissi",
-                  "Infissi e serramenti su misura a Torino e provincia: produzione propria ad Alpignano dal 1994, posa del nostro personale e assistenza tecnica continua. Sopralluogo gratuito.",
+    return layout("index.html", "Infissi e serramenti Torino | Serramentista e produttore dal 1994 – Ceravolo",
+                  "Serramentista a Torino e provincia: infissi e serramenti su misura prodotti nella nostra officina di Alpignano dal 1994, posa del nostro personale e assistenza tecnica continua. Sopralluogo gratuito.",
                   body, schema=faq_schema(faqs))
 
 def prodotti():
@@ -795,11 +806,11 @@ def prodotti():
 def zone_hub():
     crumbs = [("zone-servite.html", "Zone servite")]
     cards = "".join(f'<a class="card zcard" href="{z["slug"]}"><h3>{esc(z["name"])}</h3><p>{esc(z["lead"])}</p><span class="more">Vai alla pagina</span></a>' for z in ZONES)
-    body = page_hero("Zone servite: infissi a Torino, provincia e Piemonte", "Dalla nostra officina di Alpignano raggiungiamo Torino e i comuni della cintura in tempi brevi, per sopralluoghi, posa e assistenza.", crumbs) + f"""
+    body = page_hero("Zone servite: infissi e serramenti a Torino, provincia e Piemonte", "Dalla nostra officina di Alpignano raggiungiamo Torino e i comuni della cintura in tempi brevi, per sopralluoghi, posa e assistenza.", crumbs) + f"""
 <section class="s"><div class="wrap">
 <div class="intro"><p>Essere vicini al cliente è parte del nostro modo di lavorare: significa sopralluoghi rapidi, posa senza ritardi e, soprattutto, <strong>assistenza tecnica quando serve</strong>. Lavoriamo a <strong>Torino</strong> e in tutta la <strong>provincia</strong>, e seguiamo cantieri in tutto il <strong>Piemonte</strong>: dalle Langhe al Monferrato, dal <strong>Cuneese</strong> al <strong>Biellese</strong>, fino alle località di montagna come <strong>Sestriere</strong>, e anche in <strong>Valle d'Aosta</strong>. Per progetti in altre zone contattaci e valutiamo insieme.</p></div>
 <div class="grid g3" style="margin-top:20px">{cards}</div></div></section>{cta_band()}"""
-    return layout("zone-servite.html", "Zone servite: infissi a Torino e provincia | Ceravolo Infissi",
+    return layout("zone-servite.html", "Serramentista a Torino e provincia: zone servite | Ceravolo Infissi",
                   "Infissi su misura a Torino e provincia: Alpignano, Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Borgaro, Caselle, Ciriè e Piemonte.", body, crumbs=crumbs)
 
 PRIMA_DOPO = [
@@ -914,7 +925,7 @@ def chi_siamo():
 <div class="wrap" style="margin-top:40px"><div class="center intro"><h3>Dal profilo grezzo al serramento posato</h3><p>Lavoriamo i profili nella nostra officina, assembliamo i serramenti su misura e li consegniamo noi con i nostri mezzi, pronti per la posa.</p></div>
 <div class="grid g4 gallery steps-gal">{"".join(f'<figure>{pic(x,"r34",sizes="(max-width:640px) 100vw, 25vw")}<figcaption><strong>{i}.</strong> {t}</figcaption></figure>' for i,(x,t) in enumerate([(LAB_MAG,"I profili arrivano in magazzino"),(TRONC,"Taglio su misura dei profili"),(PINO_LAB,"Lavorazione in officina"),(TELAI_BLU,"Assemblaggio dei telai"),(LAB_LEGNO,"Finiture anche effetto legno"),(LAB1,"Serramenti pronti per la consegna"),(FURGONE,"Trasporto con i nostri mezzi"),(PINO_POSA,"Posa fatta da noi")],1))}</div></div>
 </section>{cta_band()}"""
-    return layout("chi-siamo.html", "Chi siamo | Ceravolo Infissi, produttori ad Alpignano dal 1994",
+    return layout("chi-siamo.html", "Chi siamo | Ceravolo Infissi, serramentisti e produttori ad Alpignano dal 1994",
                   "La storia di Ceravolo Infissi: dal 1994 produciamo serramenti su misura nella nostra officina di Alpignano e li installiamo a Torino e provincia.", body, crumbs=crumbs)
 
 def contatti():
@@ -937,7 +948,7 @@ def contatti():
 </div>
 <div class="card" id="sopralluogo">{lead_form()}</div>
 </div></section>"""
-    return layout("contatti.html", "Contatti e sopralluogo gratuito | Ceravolo Infissi Alpignano",
+    return layout("contatti.html", "Contatti e sopralluogo gratuito | Serramentista ad Alpignano – Ceravolo Infissi",
                   "Contatta Ceravolo Infissi: telefono 335 823 6273, WhatsApp 327 880 4426, officina in Via dei Ronchi 51/B ad Alpignano (TO). Sopralluogo gratuito a Torino e provincia.", body, crumbs=crumbs)
 
 def blog():
