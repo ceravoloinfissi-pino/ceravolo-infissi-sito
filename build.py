@@ -1122,7 +1122,7 @@ def professionisti():
             ("Fate sopralluoghi e rilievi in cantiere?","Sì. Prima della produzione veniamo in cantiere a verificare le misure dei fori finiti, così il serramento arriva esatto e la posa non riserva sorprese."),
             ("Fornite i valori di trasmittanza per le pratiche di detrazione?","Sì: per ogni serramento indichiamo la trasmittanza (Uw) e consegniamo la documentazione tecnica necessaria alle pratiche. Trovi un riepilogo delle agevolazioni nella nostra <a href=\"bonus-infissi-2027-torino.html\">guida al bonus infissi 2027</a>."),
             ("Realizzate serramenti fuori standard?","Sì, essendo produttori lavoriamo su misura: archi, grandi vetrate, scorrevoli, forme speciali e serramenti per edifici storici con vincoli estetici."),
-            ("Lavorate anche fuori dalla provincia di Torino?","Sì. Oltre a Torino e provincia seguiamo cantieri in tutto il Piemonte, dalle Langhe al Monferrato.")]
+            ("Lavorate anche fuori dalla provincia di Torino?","Sì. Oltre a Torino e provincia seguiamo cantieri in tutto il Piemonte, dalle Langhe al Monferrato. E, a seconda del progetto, lavoriamo anche fuori regione: abbiamo realizzato cantieri a Lecco, a Nizza e in Toscana. Raccontaci il tuo progetto e valutiamo insieme tempi e logistica.")]
     def scheda(x):
         rows = "".join(f"<tr><td>{esc(a)}</td><td>{esc(b)}</td></tr>" for a, b in x["dati"])
         tab = f'<table class="tbl sk-tbl">{rows}</table>' if rows else '<p class="sk-note">Sezioni, trasmittanza e tipologie di apertura: ti inviamo la scheda completa.</p>'
