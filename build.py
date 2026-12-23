@@ -580,7 +580,7 @@ def zone_page(z):
     loc = a_nome if z.get("prep") else nome
     titolo = f"Infissi e serramenti {loc} | Serramentista dal 1994 – Ceravolo"
     h1 = z["h1"].replace("Infissi ", "Infissi e serramenti ", 1) if z["h1"].startswith("Infissi ") else z["h1"]
-    h1 = h1.replace(": serramenti ", ": ", 1)   # evita "serramenti" ripetuto
+    h1 = h1.replace(": serramenti ", ": ", 1).replace(" e serramenti per case", " per case")   # evita "serramenti" ripetuto
     desc = f"Serramentista {a_nome}: " + z["desc"][0].lower() + z["desc"][1:]
     serr = (f'<h2 style="font-size:1.35rem;margin-top:1.2em">Il tuo serramentista {esc(a_nome)}</h2>'
             f'<p>Cerchi un <strong>serramentista {esc(a_nome)}</strong>? Siamo serramentisti dal 1994 e, a differenza di molti, anche produttori: '
