@@ -234,7 +234,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 # ------------------------------------------------------------------ BLOCCHI COMUNI
 WA_FOTO = "https://wa.me/39" + SITE["wa"].replace(" ", "") + "?text=" + __import__("urllib.parse").parse.quote("Ciao, vi mando alcune foto delle finestre per una prima stima. Comune: ")
 
-def lead_form(title="Richiedi il sopralluogo gratuito", comune=None):
+def lead_form(title="Richiedi il sopralluogo gratuito oggi stesso", comune=None):
     opts = "".join(f'<option{" selected" if c == comune else ""}>{c}</option>' for c in COMUNI + AREE_PIEMONTE) + "<option>Altro comune della provincia</option><option>Altra zona del Piemonte</option>"
     interventi = ["Sostituzione finestre", "Porta blindata", "Porte interne", "Pergola bioclimatica", "Tende da sole / zanzariere", "Persiane / scuri / avvolgibili", "Assistenza su infissi esistenti", "Altro"]
     io = "".join(f"<option>{i}</option>" for i in interventi)
@@ -451,11 +451,10 @@ def product_page(p):
 </div></section>
 <section class="s"><div class="wrap split" style="align-items:start">
 <div><h2>Domande frequenti</h2>{faq_html(p['faqs'])}</div>
-<div><div class="card" id="sopralluogo">{lead_form('Sopralluogo gratuito per ' + p['short'].lower())}</div>
+<div><div class="card" id="sopralluogo">{lead_form('Richiedi oggi stesso il sopralluogo gratuito per ' + p['short'].lower())}</div>
 <div class="card" style="margin-top:24px"><h3>Dove installiamo</h3><p>Lavoriamo a Torino e in tutta la provincia, partendo dalla nostra officina di Alpignano.</p>{zones_list()}
 <h3 style="margin-top:22px">Altri prodotti</h3><ul>{others}</ul></div></div>
-</div></section>
-{cta_band()}"""
+</div></section>"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": p["h1"], "serviceType": p["short"],
            "provider": {"@id": BASE_URL + "/#azienda"}, "url": BASE_URL + "/" + p["slug"],
            "areaServed": [{"@type": "City", "name": c} for c in COMUNI] + [{"@type": "AdministrativeArea", "name": a} for a in ["Città metropolitana di Torino"] + AREE_PIEMONTE]}
@@ -805,8 +804,7 @@ def home():
 <section class="s"><div class="wrap split" style="align-items:start">
 <div><h2>Domande frequenti</h2>{faq_html(faqs)}</div>
 <div class="card form-hl" id="sopralluogo"><span class="form-tag">{CALI} Gratuito e senza impegno</span>{lead_form()}</div>
-</div></section>
-{cta_band()}"""
+</div></section>"""
     return layout("index.html", "Infissi e serramenti Torino | Serramentista e produttore dal 1994 – Ceravolo",
                   "Serramentista a Torino e provincia: infissi e serramenti su misura prodotti nella nostra officina di Alpignano dal 1994, posa del nostro personale e assistenza tecnica continua. Sopralluogo gratuito.",
                   body, schema=faq_schema(faqs))
@@ -1141,7 +1139,7 @@ def produzione():
 <div><h2>Domande frequenti sulla produzione diretta</h2>{faq_html(faqs)}
 <p style="margin-top:20px">Approfondisci: <a href="produttore-infissi-o-rivenditore.html">produttore di infissi o rivenditore, che differenza c'è?</a></p></div>
 <div class="card" id="sopralluogo">{lead_form()}</div>
-</div></section>{cta_band()}"""
+</div></section>"""
     return layout(slug, "Produzione infissi Torino | Produttore diretto dal 1994 – Ceravolo",
                   "Produzione diretta di infissi su misura per Torino e provincia: officina propria ad Alpignano dal 1994, prezzo di fabbrica, posa e assistenza senza intermediari.",
                   body, crumbs=crumbs, schema=faq_schema(faqs))
