@@ -427,3 +427,5 @@ header.site .h-cta{gap:0}
 .h-tel{color:#fff}.h-tel:hover{background:var(--btn);border-color:var(--btn)}
 .h-wa{color:#25D366}.h-wa:hover{background:#25D366;border-color:#25D366;color:#fff}
 @media (max-width:1240px){.h-ico{display:inline-flex}.h-act{gap:8px}}
+.mbar .btn{text-transform:none;font-size:15px;letter-spacing:0;white-space:nowrap;box-shadow:none}
+@media (max-width:370px){.mbar .btn{font-size:13.5px;padding:13px 6px}}

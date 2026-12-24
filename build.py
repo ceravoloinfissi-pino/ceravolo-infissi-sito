@@ -210,7 +210,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <div class="legal"><span>© {datetime.date.today().year} {SITE['legal']} · {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']}) · P.IVA {SITE['piva']} · REA {SITE['rea']} · Tutti i diritti riservati</span>
 <nav class="legal-links" aria-label="Informazioni legali"><a href="privacy.html">Privacy policy</a><a href="cookie-policy.html">Cookie policy</a><a href="note-legali.html">Note legali</a><a href="privacy.html#diritti">I tuoi diritti (GDPR)</a>{'<button type="button" class="link-btn" data-cookie-prefs>Preferenze cookie</button>' if (SITE['stat'] or SITE['mkt']) else ''}</nav></div>
 </div></footer>
-<div class="mbar"><a class="btn btn-outline" href="{TEL_LINK}">{TELI} Chiama ora</a></div>
+<div class="mbar"><a class="btn btn-primary" href="contatti.html#sopralluogo">Richiedi sopralluogo gratuito oggi stesso!</a></div>
 <div class="wa-pop" id="wa-pop" hidden><button type="button" class="wa-x" aria-label="Chiudi">×</button>
 <a href="{WA_LINK}?text=Buongiorno%2C%20vorrei%20informazioni%20per%20un%20preventivo." target="_blank" rel="noopener"><span class="wa-head">{WAI('wa-ico')}<strong>Ceravolo Infissi</strong></span><span class="wa-msg">Ciao! 👋 Vuoi un preventivo o un sopralluogo gratuito? Scrivici qui, ti rispondiamo noi.</span><span class="wa-cta">Apri la chat</span></a></div>
 <a class="wa-float" href="{WA_LINK}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp">{WA_SVG}<span class="wa-badge">1</span></a>
