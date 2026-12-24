@@ -48,6 +48,7 @@ else:  # segnaposto finché non arriva il file del logo
     LOGO = '<span class="logo-txt"><span class="mark"></span><span><b>CERAVOLO</b><small>INFISSI</small></span></span>'
 
 import hashlib
+from urllib.parse import quote
 _HERE = os.path.dirname(os.path.abspath(__file__))
 ASSET_V = {k: hashlib.md5(open(os.path.join(_HERE, "assets", f), "rb").read()).hexdigest()[:8] for k, f in (("css", "style.css"), ("js", "main.js"))}   # evita che il browser usi file vecchi in cache
 def esc(s): return html.escape(s, quote=True)
@@ -216,7 +217,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>{orari}</ul></div>
 <div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Prodotti</button></h3><ul>{prod_links}</ul></div>
 <div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Zone servite</button></h3><ul>{zone_links}<li><a href="zone-servite.html">Tutte le zone</a></li></ul></div>
-<div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Azienda</button></h3><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="produzione-infissi-torino.html">Produzione diretta</a></li>{'<li><a href="serramenti-architetti-geometri-torino.html">Imprese e professionisti</a></li>' if ARCH else ''}<li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="lavori-realizzati.html">Lavori realizzati</a></li><li><a href="blog.html">Blog</a></li><li><a href="contatti.html">Contatti</a></li>
+<div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Azienda</button></h3><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="produzione-infissi-torino.html">Produzione diretta</a></li>{'<li><a href="serramenti-architetti-geometri-torino.html">Imprese e professionisti</a></li>' if ARCH else ''}<li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="riparazione-infissi-torino.html">Riparazione infissi</a></li><li><a href="lavori-realizzati.html">Lavori realizzati</a></li><li><a href="blog.html">Blog</a></li><li><a href="contatti.html">Contatti</a></li>
 <li><a href="{SITE['gbp']}" target="_blank" rel="noopener">★ Le nostre recensioni su Google</a></li>
 <li><a href="{SITE['fb']}" target="_blank" rel="noopener">Facebook</a> · <a href="{SITE['ig']}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div>
@@ -236,7 +237,7 @@ WA_FOTO = "https://wa.me/39" + SITE["wa"].replace(" ", "") + "?text=" + __import
 
 def lead_form(title="Richiedi il sopralluogo gratuito oggi stesso", comune=None):
     opts = "".join(f'<option{" selected" if c == comune else ""}>{c}</option>' for c in COMUNI + AREE_PIEMONTE) + "<option>Altro comune della provincia</option><option>Altra zona del Piemonte</option>"
-    interventi = ["Sostituzione finestre", "Porta blindata", "Porte interne", "Pergola bioclimatica", "Tende da sole / zanzariere", "Persiane / scuri / avvolgibili", "Assistenza su infissi esistenti", "Altro"]
+    interventi = ["Sostituzione finestre", "Porta blindata", "Porte interne", "Pergola bioclimatica", "Tende da sole / zanzariere", "Persiane / scuri / avvolgibili", "Riparazione / assistenza infissi", "Altro"]
     io = "".join(f"<option>{i}</option>" for i in interventi)
     return f"""<form class="lead" novalidate>
 <h2 style="font-size:1.3rem">{title}</h2>
@@ -902,9 +903,55 @@ def lavori():
     return layout("lavori-realizzati.html", "Lavori realizzati: infissi prima e dopo a Torino | Ceravolo",
                   "Foto prima e dopo e portfolio dei nostri lavori: finestre, portefinestre e scorrevoli in alluminio e legno-alluminio installati a Torino, Grugliasco, Moncalieri, Avigliana, Rivoli e provincia.", body, crumbs=crumbs)
 
+def riparazione():
+    slug = "riparazione-infissi-torino.html"
+    crumbs = [(slug, "Riparazione infissi")]
+    faqs = [("Riparate anche infissi installati da altri?","Sì. Interveniamo anche su finestre, portefinestre e porte che non abbiamo prodotto noi: regolazioni, maniglie, cerniere, ferramenta e guarnizioni. Mandaci una foto e ti diciamo se e come possiamo intervenire."),
+            ("Quanto costa riparare un infisso?","Dipende dal problema e dai ricambi necessari. Dopo aver visto le foto o fatto il sopralluogo ti diciamo il costo dell'intervento prima di iniziare, così decidi tu."),
+            ("Conviene riparare infissi vecchi o sostituirli?","Dipende. Se il serramento è recente e il problema è meccanico, la riparazione è la scelta giusta. Se invece sono infissi di molti anni fa senza taglio termico, possiamo sistemare l'apertura o la chiusura, ma ti diremo onestamente che sostituirli migliora molto comfort e consumi. La scelta resta tua."),
+            ("In quali zone fate riparazioni?","A Torino e in tutta la provincia, partendo dalla nostra officina di Alpignano: Rivoli, Collegno, Grugliasco, Pianezza, Venaria, Ciriè e gli altri comuni. Per zone più lontane valutiamo caso per caso."),
+            ("Come richiedo una riparazione?",f"Il modo più veloce è WhatsApp al {SITE['wa']}: scrivici cosa non va e allega una foto o un breve video del serramento. Ti rispondiamo con le prime indicazioni.")]
+    wa_txt = quote("Buongiorno, avrei bisogno di una riparazione su un infisso. Vi mando una foto.")
+    body = page_hero("Riparazione infissi e serramenti a Torino e provincia",
+                     "Ante che non chiudono, maniglie rotte, spifferi, guarnizioni consumate: interveniamo anche su infissi che non abbiamo installato noi.", crumbs) + f"""
+<section class="s"><div class="wrap split" style="align-items:start">
+<div><h2>Il serramentista che ripara i tuoi infissi</h2>
+<p>Un infisso che non chiude bene fa entrare freddo, rumore e umidità, e con il tempo peggiora. Siamo <strong>serramentisti dal 1994</strong> con officina ad Alpignano: conosciamo i meccanismi dei serramenti perché li costruiamo ogni giorno, e sappiamo intervenire anche su <strong>infissi di altre marche e installati da altri</strong>.</p>
+<h3>Cosa ripariamo</h3>
+<ul class="check"><li>Ante che strisciano, scendono o non chiudono bene: <strong>regolazione</strong> delle ante e della ferramenta</li>
+<li>Maniglie rotte o dure, cremonesi e chiusure</li>
+<li>Cerniere e meccanismi anta-ribalta bloccati o danneggiati</li>
+<li>Guarnizioni consumate che lasciano passare spifferi e acqua</li>
+<li>Porte e portefinestre che non si chiudono più correttamente</li></ul>
+<h3>Riparare o sostituire? Te lo diciamo con onestà</h3>
+<p>Se il serramento è recente e il problema è meccanico, conviene ripararlo. Se invece si tratta di <strong>infissi vecchi senza taglio termico</strong>, possiamo sistemare l'apertura di un'anta o una chiusura, ma ti diremo chiaramente che la riparazione non risolve dispersioni di calore e condensa: in quel caso valuta la <a href="prodotti.html">sostituzione con infissi nuovi</a>, magari sfruttando il <a href="bonus-infissi-2027-torino.html">bonus infissi</a>. Decidi tu, senza pressioni.</p>
+<h3>Come funziona</h3>
+<ul class="check"><li><strong>Scrivici su WhatsApp</strong> con una foto o un breve video del problema</li>
+<li>Ti diamo una prima indicazione e, se serve, fissiamo un sopralluogo</li>
+<li>Ti comunichiamo il costo dell'intervento prima di iniziare</li>
+<li>Interveniamo con il nostro personale, senza intermediari</li></ul>
+<p class="btn-row"><a class="btn btn-wa" href="{WA_LINK}?text={wa_txt}" target="_blank" rel="noopener">{WAI()} Manda la foto su WhatsApp</a><a class="btn btn-outline" href="{TEL_LINK}">{TELI} Chiama il {SITE['tel']}</a></p>
+<p style="margin-top:18px">Hai serramenti installati da noi? Per i nostri clienti c'è l'<a href="assistenza.html">assistenza tecnica continua</a>.</p></div>
+<div>{pic(PINO_POSA,'r43')}<div style="height:28px"></div><div class="card form-hl" id="sopralluogo"><span class="form-tag">{CALI} Gratuito e senza impegno</span>{lead_form("Richiedi una riparazione o un sopralluogo")}</div></div>
+</div></section>
+<section class="s light"><div class="wrap split" style="align-items:start">
+<div><span class="kicker">Domande frequenti</span><h2>Riparazione infissi: le domande più comuni</h2></div>
+<div>{faq_html(faqs)}</div>
+</div></section>
+<section class="s alt more-sec"><div class="wrap"><div class="more-grid">
+<div><h2>Dove interveniamo</h2><p>Riparazioni e regolazioni di infissi a Torino e in tutta la provincia, partendo dalla nostra officina di Alpignano.</p>{zones_list()}</div>
+<div><h2>Infissi nuovi</h2><ul class="prod-links">{"".join(f'<li><a href="{x["slug"]}">{esc(x["short"])}</a></li>' for x in PRODUCTS[:6])}</ul></div>
+</div></div></section>"""
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": "Riparazione infissi e serramenti", "serviceType": "Riparazione e regolazione di infissi",
+           "provider": {"@type": "LocalBusiness", "name": SITE["name"], "url": BASE_URL + "/"},
+           "areaServed": [{"@type": "City", "name": "Torino"}, {"@type": "AdministrativeArea", "name": "Città metropolitana di Torino"}]}
+    return layout(slug, "Riparazione infissi Torino | Serramentista per riparazioni e regolazioni – Ceravolo",
+                  "Riparazione infissi e serramenti a Torino e provincia: regolazione ante, maniglie, cerniere, ferramenta e guarnizioni, anche su infissi non nostri. Serramentista dal 1994, preventivo prima dell'intervento.",
+                  body, crumbs=crumbs, schema=[svc, faq_schema(faqs)])
+
 def assistenza():
     crumbs = [("assistenza.html", "Assistenza tecnica")]
-    faqs = [("Fate assistenza solo sui serramenti installati da voi?","L'assistenza continua è pensata per i nostri clienti. Se hai serramenti installati da altri, contattaci comunque: valutiamo caso per caso se e come possiamo intervenire."),
+    faqs = [("Fate assistenza solo sui serramenti installati da voi?","L'assistenza continua è pensata per i nostri clienti, ma interveniamo anche su infissi installati da altri: trovi tutto nella pagina <a href=\"riparazione-infissi-torino.html\">riparazione infissi a Torino</a>."),
             ("Quanto tempo serve per un intervento?","Dipende dal tipo di problema. Essendo ad Alpignano raggiungiamo Torino e provincia rapidamente, e ti diamo subito un'indicazione sui tempi."),
             ("Come segnalo un problema?","Il modo più veloce è WhatsApp: scrivici e, se puoi, mandaci una foto o un breve video del problema. Ci aiuta a capire subito cosa serve.")]
     body = page_hero("Assistenza tecnica continua sui tuoi infissi", "Non spariamo dopo l'installazione. Se un serramento va regolato o c'è qualsiasi problema, ci chiami e interveniamo noi, direttamente.", crumbs) + f"""
@@ -1284,7 +1331,7 @@ def main():
     if os.path.isdir(os.path.join(here, "img")):
         shutil.copytree(os.path.join(here, "img"), os.path.join(OUT, "img"))
     pages = {"index.html": home(), "prodotti.html": prodotti(), "zone-servite.html": zone_hub(),
-             "lavori-realizzati.html": lavori(), "assistenza.html": assistenza(), "chi-siamo.html": chi_siamo(),
+             "lavori-realizzati.html": lavori(), "assistenza.html": assistenza(), "riparazione-infissi-torino.html": riparazione(), "chi-siamo.html": chi_siamo(),
              "contatti.html": contatti(), "produzione-infissi-torino.html": produzione(), "blog.html": blog(), "privacy.html": privacy(), "cookie-policy.html": cookie_policy(), "note-legali.html": note_legali(), "404.html": notfound()}
     if ARCH: pages["serramenti-architetti-geometri-torino.html"] = professionisti()
     for p in PRODUCTS: pages[p["slug"]] = product_page(p)
