@@ -429,3 +429,15 @@ header.site .h-cta{gap:0}
 @media (max-width:1240px){.h-ico{display:inline-flex}.h-act{gap:8px}}
 .mbar .btn{text-transform:none;font-size:15px;letter-spacing:0;white-space:nowrap;box-shadow:none}
 @media (max-width:370px){.mbar .btn{font-size:13.5px;padding:13px 6px}}
+
+/* Barra in basso su cellulare: pulsante sopralluogo più pulito */
+@media (max-width:860px){
+  .mbar{padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(0,0,0,.92),#000);border-top:1px solid rgba(164,132,89,.35);box-shadow:0 -8px 24px rgba(0,0,0,.45)}
+  .mbar .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:10px 12px;border-radius:16px;font-size:14.5px;line-height:1.2;white-space:normal;text-align:center;text-wrap:balance;letter-spacing:0;text-transform:none;box-shadow:0 6px 18px rgba(146,115,74,.35)}
+  .mbar .btn strong{font-weight:800}
+  .mbar .btn svg{width:20px;height:20px;flex:0 0 auto}
+  .mbar .btn>span:first-child,.mbar .btn .cal-ico{display:flex}
+  body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+  .wa-float{bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+@media (max-width:389px){.mbar .btn{font-size:13.5px;padding:10px 10px;gap:7px}}
