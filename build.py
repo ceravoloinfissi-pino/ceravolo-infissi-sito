@@ -182,15 +182,12 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 </head>
 <body>
 <a class="skip" href="#contenuto">Vai al contenuto</a>
-<div class="topbar"><div class="wrap">
-<span>Produttori di infissi ad Alpignano dal 1994 · Torino e provincia</span>
-<span><a href="{TEL_LINK}">{TELI} {SITE['tel']}</a> &nbsp;·&nbsp; <a href="{WA_LINK}" target="_blank" rel="noopener" aria-label="WhatsApp {SITE['wa']}">{WAI()} {SITE['wa']}</a></span>
-</div></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Ceravolo Infissi, torna alla home">{LOGO}</a>
 <nav class="main" id="menu-principale" aria-label="Menu principale"><ul>{nav}</ul></nav>
 <div class="h-act"><a class="btn btn-primary btn-sm hide-m" href="contatti.html#sopralluogo">Richiedi sopralluogo gratuito</a>
-<a class="btn btn-primary h-cta" href="contatti.html#sopralluogo">Sopralluogo<span class="h-cta-x">&nbsp;gratuito</span></a>
+<a class="h-ico h-tel" href="{TEL_LINK}" aria-label="Chiama {SITE['tel']}">{TELI}</a>
+<a class="h-ico h-wa" href="{WA_LINK}" target="_blank" rel="noopener" aria-label="Scrivici su WhatsApp al {SITE['wa']}">{WAI()}</a>
 <button class="menu-btn" aria-expanded="false" aria-controls="menu-principale" aria-label="Apri il menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
 </div></header>
 <main id="contenuto">

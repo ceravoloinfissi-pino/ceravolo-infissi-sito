@@ -419,3 +419,11 @@ header.site .logo img{width:auto;max-width:none}
 
 header.site .h-cta{gap:0}
 @media (max-width:340px){header.site .h-cta{padding:9px 10px;font-size:10.5px}}
+
+/* Header cellulare: icone telefono e WhatsApp accanto al menu */
+.h-ico{display:none;width:42px;height:42px;border-radius:50%;align-items:center;justify-content:center;text-decoration:none;border:1px solid rgba(255,255,255,.22);transition:background .2s,border-color .2s}
+.h-ico svg{width:20px;height:20px;display:block}
+.h-ico .tel-ico,.h-ico .wa-ico{display:flex;margin:0}
+.h-tel{color:#fff}.h-tel:hover{background:var(--btn);border-color:var(--btn)}
+.h-wa{color:#25D366}.h-wa:hover{background:#25D366;border-color:#25D366;color:#fff}
+@media (max-width:1240px){.h-ico{display:inline-flex}.h-act{gap:8px}}
