@@ -459,3 +459,79 @@ header.site .h-cta{gap:0}
 .pro-box p{margin:.5em 0 1em;font-size:.95rem}
 @media (max-width:860px){.pro-band{flex-direction:column;align-items:flex-start;padding:28px 22px}.pro-btns{width:100%}.pro-btns .btn{width:100%}}
 @media (min-width:1241px) and (max-width:1380px){nav.main a{padding:8px 7px;font-size:14.5px}header.site .hide-m{padding:12px 18px}}
+
+/* ===================== RESTYLING ===================== */
+/* Leggibilità */
+body{font-size:16px}
+:root{--muted:#ddd7cc}
+.hero .lead{font-size:17px;line-height:1.65}
+.step p{font-size:15px}
+.card p{font-size:15.5px}
+@media (max-width:640px){body{font-size:16px}.hero .lead{font-size:16.5px}}
+/* Etichette sopra i titoli in marroncino */
+.kicker{color:var(--gold);font-weight:700;letter-spacing:.14em;font-size:12.5px}
+
+/* Fascia numeri */
+.nums{background:#0B0A05;border-top:1px solid rgba(164,132,89,.25);border-bottom:1px solid rgba(164,132,89,.25)}
+.nums-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.num{display:flex;flex-direction:column;align-items:center;text-align:center;padding:34px 18px;text-decoration:none;color:var(--muted);border-left:1px solid rgba(164,132,89,.2)}
+.num:first-child{border-left:0}
+.num strong{font-family:Inter,sans-serif;font-size:clamp(30px,3.4vw,44px);line-height:1;color:var(--gold);margin-bottom:10px;display:flex;align-items:baseline;gap:6px}
+.num strong small{font-size:.6em;color:#F5B301}
+.num span{font-size:14px;line-height:1.4;max-width:220px}
+a.num:hover strong{color:#C4A373}
+@media (max-width:860px){.nums-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.num{padding:24px 12px}.num:nth-child(3){border-left:0}.num:nth-child(n+3){border-top:1px solid rgba(164,132,89,.2)}}
+
+/* Galleria lavori in home */
+.lav-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.lav{position:relative;margin:0;border-radius:12px;overflow:hidden}
+.lav .pic{border-radius:0;transition:transform .5s}
+.lav:hover .pic{transform:scale(1.04)}
+.lav figcaption{position:absolute;left:12px;bottom:12px;background:rgba(11,10,5,.78);color:#fff;font-size:13px;font-weight:600;padding:5px 12px;border-radius:20px;backdrop-filter:blur(4px)}
+@media (max-width:640px){.lav-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lav figcaption{font-size:11.5px;left:8px;bottom:8px;padding:4px 9px}}
+
+/* Sezioni chiare (panna) per dare ritmo */
+section.s.light{background:#F3EDE2;color:#1E1B16;--white:#1E1B16;--text:#1E1B16;--muted:#5B5247;--line:rgba(30,27,22,.12);--bg-card:#FFFFFF}
+section.light h1,section.light h2,section.light h3{color:#1E1B16}
+section.light .kicker{color:#7E6340}
+section.light .intro p{color:#3A342C}
+section.light .step,section.light .rev,section.light .card{background:#fff;box-shadow:0 10px 30px rgba(60,45,20,.08);border:1px solid rgba(30,27,22,.07)}
+section.light .rev blockquote,section.light .rev figcaption strong,section.light .rev-score strong{color:#1E1B16}
+section.light .rev-head{border-top:0;padding-top:0}
+section.light.rev-sec{padding-top:90px}
+section.light .gbadge{background:#fff;color:#3A342C;border-color:rgba(146,115,74,.45)}
+section.light .gbadge strong,section.light .gbadge b{color:#1E1B16}
+section.light .zones a{color:#1E1B16;background:#fff}
+section.light .zones a:hover{background:#000;color:#C4A373}
+section.light .btn-outline{color:#6F5636;border-color:#92734A}
+section.light .btn-outline:hover{background:#000;color:#C4A373;border-color:#000}
+section.light a:not(.btn):not(.card):not(.gbadge){color:#6F5636}
+
+/* Footer a tendina su cellulare */
+footer.site .ftog{all:unset;font:inherit;color:inherit}
+@media (min-width:761px){footer.site .ftog{pointer-events:none}}
+@media (max-width:760px){
+  footer.site .fcol{border-bottom:1px solid var(--line)}
+  footer.site .fcol h3{margin:0}
+  footer.site .ftog{display:flex;justify-content:space-between;align-items:center;width:100%;padding:16px 0;cursor:pointer}
+  footer.site .ftog::after{content:"";width:9px;height:9px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg);transition:transform .2s;margin-right:6px}
+  footer.site .fcol.open .ftog::after{transform:rotate(-135deg)}
+  footer.site .fcol ul{display:none;padding-bottom:14px}
+  footer.site .fcol.open ul{display:block}
+  footer.site .ftog:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+}
+
+/* Pulsanti affiancati che vanno a capo bene */
+.btn-row{display:flex;flex-wrap:wrap;gap:12px}
+@media (max-width:560px){.btn-row .btn,.pro-btns .btn,.sk-btns .btn{width:100%}}
+@media (max-width:760px){.fgrid{grid-template-columns:1fr;gap:0}.fgrid>div:first-child{margin-bottom:18px}}
+/* Home: prodotti in due colonne compatte su cellulare */
+@media (max-width:640px){
+  .home-prods{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px}
+  .home-prods .card{padding:0 0 14px}
+  .home-prods .card h3{font-size:15px;margin:12px 12px 4px;line-height:1.25}
+  .home-prods .card p{display:none}
+  .home-prods .card .more{margin:0 12px;font-size:13px}
+}
+@media (max-width:640px){.home-prods .card .pic{margin:0;width:100%}.home-prods .card .more{display:block}}
+@media (max-width:860px){.num strong{font-size:clamp(24px,7vw,34px)}.num{padding:22px 8px}.num span{font-size:13px}}

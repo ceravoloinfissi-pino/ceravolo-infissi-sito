@@ -76,6 +76,19 @@ def pic(im, cls="", eager=False, sizes="(max-width:900px) 100vw, 50vw"):
     lo = 'loading="eager" fetchpriority="high"' if eager else 'loading="lazy"'
     return (f'<img class="pic {cls}" src="assets/img/{name}-1200.webp" srcset="assets/img/{name}-600.webp {ws}w, '
             f'assets/img/{name}-1200.webp {w}w" sizes="{sizes}" width="{w}" height="{h}" alt="{esc(alt)}" {lo} decoding="async">')
+TEASER = {
+    "infissi-alluminio-torino.html": "Robusti, sottili e senza manutenzione, anche nella versione minimale.",
+    "infissi-legno-alluminio-torino.html": "Il calore del legno dentro casa, la resistenza dell'alluminio fuori.",
+    "infissi-pvc-torino.html": "Ottimo isolamento termico e acustico, con un eccellente rapporto qualità-prezzo.",
+    "infissi-legno-torino.html": "Il fascino del materiale naturale, ideale per case d'epoca e centri storici.",
+    "porte-blindate-torino.html": "Sicurezza per il tuo ingresso, con il livello di protezione e la finitura che scegli tu.",
+    "porte-interne-torino.html": "Battenti, scorrevoli, a scomparsa o filomuro, coordinate con serramenti e arredo.",
+    "pergole-bioclimatiche-torino.html": "Lamelle orientabili per vivere terrazzo e giardino in ogni stagione.",
+    "tende-da-sole-torino.html": "Ombra e fresco su balconi e terrazzi, realizzate su misura.",
+    "persiane-scuri-oscuranti-torino.html": "Persiane e scuri in alluminio, anche effetto legno, senza verniciature.",
+    "zanzariere-torino.html": "Zanzariere su misura per finestre e portefinestre, discrete e resistenti.",
+}
+
 def card_pic(p):
     return pic(p["img"], "r43", sizes="(max-width:640px) 100vw, 33vw") if p.get("img") else ""
 
@@ -201,9 +214,9 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <li><a href="{TEL_LINK}">{TELI} {SITE['tel']}</a></li>
 <li><a href="{WA_LINK}" target="_blank" rel="noopener" aria-label="WhatsApp {SITE['wa']}">{WAI()} {SITE['wa']}</a></li>
 <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>{orari}</ul></div>
-<div><h3>Prodotti</h3><ul>{prod_links}</ul></div>
-<div><h3>Zone servite</h3><ul>{zone_links}<li><a href="zone-servite.html">Tutte le zone</a></li></ul></div>
-<div><h3>Azienda</h3><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="produzione-infissi-torino.html">Produzione diretta</a></li>{'<li><a href="serramenti-architetti-geometri-torino.html">Imprese e professionisti</a></li>' if ARCH else ''}<li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="lavori-realizzati.html">Lavori realizzati</a></li><li><a href="blog.html">Blog</a></li><li><a href="contatti.html">Contatti</a></li>
+<div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Prodotti</button></h3><ul>{prod_links}</ul></div>
+<div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Zone servite</button></h3><ul>{zone_links}<li><a href="zone-servite.html">Tutte le zone</a></li></ul></div>
+<div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Azienda</button></h3><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="produzione-infissi-torino.html">Produzione diretta</a></li>{'<li><a href="serramenti-architetti-geometri-torino.html">Imprese e professionisti</a></li>' if ARCH else ''}<li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="lavori-realizzati.html">Lavori realizzati</a></li><li><a href="blog.html">Blog</a></li><li><a href="contatti.html">Contatti</a></li>
 <li><a href="{SITE['gbp']}" target="_blank" rel="noopener">★ Le nostre recensioni su Google</a></li>
 <li><a href="{SITE['fb']}" target="_blank" rel="noopener">Facebook</a> · <a href="{SITE['ig']}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div>
@@ -431,7 +444,7 @@ def product_page(p):
 </div>
 <div>{col}</div>
 </div></section>
-{('<section class="s rev-sec"><div class="wrap">' + reviews_block(p['rev'], "Chi li ha scelti dice") + '</div></section>') if p.get('rev') else ''}
+{('<section class="s light rev-sec"><div class="wrap">' + reviews_block(p['rev'], "Chi li ha scelti dice") + '</div></section>') if p.get('rev') else ''}
 <section class="s alt"><div class="wrap">
 <div class="center intro"><span class="kicker">Come lavoriamo</span><h2>Dal sopralluogo alla posa, sempre con noi</h2></div>
 {STEPS}
@@ -598,7 +611,7 @@ def zone_page(z):
 </div>
 <div class="card" id="sopralluogo">{lead_form(('Sopralluogo ' if z.get('prep') else 'Sopralluogo gratuito ') + a_nome, comune)}</div>
 </div></section>
-<section class="s alt"><div class="wrap">
+<section class="s light"><div class="wrap">
 <div class="center intro"><span class="kicker">Come lavoriamo</span><h2>Produttore diretto: un solo interlocutore dall'inizio alla fine</h2></div>
 {STEPS}
 <div style="margin-top:34px" class="center"><h3>Lavoriamo anche a</h3>{zones_list()}</div>
@@ -719,7 +732,7 @@ def post_page(p):
 
 # ------------------------------------------------------------------ PAGINE PRINCIPALI
 def home():
-    prods = "".join(f'<a class="card" href="{p["slug"]}">{card_pic(p)}<h3>{esc(p["short"])}</h3><p>{esc(p["lead"][:150].rsplit(" ",1)[0])}…</p><span class="more">Scopri di più</span></a>' for p in PRODUCTS[:6])
+    prods = "".join(f'<a class="card" href="{p["slug"]}">{card_pic(p)}<h3>{esc(p["short"])}</h3><p>{esc(TEASER.get(p["slug"], p["lead"]))}</p><span class="more">Scopri di più</span></a>' for p in PRODUCTS[:6])
     faqs = [("Posso usare il bonus infissi?","Sì. Nel 2026 la sostituzione delle finestre si detrae al 50% sulla casa dove abiti e al 36% sulle altre, in 10 anni. Il disegno di Legge di Bilancio 2027 prevede le stesse aliquote anche per il 2027. Leggi la <a href=\"bonus-infissi-2027-torino.html\">guida al bonus infissi</a>."),
             ("Il sopralluogo è davvero gratuito?","Sì. Veniamo a casa tua, prendiamo le misure, valutiamo i problemi da risolvere e ti lasciamo un preventivo dettagliato. Non hai alcun obbligo."),
             ("In quali zone lavorate?","A Torino e in tutta la provincia, in particolare ad Alpignano, Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Borgaro, Caselle e Ciriè. Lavoriamo anche nelle <a href=\"infissi-langhe.html\">Langhe</a> e nel <a href=\"infissi-monferrato.html\">Monferrato</a>, dal Cuneese al Biellese, a Sestriere e in Valle d'Aosta; per altre zone contattaci."),
@@ -732,23 +745,33 @@ def home():
     body = f"""<section class="hero"><div class="wrap">
 <div class="txt">
 <h1>Infissi e serramenti su misura a Torino e provincia, da nostra produzione</h1>
-<p class="lead"><strong>Finestre, porte, vetrate, sistemi oscuranti</strong>: troviamo insieme la soluzione più adatta al tuo progetto. Produzione propria ad Alpignano, installazione con il nostro personale e assistenza diretta <strong>dal 1994</strong> su Torino e provincia.</p>
-<p class="lead">Ti guidiamo passo dopo passo nella scelta dei tuoi <strong>serramenti</strong> per migliorare comfort, sicurezza, isolamento ed estetica della tua casa.</p>
-<p class="lead">Contattaci senza impegno per una consulenza o un sopralluogo gratuito <strong>oggi stesso</strong>!</p>
+<p class="lead">Produzione propria ad Alpignano <strong>dal 1994</strong>, posa del nostro personale e assistenza diretta a Torino, provincia e in tutto il Piemonte.</p>
 <div class="ctas"><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo</a><a class="btn btn-outline" href="{TEL_LINK}" aria-label="Chiama ora il {SITE['tel']}">{TELI} Chiama ora</a></div>
-<ul class="badges"><li>Oltre 30 anni di esperienza</li><li>Produzione propria ad Alpignano</li><li>Assistenza tecnica continua</li></ul>
 {gbadge(" hero-g")}
 </div></div>
 <div class="hero-img">{pic(("finestra-ad-arco-alluminio-torino","Finestra ad arco su misura installata a Torino"), eager=True, sizes="(max-width:900px) 100vw, 46vw")}</div>
 </section>
 
+<section class="nums" aria-label="Ceravolo Infissi in numeri"><div class="wrap nums-grid">
+<div class="num"><strong>1994</strong><span>l'anno in cui abbiamo iniziato a produrre serramenti</span></div>
+<div class="num"><strong>Centinaia</strong><span>di famiglie servite a Torino e in Piemonte</span></div>
+<a class="num" href="{SITE['gbp']}" target="_blank" rel="noopener"><strong>5,0<small>★</small></strong><span>su Google, {SITE['gbp_n']} recensioni</span></a>
+<div class="num"><strong>100%</strong><span>produzione propria e posa del nostro personale</span></div>
+</div></section>
+
 <section class="s"><div class="wrap">
-<div class="center intro"><span class="kicker">Le nostre soluzioni</span><h2>Devi ristrutturare casa e diminuire il consumo energetico? Scopri le nostre soluzioni</h2></div>
-<div class="grid g3">{prods}</div>
+<div class="center intro"><span class="kicker">Le nostre soluzioni</span><h2>Devi ristrutturare casa e diminuire il consumo energetico?</h2>
+<p><strong>Finestre, porte, vetrate e sistemi oscuranti</strong>: ti guidiamo passo dopo passo nella scelta dei tuoi <strong>serramenti</strong> per migliorare comfort, sicurezza, isolamento ed estetica della casa.</p></div>
+<div class="grid g3 home-prods">{prods}</div>
 <p class="center" style="margin-top:30px"><a class="btn btn-outline" href="prodotti.html">Tutti i prodotti</a></p>
 </div></section>
 
-{cta_box()}
+<section class="s alt"><div class="wrap">
+<div class="center intro"><span class="kicker">Lavori realizzati</span><h2>Alcuni dei nostri ultimi lavori</h2><p>Serramenti prodotti nella nostra officina e installati dal nostro personale, da Torino alle Langhe.</p></div>
+<div class="lav-grid"><figure class="lav">{pic(("scorrevole-alzante-legno-alluminio-piscina-monferrato","Vetrata scorrevole panoramica in legno-alluminio su piscina nel Monferrato"),"r43",sizes="(max-width:640px) 50vw, 33vw")}<figcaption>Monferrato</figcaption></figure><figure class="lav">{pic(("casa-serramenti-legno-alluminio-lecco-balcone","Serramenti in legno-alluminio scuri su casa indipendente a Lecco"),"r43",sizes="(max-width:640px) 50vw, 33vw")}<figcaption>Lecco</figcaption></figure><figure class="lav">{pic(("scorrevole-alluminio-antracite-terrazzo","Scorrevole parallelo in alluminio bicolore sul terrazzo a Caselette"),"r43",sizes="(max-width:640px) 50vw, 33vw")}<figcaption>Caselette</figcaption></figure><figure class="lav">{pic(("portafinestra-legno-alluminio-moncalieri","Portafinestra in legno-alluminio a Moncalieri"),"r43",sizes="(max-width:640px) 50vw, 33vw")}<figcaption>Moncalieri</figcaption></figure><figure class="lav">{pic(("scuri-alluminio-effetto-legno-langhe","Scuri in alluminio effetto legno su casa in pietra nelle Langhe"),"r43",sizes="(max-width:640px) 50vw, 33vw")}<figcaption>Langhe</figcaption></figure><figure class="lav">{pic(("finestra-alluminio-effetto-legno-rivoli","Finestra in alluminio effetto legno a Rivoli"),"r43",sizes="(max-width:640px) 50vw, 33vw")}<figcaption>Rivoli</figcaption></figure></div>
+<p class="center" style="margin-top:30px"><a class="btn btn-outline" href="lavori-realizzati.html">Guarda tutti i lavori</a></p>
+</div></section>
+<section class="s light rev-sec"><div class="wrap">{reviews_block(["simone", "antonio", "alex"])}</div></section>
 
 <section class="s alt"><div class="wrap split">
 <div>{pic(PINO_LAB,'r43')}</div>
@@ -765,13 +788,12 @@ def home():
 <p>Oggi realizziamo serramenti, porte blindate, zanzariere, tende da sole, pergole bioclimatiche e porte interne con lo stesso metodo: produciamo noi, installiamo noi, assistiamo noi.</p>
 <p><a class="btn btn-primary" href="chi-siamo.html">Leggi di più</a></p></div>
 </div></div></section>
-<section class="s rev-sec"><div class="wrap">{reviews_block(["simone", "antonio", "alex"])}</div></section>
 
-<section class="s alt"><div class="wrap">
+<section class="s light"><div class="wrap">
 <div class="center intro"><span class="kicker">Come lavoriamo</span><h2>Quattro passaggi, un solo interlocutore</h2></div>
 {STEPS}
-<div class="center intro" style="margin-top:56px"><h3>Infissi a Torino e in tutta la provincia</h3>
-<p>Dalla nostra officina di Alpignano serviamo <strong>Torino</strong>, in ogni quartiere dal centro alla collina, e i comuni della provincia: <strong>Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Druento, San Gillio, Borgaro, Caselle, Ciriè, Orbassano, Moncalieri, Avigliana</strong> e la bassa Val di Susa. Sopralluogo gratuito, posa e assistenza tecnica sempre con il nostro personale.</p></div>
+<div class="center intro" style="margin-top:56px"><h3>Infissi e serramenti a Torino, in provincia e in tutto il Piemonte</h3>
+<p>Dalla nostra officina di Alpignano serviamo <strong>Torino</strong> e tutti i comuni della provincia, e seguiamo cantieri in tutto il Piemonte. Sopralluogo, posa e assistenza sempre con il nostro personale.</p></div>
 <div class="center">{zones_list()}</div>
 </div></section>
 <section class="s"><div class="wrap"><div class="pro-band">
@@ -1217,7 +1239,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();
 <li><strong>Rilievo in cantiere</strong> sui fori finiti prima della produzione.</li>
 <li><strong>Fuori standard</strong>: archi, grandi vetrate, scorrevoli, profili minimali, edifici vincolati.</li>
 <li><strong>Posa del nostro personale</strong> e <a href="assistenza.html">assistenza tecnica continua</a>.</li></ul>
-<p><a class="btn btn-primary" href="#invia-progetto">Invia il tuo progetto</a> &nbsp; <a class="btn btn-outline" href="#schede">Schede tecniche</a></p></div>
+<p class="btn-row"><a class="btn btn-primary" href="#invia-progetto">Invia il tuo progetto</a><a class="btn btn-outline" href="#schede">Schede tecniche</a></p></div>
 <div>{pic(PINO_LAB,'r43')}<div style="height:16px"></div>{pic(TELAI_BLU,'r43')}</div>
 </div></section>
 <section class="s alt" id="schede"><div class="wrap">

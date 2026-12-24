@@ -112,3 +112,6 @@
   if(cb&&!window.CV_SCELTA)document.addEventListener('cv:consenso',apri,{once:true});else apri();
   p.querySelector('.wa-x').addEventListener('click',function(){p.hidden=true;try{sessionStorage.setItem(k,'1')}catch(e){}});
 })();
+
+// Footer a tendina su cellulare
+(function(){document.querySelectorAll('footer.site .ftog').forEach(function(b){b.addEventListener('click',function(){if(window.matchMedia('(min-width:761px)').matches)return;var c=b.closest('.fcol'),o=c.classList.toggle('open');b.setAttribute('aria-expanded',o)})})})();
