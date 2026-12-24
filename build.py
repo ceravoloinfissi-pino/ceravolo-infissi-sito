@@ -84,7 +84,7 @@ def ph(label, cls=""):
     return f'<div class="ph {cls}" role="img" aria-label="{esc(label)}"><span>{esc(label)}</span></div>'
 
 # ------------------------------------------------------------------ NAV
-NAV = [('index.html', 'Home'), ('prodotti.html', 'Prodotti'), ('lavori-realizzati.html', 'Lavori'), ('assistenza.html', 'Assistenza'), ('chi-siamo.html', 'Chi siamo'), ('zone-servite.html', 'Zone servite'), ('blog.html', 'Blog'), ('contatti.html', 'Contatti')]
+NAV = [('index.html', 'Home'), ('prodotti.html', 'Prodotti'), ('lavori-realizzati.html', 'Lavori'), ('assistenza.html', 'Assistenza'), ('chi-siamo.html', 'Chi siamo'), ('zone-servite.html', 'Zone servite'), ('serramenti-architetti-geometri-torino.html', 'Professionisti'), ('blog.html', 'Blog'), ('contatti.html', 'Contatti')]
 
 PRODUCTS = []   # riempito sotto
 ZONES = []
@@ -203,7 +203,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>{orari}</ul></div>
 <div><h3>Prodotti</h3><ul>{prod_links}</ul></div>
 <div><h3>Zone servite</h3><ul>{zone_links}<li><a href="zone-servite.html">Tutte le zone</a></li></ul></div>
-<div><h3>Azienda</h3><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="produzione-infissi-torino.html">Produzione diretta</a></li>{'<li><a href="serramenti-architetti-geometri-torino.html">Per architetti e geometri</a></li>' if ARCH else ''}<li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="lavori-realizzati.html">Lavori realizzati</a></li><li><a href="blog.html">Blog</a></li><li><a href="contatti.html">Contatti</a></li>
+<div><h3>Azienda</h3><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="produzione-infissi-torino.html">Produzione diretta</a></li>{'<li><a href="serramenti-architetti-geometri-torino.html">Imprese e professionisti</a></li>' if ARCH else ''}<li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="lavori-realizzati.html">Lavori realizzati</a></li><li><a href="blog.html">Blog</a></li><li><a href="contatti.html">Contatti</a></li>
 <li><a href="{SITE['gbp']}" target="_blank" rel="noopener">★ Le nostre recensioni su Google</a></li>
 <li><a href="{SITE['fb']}" target="_blank" rel="noopener">Facebook</a> · <a href="{SITE['ig']}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div>
@@ -774,6 +774,11 @@ def home():
 <p>Dalla nostra officina di Alpignano serviamo <strong>Torino</strong>, in ogni quartiere dal centro alla collina, e i comuni della provincia: <strong>Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Druento, San Gillio, Borgaro, Caselle, Ciriè, Orbassano, Moncalieri, Avigliana</strong> e la bassa Val di Susa. Sopralluogo gratuito, posa e assistenza tecnica sempre con il nostro personale.</p></div>
 <div class="center">{zones_list()}</div>
 </div></section>
+<section class="s"><div class="wrap"><div class="pro-band">
+<div><span class="kicker">Imprese e professionisti</span><h2>Sei un architetto, un geometra o un'impresa?</h2>
+<p>Schede tecniche dei nostri sistemi, invio dei progetti in DWG o PDF con un clic, rilievo in cantiere e un solo interlocutore dalla produzione alla posa.</p></div>
+<div class="pro-btns"><a class="btn btn-primary" href="serramenti-architetti-geometri-torino.html">Area professionisti</a><a class="btn btn-outline" href="serramenti-architetti-geometri-torino.html#invia-progetto">Invia il progetto</a></div>
+</div></div></section>
 
 <section class="s"><div class="wrap split" style="align-items:start">
 <div><h2>Domande frequenti</h2>{faq_html(faqs)}</div>
@@ -939,6 +944,7 @@ def contatti():
 <li><strong>Officina:</strong> {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']})</li>
 <li><strong>Orari:</strong> {orari}</li></ul>
 <p>Il sopralluogo lo facciamo direttamente a casa tua, a Torino e in provincia.</p>
+<div class="pro-box"><strong>Sei un architetto, un geometra o un'impresa?</strong><p>Inviaci direttamente il progetto in DWG, DXF o PDF, oppure le foto del cantiere: lo studiamo in officina e ti rispondiamo con un preventivo dettagliato.</p><a class="btn btn-primary" href="serramenti-architetti-geometri-torino.html#invia-progetto">Invia il tuo progetto</a></div>
 
 <p class="btn-row"><a class="btn btn-outline" href="{SITE['gbp']}" target="_blank" rel="noopener">★ Recensioni su Google</a> <a class="btn btn-ghost" href="{SITE['gbp']}" target="_blank" rel="noopener">Apri su Google Maps</a></p>
 <h3 style="margin-top:26px">Domande frequenti</h3>
