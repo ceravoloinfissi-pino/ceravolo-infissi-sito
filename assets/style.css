@@ -544,3 +544,16 @@ footer.site .ftog{all:unset;font:inherit;color:inherit}
 .form-hl h2,.form-hl h3{color:#fff}
 .form-hl h2{font-size:1.5rem}
 @media (max-width:860px){.card.form-hl{margin-top:24px}}
+
+/* Pagine prodotto: "Dove installiamo" e "Altri prodotti" a tutta larghezza */
+.more-sec{padding:70px 0}
+.more-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:50px;align-items:start}
+.more-grid h2{font-size:clamp(1.4rem,2.2vw,28px)}
+.more-grid .zones{justify-content:flex-start}
+.prod-links{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.prod-links a{display:flex;align-items:center;gap:8px;color:var(--white);text-decoration:none;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg-card);font-weight:600;font-size:14.5px;transition:border-color .2s,color .2s}
+.prod-links a::before{content:"›";color:var(--gold);font-weight:700}
+.prod-links a:hover{border-color:var(--gold);color:var(--gold)}
+@media (max-width:900px){.more-grid{grid-template-columns:1fr;gap:34px}}
+@media (max-width:420px){.prod-links{grid-template-columns:1fr}}
+.prod-links li{display:flex}.prod-links a{flex:1}

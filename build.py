@@ -452,9 +452,12 @@ def product_page(p):
 <section class="s"><div class="wrap split" style="align-items:start">
 <div><h2>Domande frequenti</h2>{faq_html(p['faqs'])}</div>
 <div><div class="card" id="sopralluogo">{lead_form('Richiedi oggi stesso il sopralluogo gratuito per ' + p['short'].lower())}</div>
-<div class="card" style="margin-top:24px"><h3>Dove installiamo</h3><p>Lavoriamo a Torino e in tutta la provincia, partendo dalla nostra officina di Alpignano.</p>{zones_list()}
-<h3 style="margin-top:22px">Altri prodotti</h3><ul>{others}</ul></div></div>
-</div></section>"""
+</div>
+</div></section>
+<section class="s alt more-sec"><div class="wrap"><div class="more-grid">
+<div><h2>Dove installiamo</h2><p>Lavoriamo a Torino, in tutta la provincia e in tutto il Piemonte, partendo dalla nostra officina di Alpignano.</p>{zones_list()}</div>
+<div><h2>Altri prodotti</h2><ul class="prod-links">{others}</ul></div>
+</div></div></section>"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": p["h1"], "serviceType": p["short"],
            "provider": {"@id": BASE_URL + "/#azienda"}, "url": BASE_URL + "/" + p["slug"],
            "areaServed": [{"@type": "City", "name": c} for c in COMUNI] + [{"@type": "AdministrativeArea", "name": a} for a in ["Città metropolitana di Torino"] + AREE_PIEMONTE]}
