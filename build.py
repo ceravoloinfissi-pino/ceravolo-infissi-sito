@@ -217,7 +217,7 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 <li><a href="mailto:{SITE['email']}">{SITE['email']}</a></li>{orari}</ul></div>
 <div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Prodotti</button></h3><ul>{prod_links}</ul></div>
 <div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Zone servite</button></h3><ul>{zone_links}<li><a href="zone-servite.html">Tutte le zone</a></li></ul></div>
-<div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Azienda</button></h3><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="produzione-infissi-torino.html">Produzione diretta</a></li>{'<li><a href="serramenti-architetti-geometri-torino.html">Imprese e professionisti</a></li>' if ARCH else ''}<li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="riparazione-infissi-torino.html">Riparazione infissi</a></li><li><a href="lavori-realizzati.html">Lavori realizzati</a></li><li><a href="blog.html">Blog</a></li><li><a href="contatti.html">Contatti</a></li>
+<div class="fcol"><h3><button type="button" class="ftog" aria-expanded="false">Azienda</button></h3><ul><li><a href="chi-siamo.html">Chi siamo</a></li><li><a href="produzione-infissi-torino.html">Produzione diretta</a></li>{'<li><a href="serramenti-architetti-geometri-torino.html">Imprese e professionisti</a></li>' if ARCH else ''}<li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="riparazione-infissi-torino.html">Riparazione infissi</a></li><li><a href="sostituzione-serratura-porta-blindata-torino.html">Cambio serratura blindata</a></li><li><a href="lavori-realizzati.html">Lavori realizzati</a></li><li><a href="blog.html">Blog</a></li><li><a href="contatti.html">Contatti</a></li>
 <li><a href="{SITE['gbp']}" target="_blank" rel="noopener">★ Le nostre recensioni su Google</a></li>
 <li><a href="{SITE['fb']}" target="_blank" rel="noopener">Facebook</a> · <a href="{SITE['ig']}" target="_blank" rel="noopener">Instagram</a></li></ul></div>
 </div>
@@ -363,7 +363,7 @@ PRODUCTS.extend([
   desc="Porte blindate su misura a Torino e provincia: sicurezza per la tua casa con finiture personalizzate. Sopralluogo gratuito, posa e assistenza da Ceravolo Infissi.",
   h1="Porte blindate a Torino: più sicurezza, senza rinunciare all'estetica",
   lead="La porta d'ingresso è il primo punto da proteggere. Installiamo porte blindate scegliendo insieme a te livello di sicurezza, isolamento e finiture.",
-  intro="<p>Una porta blindata non è tutta uguale: cambiano struttura, serratura, classe di resistenza all'effrazione, isolamento termico e acustico. Durante il sopralluogo valutiamo il tuo ingresso (appartamento, villa, accesso da giardino) e ti proponiamo la soluzione adatta.</p><p>I pannelli di rivestimento si possono abbinare allo stile della casa e, all'esterno, al portone condominiale o alla facciata.</p>",
+  intro="<p>Una porta blindata non è tutta uguale: cambiano struttura, serratura, classe di resistenza all'effrazione, isolamento termico e acustico. Durante il sopralluogo valutiamo il tuo ingresso (appartamento, villa, accesso da giardino) e ti proponiamo la soluzione adatta.</p><p>I pannelli di rivestimento si possono abbinare allo stile della casa e, all'esterno, al portone condominiale o alla facciata.</p><p>Hai già una porta blindata? Ci occupiamo anche della <a href=\"sostituzione-serratura-porta-blindata-torino.html\">sostituzione della serratura e del cilindro europeo</a>, anche su porte non nostre.</p>",
   pros=["Diverse classi di sicurezza in base alle esigenze","Serrature di qualità e possibilità di cilindri ad alta sicurezza","Pannelli personalizzabili, interni ed esterni","Buon isolamento termico e acustico dell'ingresso","Installazione e assistenza diretta"],
   forwho="Appartamenti in condominio, ville e case indipendenti, chi vuole sostituire una vecchia porta blindata o aumentare la sicurezza dell'ingresso.",
   faqs=[("Cosa significano le classi di sicurezza delle porte blindate?","Indicano quanto la porta resiste ai tentativi di effrazione secondo prove normate: più alta è la classe, maggiore la resistenza. Per un appartamento in condominio e per una villa isolata le esigenze sono diverse: te le spieghiamo al sopralluogo."),
@@ -922,7 +922,8 @@ def riparazione():
 <li>Maniglie rotte o dure, cremonesi e chiusure</li>
 <li>Cerniere e meccanismi anta-ribalta bloccati o danneggiati</li>
 <li>Guarnizioni consumate che lasciano passare spifferi e acqua</li>
-<li>Porte e portefinestre che non si chiudono più correttamente</li></ul>
+<li>Porte e portefinestre che non si chiudono più correttamente</li>
+<li>Serrature e cilindri delle porte blindate: vedi la <a href="sostituzione-serratura-porta-blindata-torino.html">sostituzione serratura</a></li></ul>
 <h3>Riparare o sostituire? Te lo diciamo con onestà</h3>
 <p>Se il serramento è recente e il problema è meccanico, conviene ripararlo. Se invece si tratta di <strong>infissi vecchi senza taglio termico</strong>, possiamo sistemare l'apertura di un'anta o una chiusura, ma ti diremo chiaramente che la riparazione non risolve dispersioni di calore e condensa: in quel caso valuta la <a href="prodotti.html">sostituzione con infissi nuovi</a>, magari sfruttando il <a href="bonus-infissi-2027-torino.html">bonus infissi</a>. Decidi tu, senza pressioni.</p>
 <h3>Come funziona</h3>
@@ -947,6 +948,49 @@ def riparazione():
            "areaServed": [{"@type": "City", "name": "Torino"}, {"@type": "AdministrativeArea", "name": "Città metropolitana di Torino"}]}
     return layout(slug, "Riparazione infissi Torino | Serramentista per riparazioni e regolazioni – Ceravolo",
                   "Riparazione infissi e serramenti a Torino e provincia: regolazione ante, maniglie, cerniere, ferramenta e guarnizioni, anche su infissi non nostri. Serramentista dal 1994, preventivo prima dell'intervento.",
+                  body, crumbs=crumbs, schema=[svc, faq_schema(faqs)])
+
+def serrature():
+    slug = "sostituzione-serratura-porta-blindata-torino.html"
+    crumbs = [("riparazione-infissi-torino.html", "Riparazione infissi"), (slug, "Serrature porte blindate")]
+    faqs = [("Meglio cambiare solo il cilindro o tutta la serratura?","Dipende dalla porta e dallo stato della serratura. Se la serratura funziona bene, spesso basta sostituire il cilindro europeo con uno di sicurezza. Se è usurata, danneggiata o di vecchio tipo, conviene sostituirla. Lo valutiamo insieme al sopralluogo."),
+            ("Intervenite anche su porte blindate non installate da voi?","Sì. Verifichiamo marca e modello della porta e della serratura e ti proponiamo il ricambio compatibile più adatto."),
+            ("Quanto costa sostituire la serratura o il cilindro?","Dipende dal tipo di serratura e dal livello di sicurezza che scegli. Ti comunichiamo il costo prima dell'intervento, così decidi tu."),
+            ("Quando conviene cambiare il cilindro?","Quando hai perso le chiavi o te le hanno rubate, quando entri in una casa nuova e non sai quante copie delle chiavi esistono, dopo un tentativo di scasso o quando la chiave gira male o si blocca."),
+            ("In quali zone intervenite?","A Torino e in tutta la provincia, partendo dalla nostra officina di Alpignano.")]
+    wa_txt = quote("Buongiorno, vorrei sostituire la serratura/il cilindro della porta blindata. Vi mando una foto.")
+    body = page_hero("Sostituzione serratura e cilindro della porta blindata a Torino",
+                     "Chiavi perse, casa nuova, tentato scasso o serratura che si blocca: sostituiamo il cilindro europeo o l'intera serratura, anche su porte blindate non nostre.", crumbs) + f"""
+<section class="s"><div class="wrap split" style="align-items:start">
+<div><h2>Più sicurezza per il tuo ingresso</h2>
+<p>La serratura è il punto più importante di una porta blindata: una porta robusta con un cilindro vecchio o economico resta vulnerabile. Siamo <strong>serramentisti dal 1994</strong> e installiamo <a href="porte-blindate-torino.html">porte blindate</a> a Torino e provincia: conosciamo bene serrature e cilindri e sappiamo consigliarti il ricambio giusto per la tua porta.</p>
+<h3>Cosa facciamo</h3>
+<ul class="check"><li><strong>Cambio del cilindro europeo</strong> con cilindri di sicurezza, protetti contro le principali tecniche di scasso</li>
+<li><strong>Sostituzione della serratura</strong> quando è usurata, danneggiata o di vecchio tipo</li>
+<li>Protezioni esterne del cilindro (defender) per rendere più difficile l'attacco dall'esterno</li>
+<li>Regolazione della porta blindata quando chiude male o la chiave gira a fatica</li>
+<li>Interventi anche su <strong>porte blindate non installate da noi</strong>, previa verifica del modello</li></ul>
+<h3>Quando conviene intervenire</h3>
+<ul class="check"><li>Hai perso le chiavi o te le hanno rubate</li><li>Sei entrato in una casa nuova e non sai quante copie delle chiavi esistono</li><li>Hai subito un tentativo di scasso</li><li>La chiave gira male, si blocca o la serratura fa resistenza</li><li>Hai ancora una vecchia serratura e vuoi un livello di sicurezza più alto</li></ul>
+<h3>Come funziona</h3>
+<p>Mandaci su WhatsApp una foto della serratura e del bordo della porta: capiamo subito il modello e ti diciamo cosa serve e quanto costa, prima di intervenire.</p>
+<p class="btn-row"><a class="btn btn-wa" href="{WA_LINK}?text={wa_txt}" target="_blank" rel="noopener">{WAI()} Manda la foto su WhatsApp</a><a class="btn btn-outline" href="{TEL_LINK}">{TELI} Chiama il {SITE['tel']}</a></p>
+<p style="margin-top:18px">Se la porta è da cambiare, scopri le nostre <a href="porte-blindate-torino.html">porte blindate su misura</a>. Per altri problemi su finestre e porte vedi la <a href="riparazione-infissi-torino.html">riparazione infissi</a>.</p></div>
+<div>{pic(("porta-blindata-noce-ingresso","Porta blindata con pannello effetto noce e maniglione verticale"),'r43')}<div style="height:28px"></div><div class="card form-hl" id="sopralluogo"><span class="form-tag">{CALI} Gratuito e senza impegno</span>{lead_form("Richiedi la sostituzione della serratura")}</div></div>
+</div></section>
+<section class="s light"><div class="wrap split" style="align-items:start">
+<div><span class="kicker">Domande frequenti</span><h2>Serrature e cilindri: le domande più comuni</h2></div>
+<div>{faq_html(faqs)}</div>
+</div></section>
+<section class="s alt more-sec"><div class="wrap"><div class="more-grid">
+<div><h2>Dove interveniamo</h2><p>Sostituzione di serrature e cilindri per porte blindate a Torino e in tutta la provincia.</p>{zones_list()}</div>
+<div><h2>Potrebbe interessarti</h2><ul class="prod-links"><li><a href="porte-blindate-torino.html">Porte blindate</a></li><li><a href="riparazione-infissi-torino.html">Riparazione infissi e serramenti</a></li><li><a href="assistenza.html">Assistenza tecnica</a></li><li><a href="porte-interne-torino.html">Porte interne</a></li></ul></div>
+</div></div></section>"""
+    svc = {"@context": "https://schema.org", "@type": "Service", "name": "Sostituzione serratura e cilindro porta blindata", "serviceType": "Sostituzione serrature e cilindri europei",
+           "provider": {"@type": "LocalBusiness", "name": SITE["name"], "url": BASE_URL + "/"},
+           "areaServed": [{"@type": "City", "name": "Torino"}, {"@type": "AdministrativeArea", "name": "Città metropolitana di Torino"}]}
+    return layout(slug, "Sostituzione serratura porta blindata Torino | Cambio cilindro europeo – Ceravolo",
+                  "Sostituzione serratura e cambio cilindro europeo per porte blindate a Torino e provincia: più sicurezza contro le effrazioni, anche su porte non nostre. Costo comunicato prima dell'intervento.",
                   body, crumbs=crumbs, schema=[svc, faq_schema(faqs)])
 
 def assistenza():
@@ -1331,7 +1375,7 @@ def main():
     if os.path.isdir(os.path.join(here, "img")):
         shutil.copytree(os.path.join(here, "img"), os.path.join(OUT, "img"))
     pages = {"index.html": home(), "prodotti.html": prodotti(), "zone-servite.html": zone_hub(),
-             "lavori-realizzati.html": lavori(), "assistenza.html": assistenza(), "riparazione-infissi-torino.html": riparazione(), "chi-siamo.html": chi_siamo(),
+             "lavori-realizzati.html": lavori(), "assistenza.html": assistenza(), "riparazione-infissi-torino.html": riparazione(), "sostituzione-serratura-porta-blindata-torino.html": serrature(), "chi-siamo.html": chi_siamo(),
              "contatti.html": contatti(), "produzione-infissi-torino.html": produzione(), "blog.html": blog(), "privacy.html": privacy(), "cookie-policy.html": cookie_policy(), "note-legali.html": note_legali(), "404.html": notfound()}
     if ARCH: pages["serramenti-architetti-geometri-torino.html"] = professionisti()
     for p in PRODUCTS: pages[p["slug"]] = product_page(p)
