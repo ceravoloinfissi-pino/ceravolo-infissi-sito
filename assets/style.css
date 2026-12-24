@@ -535,3 +535,12 @@ footer.site .ftog{all:unset;font:inherit;color:inherit}
 }
 @media (max-width:640px){.home-prods .card .pic{margin:0;width:100%}.home-prods .card .more{display:block}}
 @media (max-width:860px){.num strong{font-size:clamp(24px,7vw,34px)}.num{padding:22px 8px}.num span{font-size:13px}}
+
+/* Home: modulo sopralluogo in evidenza */
+.card.form-hl{position:relative;background:linear-gradient(180deg,#3a2c18 0%,#1f170c 38%,#0E0D06 100%);border:1.5px solid var(--gold);box-shadow:0 0 0 6px rgba(164,132,89,.12),0 24px 60px rgba(0,0,0,.55);padding-top:40px}
+.form-hl .form-tag{position:absolute;top:-15px;left:26px;display:inline-flex;align-items:center;gap:7px;background:var(--btn);color:#fff;font-family:Inter,sans-serif;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:20px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+.form-hl .form-tag svg{width:14px;height:14px}
+.form-hl .form-tag span{display:flex}
+.form-hl h2,.form-hl h3{color:#fff}
+.form-hl h2{font-size:1.5rem}
+@media (max-width:860px){.card.form-hl{margin-top:24px}}

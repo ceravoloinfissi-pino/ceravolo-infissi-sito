@@ -804,7 +804,7 @@ def home():
 
 <section class="s"><div class="wrap split" style="align-items:start">
 <div><h2>Domande frequenti</h2>{faq_html(faqs)}</div>
-<div class="card" id="sopralluogo">{lead_form()}</div>
+<div class="card form-hl" id="sopralluogo"><span class="form-tag">{CALI} Gratuito e senza impegno</span>{lead_form()}</div>
 </div></section>
 {cta_band()}"""
     return layout("index.html", "Infissi e serramenti Torino | Serramentista e produttore dal 1994 – Ceravolo",
