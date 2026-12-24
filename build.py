@@ -188,9 +188,10 @@ def layout(path, title, desc, body, crumbs=None, schema=None, active=None, noind
 </div></div>
 <header class="site"><div class="wrap">
 <a class="logo" href="index.html" aria-label="Ceravolo Infissi, torna alla home">{LOGO}</a>
-<nav class="main" aria-label="Menu principale"><ul>{nav}</ul></nav>
-<a class="btn btn-primary btn-sm hide-m" href="contatti.html#sopralluogo">Richiedi sopralluogo gratuito</a>
-<button class="menu-btn" aria-expanded="false" aria-label="Apri il menu">Menu</button>
+<nav class="main" id="menu-principale" aria-label="Menu principale"><ul>{nav}</ul></nav>
+<div class="h-act"><a class="btn btn-primary btn-sm hide-m" href="contatti.html#sopralluogo">Richiedi sopralluogo gratuito</a>
+<a class="btn btn-primary h-cta" href="contatti.html#sopralluogo">Sopralluogo gratuito</a>
+<button class="menu-btn" aria-expanded="false" aria-controls="menu-principale" aria-label="Apri il menu"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
 </div></header>
 <main id="contenuto">
 {body}
