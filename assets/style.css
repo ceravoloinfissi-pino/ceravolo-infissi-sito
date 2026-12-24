@@ -557,3 +557,4 @@ footer.site .ftog{all:unset;font:inherit;color:inherit}
 @media (max-width:900px){.more-grid{grid-template-columns:1fr;gap:34px}}
 @media (max-width:420px){.prod-links{grid-template-columns:1fr}}
 .prod-links li{display:flex}.prod-links a{flex:1}
+.form-hl form.pform h2{color:#fff}

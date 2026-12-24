@@ -451,7 +451,7 @@ def product_page(p):
 </div></section>
 <section class="s"><div class="wrap split" style="align-items:start">
 <div><h2>Domande frequenti</h2>{faq_html(p['faqs'])}</div>
-<div><div class="card" id="sopralluogo">{lead_form('Richiedi oggi stesso il sopralluogo gratuito per ' + p['short'].lower())}</div>
+<div><div class="card form-hl" id="sopralluogo"><span class="form-tag">{CALI} Gratuito e senza impegno</span>{lead_form('Richiedi oggi stesso il sopralluogo gratuito per ' + p['short'][0].lower() + p['short'][1:])}</div>
 </div>
 </div></section>
 <section class="s alt more-sec"><div class="wrap"><div class="more-grid">
@@ -611,7 +611,7 @@ def zone_page(z):
 <ul class="check">{''.join(f'<li>{x}</li>' for x in z['focus'])}</ul>
 {pic(z['img'],'r43') if z.get('img') else ''}{('<div class="grid g3 gallery" style="margin-top:16px">' + ''.join(pic(m,'r34',sizes='(max-width:640px) 100vw, 17vw') for m in z['more']) + '</div>') if z.get('more') else ''}
 </div>
-<div class="card" id="sopralluogo">{lead_form(('Sopralluogo ' if z.get('prep') else 'Sopralluogo gratuito ') + a_nome, comune)}</div>
+<div class="card form-hl" id="sopralluogo"><span class="form-tag">{CALI} Gratuito e senza impegno</span>{lead_form(('Sopralluogo ' if z.get('prep') else 'Sopralluogo gratuito ') + a_nome, comune)}</div>
 </div></section>
 <section class="s light"><div class="wrap">
 <div class="center intro"><span class="kicker">Come lavoriamo</span><h2>Produttore diretto: un solo interlocutore dall'inizio alla fine</h2></div>
@@ -897,7 +897,7 @@ def lavori():
 <section class="s alt"><div class="wrap split" style="align-items:start">
 <div><h2>Vuoi un risultato così anche a casa tua?</h2><p>Ogni lavoro che vedi in questa pagina è partito da un sopralluogo gratuito: veniamo a casa tua, prendiamo le misure e ti spieghiamo quale serramento risolve il tuo problema, che sia freddo, rumore o sicurezza.</p>
 <p>Produciamo nella nostra officina di Alpignano e installiamo con la nostra squadra a Torino e in tutta la provincia.</p></div>
-<div class="card" id="sopralluogo">{lead_form()}</div>
+<div class="card form-hl" id="sopralluogo"><span class="form-tag">{CALI} Gratuito e senza impegno</span>{lead_form()}</div>
 </div></section>"""
     return layout("lavori-realizzati.html", "Lavori realizzati: infissi prima e dopo a Torino | Ceravolo",
                   "Foto prima e dopo e portfolio dei nostri lavori: finestre, portefinestre e scorrevoli in alluminio e legno-alluminio installati a Torino, Grugliasco, Moncalieri, Avigliana, Rivoli e provincia.", body, crumbs=crumbs)
@@ -973,7 +973,7 @@ def contatti():
 <h3 style="margin-top:26px">Domande frequenti</h3>
 {faq_html([("Il sopralluogo ha un costo?","No, è gratuito e senza impegno."),("Cosa comprende il preventivo?","Materiali, vetri, accessori, posa e smaltimento dei vecchi infissi, voce per voce."),("Posso mandarvi delle foto prima del sopralluogo?","Certo: su WhatsApp ci aiutano a capire già in anticipo cosa serve.")])}
 </div>
-<div class="card" id="sopralluogo">{lead_form()}</div>
+<div class="card form-hl" id="sopralluogo"><span class="form-tag">{CALI} Gratuito e senza impegno</span>{lead_form()}</div>
 </div></section>"""
     return layout("contatti.html", "Contatti e sopralluogo gratuito | Serramentista ad Alpignano – Ceravolo Infissi",
                   "Contatta Ceravolo Infissi: telefono 335 823 6273, WhatsApp 327 880 4426, officina in Via dei Ronchi 51/B ad Alpignano (TO). Sopralluogo gratuito a Torino e provincia.", body, crumbs=crumbs)
@@ -1141,7 +1141,7 @@ def produzione():
 <section class="s"><div class="wrap split" style="align-items:start">
 <div><h2>Domande frequenti sulla produzione diretta</h2>{faq_html(faqs)}
 <p style="margin-top:20px">Approfondisci: <a href="produttore-infissi-o-rivenditore.html">produttore di infissi o rivenditore, che differenza c'è?</a></p></div>
-<div class="card" id="sopralluogo">{lead_form()}</div>
+<div class="card form-hl" id="sopralluogo"><span class="form-tag">{CALI} Gratuito e senza impegno</span>{lead_form()}</div>
 </div></section>"""
     return layout(slug, "Produzione infissi Torino | Produttore diretto dal 1994 – Ceravolo",
                   "Produzione diretta di infissi su misura per Torino e provincia: officina propria ad Alpignano dal 1994, prezzo di fabbrica, posa e assistenza senza intermediari.",
@@ -1254,7 +1254,7 @@ f.addEventListener('submit',function(e){{e.preventDefault();
 <h2 style="margin-top:1.2em">Dove lavoriamo</h2>
 <p>Seguiamo cantieri a <a href="infissi-torino.html">Torino</a> e in tutta la provincia, da <a href="infissi-rivoli.html">Rivoli</a> a <a href="infissi-pianezza.html">Pianezza</a>, da <a href="infissi-venaria-reale.html">Venaria</a> a <a href="infissi-cirie.html">Ciriè</a>, oltre alle <a href="infissi-langhe.html">Langhe</a> e al <a href="infissi-monferrato.html">Monferrato</a>. E lavoriamo in tutto il Piemonte, dal Cuneese al Biellese, fino alle località di montagna come Sestriere, e anche in Valle d'Aosta: concordiamo insieme tempi e logistica del cantiere.</p>
 <h2 style="margin-top:1.2em">Domande frequenti</h2>{faq_html(faqs)}</div>
-<div class="card" id="invia-progetto">{form if ARCH_UPLOAD else richiesta}</div>
+<div class="card form-hl" id="invia-progetto"><span class="form-tag">{CALI} Preventivo gratuito su progetto</span>{form if ARCH_UPLOAD else richiesta}</div>
 </div></section>{cta_band("Hai un progetto in corso? Parliamone.", "Caricalo dal modulo, mandacelo via email o WhatsApp, oppure chiamaci: ti rispondiamo noi, dall'officina.")}"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": "Serramenti su misura per architetti, geometri e progettisti",
            "serviceType": "Produzione e posa di serramenti su progetto", "provider": {"@type": "LocalBusiness", "name": SITE["name"], "url": BASE_URL + "/"},
