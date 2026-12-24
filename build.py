@@ -413,7 +413,7 @@ PRODUCTS.extend([
   faqs=[("Posso cambiare solo le persiane senza cambiare le finestre?","Sì. Al sopralluogo verifichiamo cardini, battute e misure e ti proponiamo oscuranti nuovi adatti alle finestre esistenti."),
         ("L'alluminio effetto legno sembra davvero legno?","Da vicino si riconosce, ma l'effetto è molto realistico e soprattutto non richiede la manutenzione del legno vero: niente carteggiature né verniciature."),
         ("Fate anche avvolgibili?","Sì, valutiamo anche avvolgibili e il recupero dei cassonetti, insieme o separatamente dai serramenti.")]),
- dict(slug="zanzariere-torino.html", short="Zanzariere",
+ dict(slug="zanzariere-torino.html", short="Zanzariere", img=("zanzariera-rullo-finestra-pvc-giardino","Zanzariera a rullo su misura montata su una finestra con vista sul giardino"), img2=None,
   title="Zanzariere su misura a Torino | Posa e assistenza – Ceravolo",
   desc="Zanzariere su misura per finestre e portefinestre a Torino e provincia: a rullo, laterali o plissettate, scelte in base all'apertura. Posa e assistenza dal produttore di Alpignano.",
   h1="Zanzariere su misura per finestre e portefinestre a Torino",
