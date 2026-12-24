@@ -441,3 +441,12 @@ header.site .h-cta{gap:0}
   .wa-float{bottom:calc(90px + env(safe-area-inset-bottom))}
 }
 @media (max-width:389px){.mbar .btn{font-size:13.5px;padding:10px 10px;gap:7px}}
+
+/* Hero cellulare: foto intera e sfumata, testo sopra fin dall'inizio */
+@media (max-width:900px){
+  .hero-img{height:auto;bottom:auto}
+  .hero-img .pic{height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center}
+  .hero-img::after{background:linear-gradient(180deg,rgba(20,16,6,.62) 0%,rgba(20,16,6,.5) 30%,rgba(20,16,6,.62) 60%,rgba(20,16,6,.88) 85%,var(--bg-hero) 100%)}
+  .hero .txt{padding-top:34px}
+  .hero h1,.hero .lead{text-shadow:0 2px 14px rgba(0,0,0,.75)}
+}
