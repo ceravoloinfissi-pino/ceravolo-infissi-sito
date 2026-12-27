@@ -751,7 +751,7 @@ def home():
     vh = "".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in vals)
     body = f"""<section class="hero"><div class="wrap">
 <div class="txt">
-<h1>Serramentista e produttore di infissi su misura a Torino e provincia</h1>
+<h1>Infissi e serramenti su misura a Torino e provincia, da nostra produzione</h1>
 <p class="lead">Produzione propria ad Alpignano <strong>dal 1994</strong>, posa del nostro personale e assistenza diretta a Torino, provincia e in tutto il Piemonte.</p>
 <div class="ctas"><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo</a><a class="btn btn-outline" href="{TEL_LINK}" aria-label="Chiama ora il {SITE['tel']}">{TELI} Chiama ora</a></div>
 {gbadge(" hero-g")}
