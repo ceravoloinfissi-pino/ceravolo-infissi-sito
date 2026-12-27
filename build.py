@@ -457,7 +457,8 @@ def product_page(p):
 </div></section>
 <section class="s alt more-sec"><div class="wrap"><div class="more-grid">
 <div><h2>Dove installiamo</h2><p>Lavoriamo a Torino, in tutta la provincia e in tutto il Piemonte, partendo dalla nostra officina di Alpignano.</p>{zones_list()}</div>
-<div><h2>Altri prodotti</h2><ul class="prod-links">{others}</ul></div>
+<div><h2>Altri prodotti</h2><ul class="prod-links">{others}</ul>
+<h3 style="margin-top:28px">Servizi e guide</h3><ul class="prod-links"><li><a href="riparazione-infissi-torino.html">Riparazione infissi</a></li><li><a href="sostituzione-serratura-porta-blindata-torino.html">Cambio serratura blindata</a></li><li><a href="bonus-infissi-2027-torino.html">Bonus infissi 2027</a></li><li><a href="produttore-infissi-o-rivenditore.html">Produttore o rivenditore?</a></li><li><a href="serramenti-casa-indipendente-piemonte.html">Serramenti per case indipendenti</a></li><li><a href="serramenti-architetti-geometri-torino.html">Area professionisti</a></li></ul></div>
 </div></div></section>"""
     svc = {"@context": "https://schema.org", "@type": "Service", "name": p["h1"], "serviceType": p["short"],
            "provider": {"@id": BASE_URL + "/#azienda"}, "url": BASE_URL + "/" + p["slug"],
@@ -600,7 +601,9 @@ def zone_page(z):
             f'<p>Cerchi un <strong>serramentista {esc(a_nome)}</strong>? Siamo serramentisti dal 1994 e, a differenza di molti, anche produttori: '
             f'realizziamo <strong>serramenti su misura</strong> nella nostra <a href="produzione-infissi-torino.html">officina di Alpignano</a> e li installiamo con il nostro personale. '
             f'Finestre e portefinestre, <a href="porte-blindate-torino.html">porte blindate</a>, <a href="persiane-scuri-oscuranti-torino.html">persiane e scuri</a>: '
-            f'un solo interlocutore dal sopralluogo all\'assistenza, senza rivenditori in mezzo.</p>')
+            f'un solo interlocutore dal sopralluogo all\'assistenza, senza rivenditori in mezzo.</p>'
+            f'<p>Ci occupiamo anche di <a href="riparazione-infissi-torino.html">riparazione infissi</a> e della <a href="sostituzione-serratura-porta-blindata-torino.html">sostituzione della serratura</a> delle porte blindate {esc(a_nome)}, e ti aiutiamo con il <a href="bonus-infissi-2027-torino.html">bonus infissi</a>.'
+            + (' Se hai una casa indipendente o una cascina, leggi la nostra <a href="serramenti-casa-indipendente-piemonte.html">guida ai serramenti per ville e case indipendenti</a>.' if z.get("prep") else '') + '</p>')
     zfaq = [z["faq1"] if z.get("faq1") else (f"Il sopralluogo a {nome} è gratuito?", f"Sì. Veniamo a {nome} dalla nostra officina di Alpignano, prendiamo le misure, valutiamo il problema da risolvere e ti lasciamo un preventivo scritto, voce per voce. Non hai alcun obbligo."),
             (f"Cosa offrite {a_nome}?", "In breve: " + "; ".join(x[0].lower() + x[1:] for x in z["focus"]) + "."),
             (f"Cercate un serramentista {a_nome}: perché scegliere voi?", f"Perché siamo serramentisti e produttori insieme: i serramenti che installiamo {a_nome} li costruiamo noi, su misura, nella nostra officina di Alpignano. Prendiamo le misure, produciamo e montiamo con il nostro personale, e restiamo il tuo riferimento anche dopo la posa."),
@@ -740,14 +743,15 @@ def home():
             ("Il sopralluogo è davvero gratuito?","Sì. Veniamo a casa tua, prendiamo le misure, valutiamo i problemi da risolvere e ti lasciamo un preventivo dettagliato. Non hai alcun obbligo."),
             ("In quali zone lavorate?","A Torino e in tutta la provincia, in particolare ad Alpignano, Rivoli, Collegno, Grugliasco, Pianezza, Venaria Reale, Borgaro, Caselle e Ciriè. Lavoriamo anche nelle <a href=\"infissi-langhe.html\">Langhe</a> e nel <a href=\"infissi-monferrato.html\">Monferrato</a>, dal Cuneese al Biellese, a Sestriere e in Valle d'Aosta; per altre zone contattaci."),
             ("Siete davvero produttori?","Sì: dal 1994 realizziamo i serramenti nella nostra officina di Alpignano e li installiamo con il nostro personale, senza intermediari. Scopri come funziona la nostra <a href=\"produzione-infissi-torino.html\">produzione diretta</a>."),
-            ("Cosa succede se dopo l'installazione c'è un problema?","Ci chiami e interveniamo noi, direttamente. L'assistenza tecnica continua è uno dei motivi per cui i nostri clienti ci scelgono: non spariamo dopo la posa.")]
+            ("Cosa succede se dopo l'installazione c'è un problema?","Ci chiami e interveniamo noi, direttamente. L'assistenza tecnica continua è uno dei motivi per cui i nostri clienti ci scelgono: non spariamo dopo la posa."),
+            ("Riparate anche infissi installati da altri?","Sì. Ci occupiamo di <a href=\"riparazione-infissi-torino.html\">riparazione infissi</a> anche su serramenti che non abbiamo installato noi, e della <a href=\"sostituzione-serratura-porta-blindata-torino.html\">sostituzione della serratura e del cilindro</a> delle porte blindate.")]
     vals = [("Qualità garantita","Ogni serramento nasce nella nostra officina di Alpignano: materiali selezionati e controllo diretto su ogni lavorazione, senza intermediari."),
             ("Consulenza personalizzata","Ti aiutiamo a scegliere materiale, vetro e apertura in base alla tua casa, all'esposizione e al budget, con un sopralluogo gratuito."),
             ("Assistenza tecnica continua","Regolazioni, guarnizioni, ferramenta, qualsiasi problema: ci chiami e interveniamo noi, anche a distanza di anni.")]
     vh = "".join(f'<div class="card"><h3>{t}</h3><p>{d}</p></div>' for t, d in vals)
     body = f"""<section class="hero"><div class="wrap">
 <div class="txt">
-<h1>Infissi e serramenti su misura a Torino e provincia, da nostra produzione</h1>
+<h1>Serramentista e produttore di infissi su misura a Torino e provincia</h1>
 <p class="lead">Produzione propria ad Alpignano <strong>dal 1994</strong>, posa del nostro personale e assistenza diretta a Torino, provincia e in tutto il Piemonte.</p>
 <div class="ctas"><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo</a><a class="btn btn-outline" href="{TEL_LINK}" aria-label="Chiama ora il {SITE['tel']}">{TELI} Chiama ora</a></div>
 {gbadge(" hero-g")}
@@ -809,14 +813,14 @@ def home():
 <div><h2>Domande frequenti</h2>{faq_html(faqs)}</div>
 <div class="card form-hl" id="sopralluogo"><span class="form-tag">{CALI} Gratuito e senza impegno</span>{lead_form()}</div>
 </div></section>"""
-    return layout("index.html", "Infissi e serramenti Torino | Serramentista e produttore dal 1994 – Ceravolo",
-                  "Serramentista a Torino e provincia: infissi e serramenti su misura prodotti nella nostra officina di Alpignano dal 1994, posa del nostro personale e assistenza tecnica continua. Sopralluogo gratuito.",
+    return layout("index.html", "Ceravolo Infissi | Serramentista e produttore a Torino e provincia",
+                  "Ceravolo Infissi, serramentista e produttore dal 1994: infissi su misura dalla nostra officina di Alpignano, con posa e assistenza a Torino e provincia.",
                   body, schema=faq_schema(faqs))
 
 def prodotti():
     crumbs = [("prodotti.html", "Prodotti")]
     cards = "".join(f'<a class="card" href="{p["slug"]}">{card_pic(p)}<h3>{esc(p["short"])}</h3><p>{esc(p["lead"])}</p><span class="more">Scopri di più</span></a>' for p in PRODUCTS)
-    body = page_hero("Infissi e serramenti su misura a Torino", "Finestre e portefinestre in alluminio, legno-alluminio, PVC e legno, porte blindate, porte interne, pergole e sistemi oscuranti: tutto su misura, dal produttore.", crumbs) + f"""
+    body = page_hero("Finestre, porte e oscuranti su misura: i nostri prodotti", "Finestre e portefinestre in alluminio, legno-alluminio, PVC e legno, porte blindate, porte interne, pergole e sistemi oscuranti: tutto su misura, dal produttore.", crumbs) + f"""
 <section class="s"><div class="wrap"><div class="grid g3">{cards}</div></div></section>
 <section class="s alt"><div class="wrap">
 <div class="center intro"><span class="kicker">Confronto</span><h2>Quale materiale scegliere?</h2><p>Una guida rapida. Al sopralluogo ti consigliamo in base alla tua casa, all'esposizione e al budget.</p></div>
@@ -827,8 +831,8 @@ def prodotti():
 <tr><td>Estetica</td><td>Moderna, anche effetto legno</td><td>Legno dentro, alluminio fuori</td><td>Lineare e pulita</td><td>Tradizionale, calda</td></tr>
 <tr><td>Fascia di costo</td><td>Media</td><td>Alta</td><td>Accessibile</td><td>Media-alta</td></tr>
 </tbody></table></div></div></section>{cta_band()}"""
-    return layout("prodotti.html", "Infissi e serramenti su misura a Torino | Prodotti Ceravolo Infissi",
-                  "Infissi in alluminio, legno-alluminio, PVC e legno, porte blindate, porte interne, pergole bioclimatiche e oscuranti su misura a Torino e provincia.", body, crumbs=crumbs)
+    return layout("prodotti.html", "Finestre, porte e oscuranti su misura | Prodotti Ceravolo Infissi",
+                  "Il catalogo Ceravolo Infissi: finestre in alluminio, legno-alluminio, PVC e legno, porte blindate e interne, pergole, tende, persiane e zanzariere su misura.", body, crumbs=crumbs)
 
 def zone_hub():
     crumbs = [("zone-servite.html", "Zone servite")]
