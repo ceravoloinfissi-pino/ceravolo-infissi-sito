@@ -562,3 +562,5 @@ footer.site .ftog{all:unset;font:inherit;color:inherit}
 main .split .btn-row{gap:10px}
 main .split .btn-row .btn{padding-left:16px;padding-right:16px;font-size:13.5px;letter-spacing:.03em}
 @media (max-width:560px){main .split .btn-row .btn{font-size:13.5px;letter-spacing:.02em;padding-left:14px;padding-right:14px}}
+.off-fig{margin:4px 0 22px}.off-fig img{border-radius:12px;display:block;width:100%;height:auto}
+.off-fig figcaption{font-size:13.5px;color:var(--muted,#8a8a8a);margin-top:8px}

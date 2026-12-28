@@ -1062,6 +1062,7 @@ def contatti():
 <li><strong>Officina:</strong> {SITE['street']}, {SITE['cap']} {SITE['city']} ({SITE['prov']})</li>
 <li><strong>Orari:</strong> {orari}</li></ul>
 <p>Il sopralluogo lo facciamo direttamente a casa tua, a Torino e in provincia.</p>
+<figure class="off-fig">{pic(LAB_EST,'wide')}<figcaption>La nostra officina di Alpignano, dove produciamo i serramenti su misura.</figcaption></figure>
 <div class="pro-box"><strong>Sei un architetto, un geometra o un'impresa?</strong><p>Inviaci direttamente il progetto in DWG, DXF o PDF, oppure le foto del cantiere: lo studiamo in officina e ti rispondiamo con un preventivo dettagliato.</p><a class="btn btn-primary" href="serramenti-architetti-geometri-torino.html#invia-progetto">Invia il tuo progetto</a></div>
 
 <p class="btn-row"><a class="btn btn-outline" href="{SITE['gbp']}" target="_blank" rel="noopener">★ Recensioni su Google</a> <a class="btn btn-ghost" href="{SITE['gbp']}" target="_blank" rel="noopener">Apri su Google Maps</a></p>
