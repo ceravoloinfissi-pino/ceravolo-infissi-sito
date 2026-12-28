@@ -441,7 +441,7 @@ def product_page(p):
 <h2 style="font-size:1.35rem;margin-top:1.2em">Perché sceglierli</h2>
 <ul class="check">{''.join(f'<li>{x}</li>' for x in p['pros'])}</ul>
 <p><strong>Per chi sono indicati:</strong> {p['forwho']}</p>
-<p><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo</a></p>
+<p class="btn-row"><a class="btn btn-primary" href="#sopralluogo">{CALI} Richiedi sopralluogo gratuito</a><a class="btn btn-wa" href="{WA_LINK}?text={quote('Ciao, vorrei informazioni su ' + p['short'][0].lower() + p['short'][1:] + '.')}" target="_blank" rel="noopener">{WAI()} Scrivici su WhatsApp</a></p>
 </div>
 <div>{col}</div>
 </div></section>
